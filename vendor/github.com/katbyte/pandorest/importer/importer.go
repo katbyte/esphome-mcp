@@ -31,7 +31,7 @@ func Import(cfg config.Service, all []workarounds.Workaround, log func(string)) 
 	if err != nil {
 		return nil, err
 	}
-	spec, err := loadDocument(cfg, answers, log)
+	spec, err := readDocument(cfg, answers, log)
 	if err != nil {
 		return nil, err
 	}
@@ -57,11 +57,11 @@ func LoadDocument(cfg config.Service, log func(string)) (*openapi.Spec, error) {
 		return nil, err
 	}
 
-	return loadDocument(cfg, answers, log)
+	return readDocument(cfg, answers, log)
 }
 
-// loadDocument is LoadDocument with the answers seen already read.
-func loadDocument(cfg config.Service, answers shapes.File, log func(string)) (*openapi.Spec, error) {
+// readDocument is LoadDocument with the answers seen already read.
+func readDocument(cfg config.Service, answers shapes.File, log func(string)) (*openapi.Spec, error) {
 	if cfg.Document != config.JSONRPCDocument {
 		return openapi.Load(cfg.Path(cfg.Spec))
 	}

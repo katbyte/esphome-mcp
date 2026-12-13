@@ -99,7 +99,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "EditorValidateYamlFields",

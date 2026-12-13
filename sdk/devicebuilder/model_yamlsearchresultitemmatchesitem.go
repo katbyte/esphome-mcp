@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// YamlSearchResultItemMatchesItem is the "YamlSearchResultItemMatchesItem" schema.
+// YamlSearchResultItemMatchesItem is what a real server was seen to answer, which the document does not say.
 type YamlSearchResultItemMatchesItem struct {
 	After      []string `json:"after"`
 	Before     []string `json:"before"`

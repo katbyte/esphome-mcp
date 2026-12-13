@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// AutomationsParseResultItemAutomationActionsItemParams is the "AutomationsParseResultItemAutomationActionsItemParams" schema.
+// AutomationsParseResultItemAutomationActionsItemParams is what a real server was seen to answer, which the document does not say.
 type AutomationsParseResultItemAutomationActionsItemParams struct {
 	Format string `json:"format"`
 }

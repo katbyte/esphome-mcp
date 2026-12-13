@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// ConfigVersionResult is the "ConfigVersionResult" schema.
+// ConfigVersionResult is what a real server was seen to answer, which the document does not say.
 type ConfigVersionResult struct {
 	EsphomeVersion string `json:"esphome_version"`
 	ServerVersion  string `json:"server_version"`

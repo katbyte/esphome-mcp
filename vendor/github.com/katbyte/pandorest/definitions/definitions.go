@@ -256,6 +256,8 @@ type Model struct {
 	SchemaName  string  `json:"SchemaName,omitempty"`
 	Description string  `json:"Description,omitempty"`
 	Fields      []Field `json:"Fields,omitempty"`
+	// Learned marks a record typed from what a real server was seen to answer, where the document does not say.
+	Learned bool `json:"Learned,omitempty"`
 	// Union lists the variants when the schema is a oneOf/anyOf; such a
 	// model has no fields and is raw JSON for the caller to decode.
 	Union []string `json:"Union,omitempty"`

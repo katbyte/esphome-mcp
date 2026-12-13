@@ -18,15 +18,19 @@ import (
 
 // seenAnswers are what a real server of the document's version was seen to answer, for a service that sets LearnAnswers, with the records
 // several places answer joined and each field only ever empty given the kind it has elsewhere. Without LearnAnswers there are none, and
-// without the file a warning says so.
+// without the file a warning says so, since a test that copies the document alone would otherwise just see its answers untyped.
 func seenAnswers(cfg config.Service, log func(string)) (shapes.File, error) {
 	if !cfg.LearnAnswers {
 		return nil, nil
 	}
 
 	file := cfg.Path(cfg.AnswersPath(cfg.Version))
-	if _, err := os.Stat(file); errors.Is(err, fs.ErrNotExist) && log != nil {
-		log(cfg.Name + ": warning: LearnAnswers is set but " + cfg.AnswersPath(cfg.Version) + " is not there, so no answer is learned")
+	if _, err := os.Stat(file); errors.Is(err, fs.ErrNotExist) {
+		if log != nil {
+			log(cfg.Name + ": warning: LearnAnswers is set but " + cfg.AnswersPath(cfg.Version) + " is not there, so no answer is learned")
+		}
+
+		return nil, nil
 	}
 	answers, err := shapes.Load(file)
 	if err != nil {
@@ -104,7 +108,7 @@ func answerSchema(seen *shapes.Shape, components map[string]*openapi.Schema) *op
 			// marshalling a schema cannot fail
 			out.AdditionalProperties, _ = json.Marshal(answerSchema(seen.Keyed, components))
 		case len(seen.Fields) > 0:
-			out.Properties = map[string]*openapi.Schema{}
+			out.Properties, out.Learned = map[string]*openapi.Schema{}, true
 			for _, name := range slices.Sorted(maps.Keys(seen.Fields)) {
 				out.Properties[name] = answerSchema(seen.Fields[name], components)
 				if !slices.Contains(seen.Optional, name) {

@@ -218,6 +218,8 @@ type Schema struct {
 	// GoType is a Go type a workaround holds the value as in place of what the schema describes, for a value the server writes
 	// in a form of its own: a secret hidden behind a placeholder, a list written two ways.
 	GoType *GoType `json:"x-go-type,omitempty"`
+	// Learned marks a record typed from what a real server was seen to answer, where the document does not say.
+	Learned bool `json:"x-learned,omitempty"`
 	// Discriminator says, for a choice of records (oneOf, anyOf), which field the records name themselves by and which value
 	// of it names each member schema.
 	Discriminator *Discriminator `json:"discriminator,omitempty"`

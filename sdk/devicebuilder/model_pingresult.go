@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// PingResult is the "PingResult" schema.
+// PingResult is what a real server was seen to answer, which the document does not say.
 type PingResult struct {
 	Pong bool `json:"pong"`
 }

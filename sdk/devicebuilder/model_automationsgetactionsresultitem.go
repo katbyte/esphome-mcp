@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// AutomationsGetActionsResultItem is the "AutomationsGetActionsResultItem" schema.
+// AutomationsGetActionsResultItem is what a real server was seen to answer, which the document does not say.
 type AutomationsGetActionsResultItem struct {
 	AcceptsActionList []string `json:"accepts_action_list,omitzero"`
 	ConditionGateKeys []string `json:"condition_gate_keys,omitzero"`

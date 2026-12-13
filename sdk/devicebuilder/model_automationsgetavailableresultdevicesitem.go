@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// AutomationsGetAvailableResultDevicesItem is the "AutomationsGetAvailableResultDevicesItem" schema.
+// AutomationsGetAvailableResultDevicesItem is what a real server was seen to answer, which the document does not say.
 type AutomationsGetAvailableResultDevicesItem struct {
 	ComponentId string `json:"component_id"`
 	Id          string `json:"id"`

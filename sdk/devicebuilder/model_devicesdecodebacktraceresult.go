@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// DevicesDecodeBacktraceResult is the "DevicesDecodeBacktraceResult" schema.
+// DevicesDecodeBacktraceResult is what a real server was seen to answer, which the document does not say.
 type DevicesDecodeBacktraceResult struct {
 	Decoded           []any  `json:"decoded"`
 	LocalConfigHash   string `json:"local_config_hash"`

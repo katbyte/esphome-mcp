@@ -1730,7 +1730,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DevicesDeleteArchivedFields",
@@ -2058,7 +2059,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DevicesSubscribeReachabilityFields",

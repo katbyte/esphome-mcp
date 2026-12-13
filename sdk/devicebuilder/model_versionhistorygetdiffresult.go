@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// VersionHistoryGetDiffResult is the "VersionHistoryGetDiffResult" schema.
+// VersionHistoryGetDiffResult is what a real server was seen to answer, which the document does not say.
 type VersionHistoryGetDiffResult struct {
 	Configuration string `json:"configuration"`
 	Diff          string `json:"diff"`

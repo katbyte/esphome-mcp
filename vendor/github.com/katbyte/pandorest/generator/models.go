@@ -47,6 +47,8 @@ func (g *gen) modelFile(m *definitions.Model) string {
 		fmt.Fprintf(&b, "// decode it into one of: %s.\n", strings.Join(m.Union, ", "))
 	case m.Tuple:
 		fmt.Fprintf(&b, "// %s is a list of %d items read into a record, one field per item in order.\n", m.Name, len(m.Fields))
+	case m.Learned:
+		fmt.Fprintf(&b, "// %s is what a real server was seen to answer, which the document does not say.\n", m.Name)
 	case m.SchemaName != "":
 		fmt.Fprintf(&b, "// %s is the %q schema.\n", m.Name, m.SchemaName)
 	default:

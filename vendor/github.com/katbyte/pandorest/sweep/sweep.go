@@ -57,6 +57,7 @@ import (
 
 	"github.com/katbyte/pandorest/client"
 	"github.com/katbyte/pandorest/definitions"
+	"github.com/katbyte/pandorest/openapi"
 	"github.com/katbyte/pandorest/shapes"
 )
 
@@ -992,7 +993,13 @@ func (s Sweep) call(ctx context.Context, hangUp context.CancelFunc, op *definiti
 // note notes the shape of an answer as it came, for a sweep given Notes. A query asked for one record or a count is not noted: its method
 // answers a list when asked plainly, and the two would merge into neither.
 func (s Sweep) note(op *definitions.Operation, answer []byte) {
-	if s.Notes == nil || op.Call != nil && op.Call.Form != "" {
+	switch {
+	case s.Notes == nil || op.Call != nil && op.Call.Form != "":
+		return
+	case op.Response != nil && op.Response.ContentType != "" && !openapi.JSONMedia(op.Response.ContentType):
+		// text the document says is text, a path or "pong", which has no shape to note
+		s.Notes.NoteFile(answerPlace(op))
+
 		return
 	}
 	s.Notes.Note(answerPlace(op), answer)

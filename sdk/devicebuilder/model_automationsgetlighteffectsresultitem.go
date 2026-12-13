@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// AutomationsGetLightEffectsResultItem is the "AutomationsGetLightEffectsResultItem" schema.
+// AutomationsGetLightEffectsResultItem is what a real server was seen to answer, which the document does not say.
 type AutomationsGetLightEffectsResultItem struct {
 	AppliesTo []string `json:"applies_to"`
 	Id        string   `json:"id"`

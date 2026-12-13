@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// AutomationsGetBodiesResultBodiesValueConfigEntriesItem is the "AutomationsGetBodiesResultBodiesValueConfigEntriesItem" schema.
+// AutomationsGetBodiesResultBodiesValueConfigEntriesItem is what a real server was seen to answer, which the document does not say.
 type AutomationsGetBodiesResultBodiesValueConfigEntriesItem struct {
 	Advanced            bool                                                                `json:"advanced"`
 	DefaultValue        string                                                              `json:"default_value,omitempty"`

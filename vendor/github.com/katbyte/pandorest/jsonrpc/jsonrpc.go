@@ -70,6 +70,8 @@ type schema struct {
 	Const                json.RawMessage    `json:"const"`
 	Name                 string             `json:"_name_"`
 	Required             bool               `json:"_required_"`
+	// Learned marks a record typed from what a real server was seen to answer
+	Learned bool `json:"x-learned"`
 	// Discriminator, on a choice of records, names the property the records name themselves by, and maps each value of it
 	// to the record ("#/$defs/Class") it names
 	Discriminator *discriminator `json:"discriminator"`
@@ -629,7 +631,7 @@ func (l *loader) enum(name string, s *schema) *openapi.Schema {
 // plain turns one schema into the document's without folding it, whatever its title; owner is the name a choice among strings
 // or a record inside it is named from, or "" where it has none and stays a string or is left as it is.
 func (l *loader) plain(s *schema, owner string) *openapi.Schema {
-	out := &openapi.Schema{Description: strings.TrimSpace(s.Description), Format: s.Format}
+	out := &openapi.Schema{Description: strings.TrimSpace(s.Description), Format: s.Format, Learned: s.Learned}
 	switch {
 	case len(s.AnyOf) > 0:
 		l.anyOf(out, s.AnyOf, s.Discriminator)

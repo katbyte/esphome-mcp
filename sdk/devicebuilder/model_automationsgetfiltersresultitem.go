@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// AutomationsGetFiltersResultItem is the "AutomationsGetFiltersResultItem" schema.
+// AutomationsGetFiltersResultItem is what a real server was seen to answer, which the document does not say.
 type AutomationsGetFiltersResultItem struct {
 	AppliesTo       []string `json:"applies_to"`
 	DurationMinUnit string   `json:"duration_min_unit,omitempty"`

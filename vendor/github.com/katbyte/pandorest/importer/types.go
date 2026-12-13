@@ -227,7 +227,7 @@ func (im *importer) addInlineModel(name string, s *openapi.Schema) {
 
 // objectModel builds the fields of an object schema.
 func (im *importer) objectModel(name, schemaName string, s *openapi.Schema) definitions.Model {
-	m := definitions.Model{Name: name, SchemaName: schemaName, Description: cleanText(s.Description)}
+	m := definitions.Model{Name: name, SchemaName: schemaName, Description: cleanText(s.Description), Learned: s.Learned}
 	seen := map[string]string{}
 	// a property with a leading underscore goes last, so that beside its
 	// plain twin (TMDB's "_id" and "id") the plain one keeps the plain name

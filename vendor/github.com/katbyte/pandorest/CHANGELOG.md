@@ -1,4 +1,4 @@
-## v0.15.0 (unreleased)
+## v0.15.0 (2026-12-12)
 
 - **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.
 - **Folding records that differ only in spacing now needs `IgnoreSpacing`.** Set it to keep what v0.14.1 wrote; without it, `Device2` and the like come back.
@@ -9,6 +9,8 @@
 - **The sweep can survey a real server.** `Survey` calls every read once and reports what the model misses, failing nothing.
 - **The Python reader keeps a function's parameters and return type, and a class's keyword arguments.**
 - **Answers a document leaves untyped can be learned from a real server.** `LearnAnswers` turns it on; the sweep's `Notes` record what it hears.
+- **A generated paging test checks the error when it stops early.** golangci-lint 2.16 reports it as dropped.
+- **Built and tested with Go 1.27.5 and the newest modules.**
 
 ## v0.14.1 (2026-12-11)
 

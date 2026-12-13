@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// VersionHistoryGetVersionResult is the "VersionHistoryGetVersionResult" schema.
+// VersionHistoryGetVersionResult is what a real server was seen to answer, which the document does not say.
 type VersionHistoryGetVersionResult struct {
 	Configuration string `json:"configuration"`
 	Content       string `json:"content"`
