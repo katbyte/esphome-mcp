@@ -3,9 +3,9 @@ module github.com/katbyte/esphome-mcp
 go 1.27.0
 
 require (
-	github.com/coder/websocket v1.8.15
+	github.com/coder/websocket v1.8.16
 	github.com/flynn/noise v1.1.0
-	github.com/gookit/color v1.6.1
+	github.com/gookit/color v1.6.3
 	github.com/katbyte/go-kt v0.9.2
 	github.com/katbyte/home-assistant-mcp v0.1.1
 	github.com/katbyte/pandorest v0.14.1
