@@ -12,8 +12,8 @@ Pinned to ESPHome 2026.11.3, which ships Device Builder 1.28.2.
 
 ## Next
 
-6. **Tools.** Devices, configs, validate, compile, install, logs, secrets by name, packages, history, labels and the build queue. Changes need `--enable-write`, removals `--enable-delete` as well. Every change takes `dry_run`, and `--undo` keeps a way back.
-7. **Audits.** Firmware, offline, security, configs, secrets, fleet, names, discovered devices, device health and Home Assistant.
+- **Tools.** Devices, configs, validate, compile, install, logs, secrets by name, packages, history, labels and the build queue. Changes need `--enable-write`, removals `--enable-delete` as well. Every change takes `dry_run`, and `--undo` keeps a way back.
+- **Audits.** Firmware, offline, security, configs, secrets, fleet, names, discovered devices, device health and Home Assistant.
 
 ## Not here
 
