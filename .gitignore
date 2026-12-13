@@ -1,0 +1,14 @@
+.claude/
+.DS_Store
+.idea/
+dist/
+esphome-mcp
+.tools/bin/
+.tools/venv/
+.tools/npm/
+.env
+.esphome-mcp
+.testenv*.sh
+.testacc-*.log
+.coverage/
+/pandorest

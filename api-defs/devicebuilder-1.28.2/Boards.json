@@ -1,0 +1,945 @@
+{
+  "Name": "Boards",
+  "Tag": "boards",
+  "Operations": [
+    {
+      "Name": "BoardsGetBoard",
+      "OperationId": "boards/get_board",
+      "Method": "CALL",
+      "Path": "boards/get_board",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "BoardCatalogEntry"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "boards/get_board",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BoardsGetBoardFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BoardsGetBoards",
+      "OperationId": "boards/get_boards",
+      "Method": "CALL",
+      "Path": "boards/get_boards",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PagedBoardsResponse"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "boards/get_boards",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BoardsGetBoardsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "BoardsGetCompatibleBoards",
+      "OperationId": "boards/get_compatible_boards",
+      "Method": "CALL",
+      "Path": "boards/get_compatible_boards",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PagedBoardsResponse"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "boards/get_compatible_boards",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BoardsGetCompatibleBoardsFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "BoardCatalogEntry",
+      "SchemaName": "BoardCatalogEntry",
+      "Fields": [
+        {
+          "Name": "DefaultComponents",
+          "JsonName": "default_components",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "DefaultComponent"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DocsUrl",
+          "JsonName": "docs_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Esphome",
+          "JsonName": "esphome",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BoardEsphomeConfig"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Featured",
+          "JsonName": "featured",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FeaturedBundles",
+          "JsonName": "featured_bundles",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "FeaturedBundle"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "FeaturedComponents",
+          "JsonName": "featured_components",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "FeaturedComponent"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "FullConfig",
+          "JsonName": "full_config",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Hardware",
+          "JsonName": "hardware",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BoardHardware"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Images",
+          "JsonName": "images",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsGeneric",
+          "JsonName": "is_generic",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PackageImportUrl",
+          "JsonName": "package_import_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PackageName",
+          "JsonName": "package_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pins",
+          "JsonName": "pins",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "BoardPin"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProductUrl",
+          "JsonName": "product_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RequiresWifi",
+          "JsonName": "requires_wifi",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Tags",
+          "JsonName": "tags",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BoardCatalogIndex",
+      "SchemaName": "BoardCatalogIndex",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DocsUrl",
+          "JsonName": "docs_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Esphome",
+          "JsonName": "esphome",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BoardEsphomeConfig"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Featured",
+          "JsonName": "featured",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Images",
+          "JsonName": "images",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsGeneric",
+          "JsonName": "is_generic",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProductUrl",
+          "JsonName": "product_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Tags",
+          "JsonName": "tags",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BoardEsphomeConfig",
+      "SchemaName": "BoardEsphomeConfig",
+      "Fields": [
+        {
+          "Name": "Board",
+          "JsonName": "board",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EngineeringSample",
+          "JsonName": "engineering_sample",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Framework",
+          "JsonName": "framework",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "LoggerHardwareUart",
+          "JsonName": "logger_hardware_uart",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Mcu",
+          "JsonName": "mcu",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BoardEsphomeConfigPlatform"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Variant",
+          "JsonName": "variant",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BoardHardware",
+      "SchemaName": "BoardHardware",
+      "Fields": [
+        {
+          "Name": "Connectivity",
+          "JsonName": "connectivity",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "CpuFrequency",
+          "JsonName": "cpu_frequency",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "FlashSize",
+          "JsonName": "flash_size",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "RamSize",
+          "JsonName": "ram_size",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BoardPin",
+      "SchemaName": "BoardPin",
+      "Fields": [
+        {
+          "Name": "Aliases",
+          "JsonName": "aliases",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Available",
+          "JsonName": "available",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Features",
+          "JsonName": "features",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Gpio",
+          "JsonName": "gpio",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Label",
+          "JsonName": "label",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Notes",
+          "JsonName": "notes",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "OccupiedBy",
+          "JsonName": "occupied_by",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BoardsGetBoardFields",
+      "SchemaName": "BoardsGetBoardFields",
+      "Fields": [
+        {
+          "Name": "BoardId",
+          "JsonName": "board_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BoardsGetBoardsFields",
+      "SchemaName": "BoardsGetBoardsFields",
+      "Fields": [
+        {
+          "Name": "Limit",
+          "JsonName": "limit",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Mcu",
+          "JsonName": "mcu",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Offset",
+          "JsonName": "offset",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Query",
+          "JsonName": "query",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Tag",
+          "JsonName": "tag",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Variant",
+          "JsonName": "variant",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "BoardsGetCompatibleBoardsFields",
+      "SchemaName": "BoardsGetCompatibleBoardsFields",
+      "Fields": [
+        {
+          "Name": "BoardId",
+          "JsonName": "board_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DefaultComponent",
+      "SchemaName": "DefaultComponent",
+      "Fields": [
+        {
+          "Name": "Fields",
+          "JsonName": "fields",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FeaturedBundle",
+      "SchemaName": "FeaturedBundle",
+      "Fields": [
+        {
+          "Name": "ComponentIds",
+          "JsonName": "component_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ImageUrl",
+          "JsonName": "image_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FeaturedComponent",
+      "SchemaName": "FeaturedComponent",
+      "Fields": [
+        {
+          "Name": "ComponentId",
+          "JsonName": "component_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Fields",
+          "JsonName": "fields",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "FieldPreset"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ImageUrl",
+          "JsonName": "image_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LockedPins",
+          "JsonName": "locked_pins",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "MultiConf",
+          "JsonName": "multi_conf",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Requires",
+          "JsonName": "requires",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FieldPreset",
+      "SchemaName": "FieldPreset",
+      "Fields": [
+        {
+          "Name": "Locked",
+          "JsonName": "locked",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Suggestions",
+          "JsonName": "suggestions",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Type": {
+            "Type": "Any"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PagedBoardsResponse",
+      "SchemaName": "PagedBoardsResponse",
+      "Fields": [
+        {
+          "Name": "Boards",
+          "JsonName": "boards",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "BoardCatalogIndex"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Limit",
+          "JsonName": "limit",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Offset",
+          "JsonName": "offset",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Total",
+          "JsonName": "total",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "BoardEsphomeConfigPlatform",
+      "SchemaName": "BoardEsphomeConfigPlatform",
+      "Values": [
+        {
+          "Name": "BoardEsphomeConfigPlatformEsp32",
+          "Value": "esp32"
+        },
+        {
+          "Name": "BoardEsphomeConfigPlatformEsp8266",
+          "Value": "esp8266"
+        },
+        {
+          "Name": "BoardEsphomeConfigPlatformRp2",
+          "Value": "rp2"
+        },
+        {
+          "Name": "BoardEsphomeConfigPlatformBk72xx",
+          "Value": "bk72xx"
+        },
+        {
+          "Name": "BoardEsphomeConfigPlatformRtl87xx",
+          "Value": "rtl87xx"
+        },
+        {
+          "Name": "BoardEsphomeConfigPlatformLn882x",
+          "Value": "ln882x"
+        },
+        {
+          "Name": "BoardEsphomeConfigPlatformNrf52",
+          "Value": "nrf52"
+        },
+        {
+          "Name": "BoardEsphomeConfigPlatformHost",
+          "Value": "host"
+        }
+      ]
+    }
+  ]
+}

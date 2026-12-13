@@ -1,0 +1,135 @@
+{
+  "Name": "Editor",
+  "Tag": "editor",
+  "Operations": [
+    {
+      "Name": "EditorMigrateConfig",
+      "OperationId": "editor/migrate_config",
+      "Method": "CALL",
+      "Path": "editor/migrate_config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditorMigrateConfigResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "editor/migrate_config",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EditorMigrateConfigFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EditorValidateYaml",
+      "OperationId": "editor/validate_yaml",
+      "Method": "CALL",
+      "Path": "editor/validate_yaml",
+      "Description": "Streams: answers with events until it ends or is stopped. Call it through the connection's Stream.",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "editor/validate_yaml",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EditorValidateYamlFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "EditorMigrateConfigFields",
+      "SchemaName": "EditorMigrateConfigFields",
+      "Fields": [
+        {
+          "Name": "Content",
+          "JsonName": "content",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EditorMigrateConfigResult",
+      "SchemaName": "EditorMigrateConfigResult",
+      "Fields": [
+        {
+          "Name": "Changes",
+          "JsonName": "changes",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "YamlDiff",
+          "JsonName": "yaml_diff",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EditorValidateYamlFields",
+      "SchemaName": "EditorValidateYamlFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Content",
+          "JsonName": "content",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Timeout",
+          "JsonName": "timeout",
+          "Type": {
+            "Type": "Double"
+          },
+          "Nullable": true
+        }
+      ]
+    }
+  ]
+}

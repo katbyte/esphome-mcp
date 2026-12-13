@@ -1,0 +1,9 @@
+{
+  "Name": "devicebuilder",
+  "Package": "devicebuilder",
+  "Title": "devicebuilder",
+  "ApiVersion": "1.28.2",
+  "Source": "api-defs/devicebuilder-methods-1.28.2.json",
+  "Auth": "",
+  "Workarounds": []
+}

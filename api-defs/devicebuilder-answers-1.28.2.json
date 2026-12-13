@@ -1,0 +1,2674 @@
+{
+  "automations/get_actions": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "accepts_action_list": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "string"
+            ]
+          }
+        },
+        "condition_gate_keys": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "string"
+            ]
+          }
+        },
+        "description": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "docs_url": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "domain": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "duration_min_unit": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "has_branches": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "has_condition_gate": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "has_else_branch": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "is_control_flow": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "templatable": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "value_type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      },
+      "optional": [
+        "accepts_action_list",
+        "condition_gate_keys",
+        "duration_min_unit",
+        "has_branches",
+        "has_condition_gate",
+        "has_else_branch",
+        "is_control_flow",
+        "templatable",
+        "value_type"
+      ]
+    }
+  },
+  "automations/get_available": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "actions": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "accepts_action_list": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "condition_gate_keys": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "description": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "docs_url": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "domain": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "duration_min_unit": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "has_branches": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "has_condition_gate": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "has_else_branch": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "is_control_flow": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "templatable": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "value_type": {
+              "kinds": [
+                "string"
+              ]
+            }
+          },
+          "optional": [
+            "accepts_action_list",
+            "condition_gate_keys",
+            "duration_min_unit",
+            "has_branches",
+            "has_condition_gate",
+            "has_else_branch",
+            "is_control_flow",
+            "templatable",
+            "value_type"
+          ]
+        }
+      },
+      "conditions": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "accepts_condition_list": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "description": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "docs_url": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "domain": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            }
+          },
+          "optional": [
+            "accepts_condition_list"
+          ]
+        }
+      },
+      "devices": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "component_id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "title": {
+              "kinds": [
+                "string"
+              ]
+            }
+          },
+          "optional": [
+            "name"
+          ]
+        }
+      },
+      "scripts": {
+        "kinds": [
+          "array"
+        ]
+      },
+      "triggers": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "applies_to": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "description": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "docs_url": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "is_device_level": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "supports_list": {
+              "kinds": [
+                "boolean"
+              ]
+            }
+          },
+          "optional": [
+            "applies_to",
+            "is_device_level",
+            "supports_list"
+          ]
+        }
+      }
+    }
+  },
+  "automations/get_bodies": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "bodies": {
+        "kinds": [
+          "object"
+        ],
+        "keyed": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "config_entries": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "object"
+                ],
+                "fields": {
+                  "advanced": {
+                    "kinds": [
+                      "boolean"
+                    ]
+                  },
+                  "default_value": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "description": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "help_link": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "key": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "label": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "multi_value": {
+                    "kinds": [
+                      "boolean"
+                    ]
+                  },
+                  "options": {
+                    "kinds": [
+                      "array"
+                    ],
+                    "items": {
+                      "kinds": [
+                        "object"
+                      ],
+                      "fields": {
+                        "label": {
+                          "kinds": [
+                            "string"
+                          ]
+                        },
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "references_component": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "required": {
+                    "kinds": [
+                      "boolean"
+                    ]
+                  },
+                  "type": {
+                    "kinds": [
+                      "string"
+                    ]
+                  }
+                },
+                "optional": [
+                  "advanced",
+                  "default_value",
+                  "description",
+                  "help_link",
+                  "multi_value",
+                  "options",
+                  "references_component",
+                  "required"
+                ]
+              }
+            },
+            "description": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "docs_url": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "domain": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "scalar_shorthand_key": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
+      },
+      "remaining": {
+        "kinds": [
+          "array"
+        ]
+      }
+    }
+  },
+  "automations/get_conditions": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "accepts_condition_list": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "description": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "docs_url": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "domain": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        }
+      },
+      "optional": [
+        "accepts_condition_list"
+      ]
+    }
+  },
+  "automations/get_filters": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "applies_to": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "string"
+            ]
+          }
+        },
+        "duration_min_unit": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "templatable": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "value_type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      },
+      "optional": [
+        "duration_min_unit",
+        "templatable",
+        "value_type"
+      ]
+    }
+  },
+  "automations/get_light_effects": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "applies_to": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "string"
+            ]
+          }
+        },
+        "id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "automations/get_triggers": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "applies_to": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "string"
+            ]
+          }
+        },
+        "description": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "docs_url": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "is_device_level": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "supports_list": {
+          "kinds": [
+            "boolean"
+          ]
+        }
+      },
+      "optional": [
+        "applies_to",
+        "is_device_level",
+        "supports_list"
+      ]
+    }
+  },
+  "automations/parse": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "automation": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "actions": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "object"
+                ],
+                "fields": {
+                  "action_id": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "branches": {
+                    "kinds": [
+                      "array"
+                    ]
+                  },
+                  "children": {
+                    "kinds": [
+                      "object"
+                    ]
+                  },
+                  "conditions": {
+                    "kinds": [
+                      "array"
+                    ]
+                  },
+                  "params": {
+                    "kinds": [
+                      "object"
+                    ],
+                    "fields": {
+                      "format": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    }
+                  },
+                  "raw_body": {
+                    "null": true
+                  },
+                  "unknown": {
+                    "kinds": [
+                      "boolean"
+                    ]
+                  }
+                }
+              }
+            },
+            "trigger_id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "trigger_params": {
+              "kinds": [
+                "object"
+              ]
+            }
+          }
+        },
+        "from_line": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "label": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "location": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "kind": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "trigger": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        },
+        "raw_yaml": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "to_line": {
+          "kinds": [
+            "integer"
+          ]
+        }
+      }
+    }
+  },
+  "boards/get_board": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "description": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "docs_url": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "esphome": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "board": {
+            "kinds": [
+              "string"
+            ]
+          },
+          "platform": {
+            "kinds": [
+              "string"
+            ]
+          },
+          "variant": {
+            "kinds": [
+              "string"
+            ]
+          }
+        }
+      },
+      "id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "manufacturer": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "name": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "pins": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "available": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "features": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "gpio": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "label": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "notes": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "occupied_by": {
+              "kinds": [
+                "string"
+              ]
+            }
+          },
+          "optional": [
+            "available",
+            "features",
+            "occupied_by"
+          ]
+        }
+      },
+      "requires_wifi": {
+        "kinds": [
+          "boolean"
+        ]
+      }
+    }
+  },
+  "boards/get_boards": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "boards": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "description": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "docs_url": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "esphome": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "board": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "engineering_sample": {
+                  "kinds": [
+                    "boolean"
+                  ]
+                },
+                "framework": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "mcu": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "platform": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "variant": {
+                  "kinds": [
+                    "string"
+                  ]
+                }
+              },
+              "optional": [
+                "engineering_sample",
+                "framework",
+                "mcu",
+                "variant"
+              ]
+            },
+            "featured": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "images": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "is_generic": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "manufacturer": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "product_url": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "tags": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "optional": [
+            "featured",
+            "images",
+            "is_generic",
+            "product_url",
+            "tags"
+          ]
+        }
+      },
+      "limit": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "offset": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "total": {
+        "kinds": [
+          "integer"
+        ]
+      }
+    }
+  },
+  "boards/get_compatible_boards": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "boards": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "description": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "docs_url": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "esphome": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "board": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "framework": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "platform": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "variant": {
+                  "kinds": [
+                    "string"
+                  ]
+                }
+              },
+              "optional": [
+                "framework"
+              ]
+            },
+            "id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "images": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "is_generic": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "manufacturer": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "product_url": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "tags": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "optional": [
+            "images",
+            "is_generic",
+            "product_url",
+            "tags"
+          ]
+        }
+      },
+      "limit": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "offset": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "total": {
+        "kinds": [
+          "integer"
+        ]
+      }
+    }
+  },
+  "components/get_categories": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "count": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "components/get_component_bodies": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "category": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "config_entries": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "advanced": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "allow_custom_value": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "config_entries": {
+                "kinds": [
+                  "array"
+                ],
+                "items": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "advanced": {
+                      "kinds": [
+                        "boolean"
+                      ]
+                    },
+                    "default_value": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "depends_on_component": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "key": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "label": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "references_component": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "required": {
+                      "kinds": [
+                        "boolean"
+                      ]
+                    },
+                    "type": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "optional": [
+                    "default_value",
+                    "depends_on_component",
+                    "references_component",
+                    "required"
+                  ]
+                }
+              },
+              "default_value": {
+                "kinds": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "depends_on_component": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "description": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "duration_min_unit": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "help_link": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "hidden": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "key": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "label": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "multi_value": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "options": {
+                "kinds": [
+                  "array"
+                ],
+                "items": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "label": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                }
+              },
+              "range": {
+                "kinds": [
+                  "array"
+                ],
+                "items": {
+                  "kinds": [
+                    "integer"
+                  ]
+                }
+              },
+              "registry": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "supported_platforms": {
+                "kinds": [
+                  "array"
+                ],
+                "items": {
+                  "kinds": [
+                    "string"
+                  ]
+                }
+              },
+              "templatable": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "type": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "optional": [
+              "advanced",
+              "allow_custom_value",
+              "config_entries",
+              "default_value",
+              "depends_on_component",
+              "description",
+              "duration_min_unit",
+              "help_link",
+              "hidden",
+              "multi_value",
+              "options",
+              "range",
+              "registry",
+              "supported_platforms",
+              "templatable"
+            ]
+          }
+        },
+        "description": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "docs_url": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "image_url": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "multi_conf": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "components/get_components": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "categories": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "count": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
+      },
+      "components": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "bus_constraints": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "i2c": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "max_frequency": {
+                      "kinds": [
+                        "number"
+                      ]
+                    }
+                  }
+                },
+                "uart": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "baud_rate": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "data_bits": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "parity": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "require_rx": {
+                      "kinds": [
+                        "boolean"
+                      ]
+                    },
+                    "require_tx": {
+                      "kinds": [
+                        "boolean"
+                      ]
+                    },
+                    "stop_bits": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    }
+                  },
+                  "optional": [
+                    "parity",
+                    "require_tx"
+                  ]
+                }
+              },
+              "optional": [
+                "i2c",
+                "uart"
+              ]
+            },
+            "category": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "dependencies": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "description": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "docs_url": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "image_url": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "multi_conf": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "provides": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "provides_id_paths": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "select": {
+                  "kinds": [
+                    "array"
+                  ],
+                  "items": {
+                    "kinds": [
+                      "array"
+                    ],
+                    "items": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "sensor": {
+                  "kinds": [
+                    "array"
+                  ],
+                  "items": {
+                    "kinds": [
+                      "array"
+                    ],
+                    "items": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "switch": {
+                  "kinds": [
+                    "array"
+                  ],
+                  "items": {
+                    "kinds": [
+                      "array"
+                    ],
+                    "items": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  }
+                }
+              },
+              "optional": [
+                "select",
+                "sensor",
+                "switch"
+              ]
+            },
+            "supported_platforms": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "optional": [
+            "bus_constraints",
+            "dependencies",
+            "docs_url",
+            "image_url",
+            "multi_conf",
+            "provides",
+            "provides_id_paths",
+            "supported_platforms"
+          ]
+        }
+      },
+      "limit": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "offset": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "total": {
+        "kinds": [
+          "integer"
+        ]
+      }
+    }
+  },
+  "components/get_integration_docs": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "description": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "url": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "components/get_pin_registry_modes": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "array"
+      ],
+      "items": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "config/get_preferences": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "dashboard_view": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "device_editor_layout": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "experience_level": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "hide_device_builder": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "navigator_visible": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "onboarding_completed_version": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "remote_compute_only": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "secrets_editor_layout": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "table_column_visibility": {
+        "kinds": [
+          "object"
+        ]
+      },
+      "table_page_size": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "table_sort_column": {
+        "null": true
+      },
+      "table_sort_direction": {
+        "null": true
+      },
+      "theme": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "version_history_enabled": {
+        "kinds": [
+          "boolean"
+        ]
+      }
+    }
+  },
+  "config/get_secrets": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "string"
+      ]
+    }
+  },
+  "config/serial_ports": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "config/version": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "esphome_version": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "server_version": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "devices/decode_backtrace": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "decoded": {
+        "kinds": [
+          "array"
+        ]
+      },
+      "local_config_hash": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "stale_build": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "unavailable_reason": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "devices/get_config": {
+    "kinds": [
+      "string"
+    ]
+  },
+  "devices/get_encryption_key": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "key": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "devices/get_states": {
+    "kinds": [
+      "object"
+    ],
+    "keyed": {
+      "kinds": [
+        "string"
+      ]
+    }
+  },
+  "devices/list": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "configured": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "address": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "api_enabled": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "api_encrypted": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "area": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "bluetooth_mac": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "board_id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "bootloader": {
+              "null": true
+            },
+            "build_size_bytes": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "comment": {
+              "null": true
+            },
+            "configuration": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "current_version": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "directly_referenced_integrations": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "ethernet_mac": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "expected_config_hash": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "friendly_name": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "has_pending_changes": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "ip": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "labels": {
+              "kinds": [
+                "array"
+              ]
+            },
+            "loaded_integrations": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "loaded_platforms": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "logger_baud_rate": {
+              "null": true
+            },
+            "logger_interface": {
+              "kinds": [
+                "string"
+              ],
+              "null": true
+            },
+            "mac_address": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "mcu": {
+              "null": true
+            },
+            "mdns_disabled": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "migration_available": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "name_add_mac_suffix": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "ota_encryption_required": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "ota_partition_access": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "ota_signing_key": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "pending_changes_via_hash": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "runtime_state": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "active_source": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "api_encryption_active": {
+                  "null": true
+                },
+                "deployed_config_hash": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "deployed_identity_live": {
+                  "kinds": [
+                    "boolean"
+                  ]
+                },
+                "deployed_version": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "ip_addresses": {
+                  "kinds": [
+                    "array"
+                  ]
+                },
+                "network": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "offline_seconds": {
+                  "null": true
+                },
+                "ota_signed": {
+                  "kinds": [
+                    "boolean"
+                  ]
+                },
+                "queued_update": {
+                  "kinds": [
+                    "boolean"
+                  ]
+                },
+                "state": {
+                  "kinds": [
+                    "string"
+                  ]
+                }
+              }
+            },
+            "target_platform": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "update_available": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "uses_deep_sleep": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "uses_mqtt": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "web_port": {
+              "kinds": [
+                "integer"
+              ],
+              "null": true
+            }
+          }
+        }
+      },
+      "importable": {
+        "kinds": [
+          "array"
+        ]
+      }
+    }
+  },
+  "devices/list_archived": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "devices/stop_stream": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "cancelled": {
+        "kinds": [
+          "boolean"
+        ]
+      }
+    }
+  },
+  "devices/troubleshoot": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "address": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "configuration": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "dns_addresses": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "string"
+          ]
+        }
+      },
+      "dns_had_cached_failure": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "dns_inconclusive": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "dns_resolved": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "icmp_available": {
+        "null": true
+      },
+      "mdns_addresses": {
+        "kinds": [
+          "array"
+        ]
+      },
+      "mdns_has_cached_trace": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "mdns_has_live_anchor_ptr": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "mdns_inconclusive": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "ping_attempted": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "ping_rtt_ms": {
+        "null": true
+      },
+      "ping_target": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "ping_target_source": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "zeroconf_running": {
+        "kinds": [
+          "boolean"
+        ]
+      }
+    }
+  },
+  "editor/migrate_config": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "changes": {
+        "kinds": [
+          "array"
+        ]
+      },
+      "yaml_diff": {
+        "null": true
+      }
+    }
+  },
+  "firmware/get_binaries": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "description": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "file": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "title": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "firmware/get_job": {
+    "null": true
+  },
+  "firmware/get_jobs": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "labels/list": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "onboarding/get_state": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "completed_version": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "current_version": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "steps": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "status": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "ping": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "pong": {
+        "kinds": [
+          "boolean"
+        ]
+      }
+    }
+  },
+  "remote_build/get_identity": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "dashboard_id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "esphome_version": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "listener_addresses": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "string"
+          ]
+        }
+      },
+      "listener_bound": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "listener_host": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "listener_port": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "pin_sha256": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "receiver_role_active": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "server_version": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "remote_build/get_offloader_settings": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "include_local_in_pool": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "pairings": {
+        "kinds": [
+          "array"
+        ]
+      },
+      "remote_builds_enabled": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "version_match_policy": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "remote_build/get_settings": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "cleanup_ttl_seconds": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "enabled": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "peers": {
+        "kinds": [
+          "array"
+        ]
+      }
+    }
+  },
+  "version_history/get_diff": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "configuration": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "diff": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "sha": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "version_history/get_version": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "configuration": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "content": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "sha": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "version_history/list_deleted": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "version_history/list_versions": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "author": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "message": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "sha": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "short_sha": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "timestamp": {
+          "kinds": [
+            "integer"
+          ]
+        }
+      }
+    }
+  },
+  "yaml/search": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "configuration": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "device_name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "friendly_name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "matches": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "after": {
+                "kinds": [
+                  "array"
+                ],
+                "items": {
+                  "kinds": [
+                    "string"
+                  ]
+                }
+              },
+              "before": {
+                "kinds": [
+                  "array"
+                ],
+                "items": {
+                  "kinds": [
+                    "string"
+                  ]
+                }
+              },
+              "line_number": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "line_text": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        "total_matches": {
+          "kinds": [
+            "integer"
+          ]
+        }
+      }
+    }
+  }
+}

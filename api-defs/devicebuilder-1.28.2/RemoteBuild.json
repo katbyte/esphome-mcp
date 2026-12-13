@@ -1,0 +1,1220 @@
+{
+  "Name": "RemoteBuild",
+  "Tag": "remote_build",
+  "Operations": [
+    {
+      "Name": "RemoteBuildApprovePeer",
+      "OperationId": "remote_build/approve_peer",
+      "Method": "CALL",
+      "Path": "remote_build/approve_peer",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RemoteBuildSettingsView"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/approve_peer",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RemoteBuildApprovePeerFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildDownloadArtifacts",
+      "OperationId": "remote_build/download_artifacts",
+      "Method": "CALL",
+      "Path": "remote_build/download_artifacts",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Any"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/download_artifacts",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RemoteBuildDownloadArtifactsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildEditPairingEndpoint",
+      "OperationId": "remote_build/edit_pairing_endpoint",
+      "Method": "CALL",
+      "Path": "remote_build/edit_pairing_endpoint",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PairingSummary"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/edit_pairing_endpoint",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RemoteBuildEditPairingEndpointFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildGetIdentity",
+      "OperationId": "remote_build/get_identity",
+      "Method": "CALL",
+      "Path": "remote_build/get_identity",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "IdentityView"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/get_identity",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "RemoteBuildGetOffloaderSettings",
+      "OperationId": "remote_build/get_offloader_settings",
+      "Method": "CALL",
+      "Path": "remote_build/get_offloader_settings",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "OffloaderRemoteBuildSettingsView"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/get_offloader_settings",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "RemoteBuildGetSettings",
+      "OperationId": "remote_build/get_settings",
+      "Method": "CALL",
+      "Path": "remote_build/get_settings",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RemoteBuildSettingsView"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/get_settings",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "RemoteBuildPreviewPair",
+      "OperationId": "remote_build/preview_pair",
+      "Method": "CALL",
+      "Path": "remote_build/preview_pair",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Any"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/preview_pair",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RemoteBuildPreviewPairFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildRemovePeer",
+      "OperationId": "remote_build/remove_peer",
+      "Method": "CALL",
+      "Path": "remote_build/remove_peer",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RemoteBuildSettingsView"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/remove_peer",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RemoteBuildRemovePeerFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildRequestPair",
+      "OperationId": "remote_build/request_pair",
+      "Method": "CALL",
+      "Path": "remote_build/request_pair",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PairingSummary"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/request_pair",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RemoteBuildRequestPairFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildResetPeerBuildEnv",
+      "OperationId": "remote_build/reset_peer_build_env",
+      "Method": "CALL",
+      "Path": "remote_build/reset_peer_build_env",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FirmwareJob"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/reset_peer_build_env",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RemoteBuildResetPeerBuildEnvFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildRotateIdentity",
+      "OperationId": "remote_build/rotate_identity",
+      "Method": "CALL",
+      "Path": "remote_build/rotate_identity",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "IdentityView"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/rotate_identity",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "RemoteBuildSetOffloaderSettings",
+      "OperationId": "remote_build/set_offloader_settings",
+      "Method": "CALL",
+      "Path": "remote_build/set_offloader_settings",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "OffloaderRemoteBuildSettingsView"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/set_offloader_settings",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RemoteBuildSetOffloaderSettingsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildSetPairingEnabled",
+      "OperationId": "remote_build/set_pairing_enabled",
+      "Method": "CALL",
+      "Path": "remote_build/set_pairing_enabled",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PairingSummary"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/set_pairing_enabled",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RemoteBuildSetPairingEnabledFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildSetPairingWindow",
+      "OperationId": "remote_build/set_pairing_window",
+      "Method": "CALL",
+      "Path": "remote_build/set_pairing_window",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PairingWindowState"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/set_pairing_window",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RemoteBuildSetPairingWindowFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildSetSettings",
+      "OperationId": "remote_build/set_settings",
+      "Method": "CALL",
+      "Path": "remote_build/set_settings",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RemoteBuildSettingsView"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/set_settings",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RemoteBuildSetSettingsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildUnpair",
+      "OperationId": "remote_build/unpair",
+      "Method": "CALL",
+      "Path": "remote_build/unpair",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Boolean"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "remote_build/unpair",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RemoteBuildUnpairFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "IdentityView",
+      "SchemaName": "IdentityView",
+      "Fields": [
+        {
+          "Name": "DashboardId",
+          "JsonName": "dashboard_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EsphomeVersion",
+          "JsonName": "esphome_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ListenerAddresses",
+          "JsonName": "listener_addresses",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ListenerBound",
+          "JsonName": "listener_bound",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ListenerHost",
+          "JsonName": "listener_host",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ListenerPort",
+          "JsonName": "listener_port",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "PinSha256",
+          "JsonName": "pin_sha256",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReceiverRoleActive",
+          "JsonName": "receiver_role_active",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ServerVersion",
+          "JsonName": "server_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "OffloaderRemoteBuildSettingsView",
+      "SchemaName": "OffloaderRemoteBuildSettingsView",
+      "Fields": [
+        {
+          "Name": "IncludeLocalInPool",
+          "JsonName": "include_local_in_pool",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pairings",
+          "JsonName": "pairings",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "PairingSummary"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemoteBuildsEnabled",
+          "JsonName": "remote_builds_enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VersionMatchPolicy",
+          "JsonName": "version_match_policy",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "OffloaderRemoteBuildSettingsViewVersionMatchPolicy"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PairingSummary",
+      "SchemaName": "PairingSummary",
+      "Fields": [
+        {
+          "Name": "AnalyzeMemorySupported",
+          "JsonName": "analyze_memory_supported",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "AutoProvisionSupported",
+          "JsonName": "auto_provision_supported",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Connected",
+          "JsonName": "connected",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Connecting",
+          "JsonName": "connecting",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Enabled",
+          "JsonName": "enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EsphomeVersion",
+          "JsonName": "esphome_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FriendlyName",
+          "JsonName": "friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HaAddon",
+          "JsonName": "ha_addon",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Label",
+          "JsonName": "label",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastConnectError",
+          "JsonName": "last_connect_error",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PairedAt",
+          "JsonName": "paired_at",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PinSha256",
+          "JsonName": "pin_sha256",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReceiverHostname",
+          "JsonName": "receiver_hostname",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReceiverLabelAuto",
+          "JsonName": "receiver_label_auto",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReceiverPort",
+          "JsonName": "receiver_port",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ResetBuildEnvSupported",
+          "JsonName": "reset_build_env_supported",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PairingSummaryStatus"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PairingWindowState",
+      "SchemaName": "PairingWindowState",
+      "Fields": [
+        {
+          "Name": "ExpiresInSeconds",
+          "JsonName": "expires_in_seconds",
+          "Type": {
+            "Type": "Double"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Open",
+          "JsonName": "open",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PeerSummary",
+      "SchemaName": "PeerSummary",
+      "Fields": [
+        {
+          "Name": "Connected",
+          "JsonName": "connected",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DashboardId",
+          "JsonName": "dashboard_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FriendlyName",
+          "JsonName": "friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HaAddon",
+          "JsonName": "ha_addon",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Label",
+          "JsonName": "label",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LabelAuto",
+          "JsonName": "label_auto",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PairedAt",
+          "JsonName": "paired_at",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PeerIp",
+          "JsonName": "peer_ip",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PinSha256",
+          "JsonName": "pin_sha256",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PeerSummaryStatus"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildApprovePeerFields",
+      "SchemaName": "RemoteBuildApprovePeerFields",
+      "Fields": [
+        {
+          "Name": "DashboardId",
+          "JsonName": "dashboard_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildDownloadArtifactsFields",
+      "SchemaName": "RemoteBuildDownloadArtifactsFields",
+      "Fields": [
+        {
+          "Name": "JobId",
+          "JsonName": "job_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PinSha256",
+          "JsonName": "pin_sha256",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildEditPairingEndpointFields",
+      "SchemaName": "RemoteBuildEditPairingEndpointFields",
+      "Fields": [
+        {
+          "Name": "Hostname",
+          "JsonName": "hostname",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PinSha256",
+          "JsonName": "pin_sha256",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Port",
+          "JsonName": "port",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildPreviewPairFields",
+      "SchemaName": "RemoteBuildPreviewPairFields",
+      "Fields": [
+        {
+          "Name": "Hostname",
+          "JsonName": "hostname",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Port",
+          "JsonName": "port",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildRemovePeerFields",
+      "SchemaName": "RemoteBuildRemovePeerFields",
+      "Fields": [
+        {
+          "Name": "DashboardId",
+          "JsonName": "dashboard_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildRequestPairFields",
+      "SchemaName": "RemoteBuildRequestPairFields",
+      "Fields": [
+        {
+          "Name": "Hostname",
+          "JsonName": "hostname",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OffloaderLabel",
+          "JsonName": "offloader_label",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OffloaderLabelAuto",
+          "JsonName": "offloader_label_auto",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "PairingKey",
+          "JsonName": "pairing_key",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "PinSha256",
+          "JsonName": "pin_sha256",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Port",
+          "JsonName": "port",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReceiverLabel",
+          "JsonName": "receiver_label",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReceiverLabelAuto",
+          "JsonName": "receiver_label_auto",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildResetPeerBuildEnvFields",
+      "SchemaName": "RemoteBuildResetPeerBuildEnvFields",
+      "Fields": [
+        {
+          "Name": "PinSha256",
+          "JsonName": "pin_sha256",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildSetOffloaderSettingsFields",
+      "SchemaName": "RemoteBuildSetOffloaderSettingsFields",
+      "Fields": [
+        {
+          "Name": "IncludeLocalInPool",
+          "JsonName": "include_local_in_pool",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "RemoteBuildsEnabled",
+          "JsonName": "remote_builds_enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "VersionMatchPolicy",
+          "JsonName": "version_match_policy",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildSetPairingEnabledFields",
+      "SchemaName": "RemoteBuildSetPairingEnabledFields",
+      "Fields": [
+        {
+          "Name": "Enabled",
+          "JsonName": "enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PinSha256",
+          "JsonName": "pin_sha256",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildSetPairingWindowFields",
+      "SchemaName": "RemoteBuildSetPairingWindowFields",
+      "Fields": [
+        {
+          "Name": "Open",
+          "JsonName": "open",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildSetSettingsFields",
+      "SchemaName": "RemoteBuildSetSettingsFields",
+      "Fields": [
+        {
+          "Name": "CleanupTtlSeconds",
+          "JsonName": "cleanup_ttl_seconds",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Enabled",
+          "JsonName": "enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildSettingsView",
+      "SchemaName": "RemoteBuildSettingsView",
+      "Fields": [
+        {
+          "Name": "CleanupTtlSeconds",
+          "JsonName": "cleanup_ttl_seconds",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Enabled",
+          "JsonName": "enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Peers",
+          "JsonName": "peers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "PeerSummary"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RemoteBuildUnpairFields",
+      "SchemaName": "RemoteBuildUnpairFields",
+      "Fields": [
+        {
+          "Name": "PinSha256",
+          "JsonName": "pin_sha256",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "OffloaderRemoteBuildSettingsViewVersionMatchPolicy",
+      "SchemaName": "OffloaderRemoteBuildSettingsViewVersionMatchPolicy",
+      "Values": [
+        {
+          "Name": "OffloaderRemoteBuildSettingsViewVersionMatchPolicyAny",
+          "Value": "any"
+        },
+        {
+          "Name": "OffloaderRemoteBuildSettingsViewVersionMatchPolicyRelease",
+          "Value": "release"
+        },
+        {
+          "Name": "OffloaderRemoteBuildSettingsViewVersionMatchPolicyExact",
+          "Value": "exact"
+        },
+        {
+          "Name": "OffloaderRemoteBuildSettingsViewVersionMatchPolicyExactRequired",
+          "Value": "exact_required"
+        }
+      ]
+    },
+    {
+      "Name": "PairingSummaryStatus",
+      "SchemaName": "PairingSummaryStatus",
+      "Values": [
+        {
+          "Name": "PairingSummaryStatusPending",
+          "Value": "pending"
+        },
+        {
+          "Name": "PairingSummaryStatusApproved",
+          "Value": "approved"
+        }
+      ]
+    },
+    {
+      "Name": "PeerSummaryStatus",
+      "SchemaName": "PeerSummaryStatus",
+      "Values": [
+        {
+          "Name": "PeerSummaryStatusPending",
+          "Value": "pending"
+        },
+        {
+          "Name": "PeerSummaryStatusApproved",
+          "Value": "approved"
+        }
+      ]
+    }
+  ]
+}

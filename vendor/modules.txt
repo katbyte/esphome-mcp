@@ -1,0 +1,283 @@
+# github.com/coder/websocket v1.8.15
+## explicit; go 1.23
+github.com/coder/websocket
+github.com/coder/websocket/internal/bpool
+github.com/coder/websocket/internal/errd
+github.com/coder/websocket/internal/util
+github.com/coder/websocket/internal/wsjs
+# github.com/flynn/noise v1.1.0
+## explicit; go 1.16
+github.com/flynn/noise
+# github.com/gookit/color v1.6.1
+## explicit; go 1.18
+github.com/gookit/color
+# github.com/inconshreveable/mousetrap v1.1.0
+## explicit; go 1.18
+github.com/inconshreveable/mousetrap
+# github.com/katbyte/go-kt v0.9.2
+## explicit; go 1.27.0
+github.com/katbyte/go-kt/clog
+github.com/katbyte/go-kt/httpc
+github.com/katbyte/go-kt/version
+# github.com/katbyte/home-assistant-mcp v0.1.1 => ../home-assistant-mcp
+## explicit; go 1.27.0
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/aitaskpreferences
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/analytics
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/applicationcredentials
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/assistpipeline
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/assistpipelinedevice
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/assistpipelinelanguage
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/assistpipelinepipeline
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/assistpipelinepipelinedebug
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/assistsatellite
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/auth
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/automation
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/backup
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/backupagents
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/backupconfig
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/blueprint
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/bluetooth
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/brands
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/calendarevent
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/camera
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/camerawebrtc
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/cloud
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/cloudalexa
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/cloudalexaentities
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/cloudcloudhook
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/cloudgoogleassistant
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/cloudgoogleassistantentities
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/cloudonboarding
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/cloudremote
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/cloudtts
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/cloudwebrtc
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/conditionplatforms
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configarearegistry
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configauth
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configauthproviderhomeassistant
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configcategoryregistry
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configcore
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configdeviceregistry
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configentityregistry
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configentityregistrysettings
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configentries
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configentriesflow
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configentriessubentries
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configfloorregistry
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/configlabelregistry
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/conversation
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/conversationagent
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/conversationagenthomeassistant
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/conversationchatlog
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/conversationsentences
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/core
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/counter
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/debugconsole
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/debugconsolewarning
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/deviceautomationaction
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/deviceautomationcondition
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/deviceautomationtrigger
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/dhcp
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/diagnostics
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/dynalite
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/energy
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/entity
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/esphome
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/frontend
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/genericcamera
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/group
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/hardware
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/hassioupdate
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/hassioupdateconfig
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/history
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/historystats
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/homeassistantclient
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/homeassistantcore
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/homeassistantexposeentity
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/homeassistantexposenewentities
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/httpconfig
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/httpserver
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/imageupload
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/inputboolean
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/inputbutton
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/inputdatetime
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/inputnumber
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/inputselect
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/inputtext
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/insteonaldb
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/insteonconfig
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/insteonconfigdeviceoverride
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/insteondevice
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/insteondeviceadd
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/insteonproperties
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/insteonscene
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/insteonscenes
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/integration
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/knx
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/labs
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/lcn
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/lcndevices
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/lcnentities
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/llmapi
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/logbook
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/logger
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/lorawandevices
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/lovelace
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/lovelaceconfig
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/lovelacedashboards
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/lovelaceresources
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/manifest
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/maptiles
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/marketplace
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/marketplacecritical
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/marketplacegithub
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/marketplacerepositories
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/marketplacerepository
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/marketplacewarning
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/matter
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/mediaplayer
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/mediasource
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/mediasourcelocalsource
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/mobileapp
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/modbusconnections
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/moldindicator
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/mqtt
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/mqttdevice
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/network
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/notifyhtml5
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/number
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/otbr
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/persistentnotification
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/person
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/radiofrequency
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/recorder
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/recorderentityoptions
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/repairs
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/schedule
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/script
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/search
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/sendspin
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/sensor
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/shoppinglist
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/shoppinglistitems
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/ssdp
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/statistics
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/sttengine
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/supervisor
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/supervisoringress
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/systemhealth
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/systemlog
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/tag
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/template
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/thread
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/threshold
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/timedate
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/timer
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/timerlistitem
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/todoitem
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/trace
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/tracedebug
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/tracedebugbreakpoint
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/triggerplatforms
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/ttsengine
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/update
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/usageprediction
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/usb
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/vacuum
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/wakeword
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/weather
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/webhook
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/webrtc
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/wyoming
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zeroconf
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zha
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zhaconfiguration
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zhadevices
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zhadevicesclusters
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zhadevicesclustersattributes
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zhagroup
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zhagroupmembers
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zhagroups
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zhanetwork
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zhanetworkbackups
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zhatopology
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zone
+github.com/katbyte/home-assistant-mcp/sdk/homeassistant/zwavejs
+github.com/katbyte/home-assistant-mcp/sdk/homeassistanttest
+github.com/katbyte/home-assistant-mcp/sdk/homeassistantws
+# github.com/katbyte/pandorest v0.14.1 => ../../pandorest
+## explicit; go 1.27.0
+github.com/katbyte/pandorest
+github.com/katbyte/pandorest/client
+github.com/katbyte/pandorest/config
+github.com/katbyte/pandorest/definitions
+github.com/katbyte/pandorest/differ
+github.com/katbyte/pandorest/generator
+github.com/katbyte/pandorest/importer
+github.com/katbyte/pandorest/importer/workarounds
+github.com/katbyte/pandorest/jsonrpc
+github.com/katbyte/pandorest/openapi
+github.com/katbyte/pandorest/python
+github.com/katbyte/pandorest/shapes
+github.com/katbyte/pandorest/sweep
+# github.com/kr/pretty v0.3.1
+## explicit; go 1.12
+# github.com/sirupsen/logrus v1.10.2
+## explicit; go 1.23
+github.com/sirupsen/logrus
+# github.com/spf13/cobra v1.10.2
+## explicit; go 1.15
+github.com/spf13/cobra
+# github.com/spf13/pflag v1.0.10
+## explicit; go 1.12
+github.com/spf13/pflag
+# github.com/xo/terminfo v0.0.0-20220910002029-abceb7e1c41e
+## explicit; go 1.19
+github.com/xo/terminfo
+# golang.org/x/crypto v0.61.0
+## explicit; go 1.26.0
+golang.org/x/crypto/blake2b
+golang.org/x/crypto/blake2s
+golang.org/x/crypto/chacha20
+golang.org/x/crypto/chacha20poly1305
+golang.org/x/crypto/curve25519
+golang.org/x/crypto/internal/alias
+golang.org/x/crypto/internal/poly1305
+# golang.org/x/sys v0.51.0
+## explicit; go 1.26.0
+golang.org/x/sys/cpu
+golang.org/x/sys/unix
+golang.org/x/sys/windows
+# google.golang.org/protobuf v1.36.12
+## explicit; go 1.23
+google.golang.org/protobuf/encoding/prototext
+google.golang.org/protobuf/encoding/protowire
+google.golang.org/protobuf/internal/descfmt
+google.golang.org/protobuf/internal/descopts
+google.golang.org/protobuf/internal/detrand
+google.golang.org/protobuf/internal/editiondefaults
+google.golang.org/protobuf/internal/encoding/defval
+google.golang.org/protobuf/internal/encoding/messageset
+google.golang.org/protobuf/internal/encoding/tag
+google.golang.org/protobuf/internal/encoding/text
+google.golang.org/protobuf/internal/errors
+google.golang.org/protobuf/internal/filedesc
+google.golang.org/protobuf/internal/filetype
+google.golang.org/protobuf/internal/flags
+google.golang.org/protobuf/internal/genid
+google.golang.org/protobuf/internal/impl
+google.golang.org/protobuf/internal/order
+google.golang.org/protobuf/internal/pragma
+google.golang.org/protobuf/internal/protolazy
+google.golang.org/protobuf/internal/set
+google.golang.org/protobuf/internal/strs
+google.golang.org/protobuf/internal/version
+google.golang.org/protobuf/proto
+google.golang.org/protobuf/reflect/protoreflect
+google.golang.org/protobuf/reflect/protoregistry
+google.golang.org/protobuf/runtime/protoiface
+google.golang.org/protobuf/runtime/protoimpl
+google.golang.org/protobuf/types/descriptorpb
+# github.com/katbyte/home-assistant-mcp => ../home-assistant-mcp
+# github.com/katbyte/pandorest => ../../pandorest

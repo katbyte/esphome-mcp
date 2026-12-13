@@ -1,0 +1,1314 @@
+{
+  "Name": "Components",
+  "Tag": "components",
+  "Operations": [
+    {
+      "Name": "ComponentsGetCategories",
+      "OperationId": "components/get_categories",
+      "Method": "CALL",
+      "Path": "components/get_categories",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "components/get_categories",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ComponentsGetCategoriesFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ComponentsGetComponentBodies",
+      "OperationId": "components/get_component_bodies",
+      "Method": "CALL",
+      "Path": "components/get_component_bodies",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ComponentCatalogEntry"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "components/get_component_bodies",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ComponentsGetComponentBodiesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ComponentsGetComponents",
+      "OperationId": "components/get_components",
+      "Method": "CALL",
+      "Path": "components/get_components",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PagedComponentsResponse"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "components/get_components",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ComponentsGetComponentsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ComponentsGetIntegrationDocs",
+      "OperationId": "components/get_integration_docs",
+      "Method": "CALL",
+      "Path": "components/get_integration_docs",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "IntegrationDocEntry"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "components/get_integration_docs",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ComponentsGetPinRegistryModes",
+      "OperationId": "components/get_pin_registry_modes",
+      "Method": "CALL",
+      "Path": "components/get_pin_registry_modes",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "components/get_pin_registry_modes",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ComponentCatalogEntry",
+      "SchemaName": "ComponentCatalogEntry",
+      "Fields": [
+        {
+          "Name": "BusConstraints",
+          "JsonName": "bus_constraints",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Category",
+          "JsonName": "category",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigEntries",
+          "JsonName": "config_entries",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ConfigEntry"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Dependencies",
+          "JsonName": "dependencies",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DocsUrl",
+          "JsonName": "docs_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IdClasses",
+          "JsonName": "id_classes",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "IdClassesByVariant",
+          "JsonName": "id_classes_by_variant",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "List",
+                "NestedItem": {
+                  "Type": "String"
+                }
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ImageUrl",
+          "JsonName": "image_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MultiConf",
+          "JsonName": "multi_conf",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Provides",
+          "JsonName": "provides",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProvidesIdPaths",
+          "JsonName": "provides_id_paths",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "List",
+              "NestedItem": {
+                "Type": "List",
+                "NestedItem": {
+                  "Type": "String"
+                }
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "RequiredGroups",
+          "JsonName": "required_groups",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "RequiredGroup"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportedPlatforms",
+          "JsonName": "supported_platforms",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ComponentCatalogIndexEntry",
+      "SchemaName": "ComponentCatalogIndexEntry",
+      "Fields": [
+        {
+          "Name": "BusConstraints",
+          "JsonName": "bus_constraints",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Category",
+          "JsonName": "category",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Dependencies",
+          "JsonName": "dependencies",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DocsUrl",
+          "JsonName": "docs_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IdClasses",
+          "JsonName": "id_classes",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "IdClassesByVariant",
+          "JsonName": "id_classes_by_variant",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "List",
+                "NestedItem": {
+                  "Type": "String"
+                }
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ImageUrl",
+          "JsonName": "image_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MultiConf",
+          "JsonName": "multi_conf",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Provides",
+          "JsonName": "provides",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProvidesIdPaths",
+          "JsonName": "provides_id_paths",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "List",
+              "NestedItem": {
+                "Type": "List",
+                "NestedItem": {
+                  "Type": "String"
+                }
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportedPlatforms",
+          "JsonName": "supported_platforms",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "UnderlyingCategory",
+          "JsonName": "underlying_category",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ComponentsGetCategoriesFields",
+      "SchemaName": "ComponentsGetCategoriesFields",
+      "Fields": [
+        {
+          "Name": "BoardId",
+          "JsonName": "board_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "ComponentsGetComponentBodiesFields",
+      "SchemaName": "ComponentsGetComponentBodiesFields",
+      "Fields": [
+        {
+          "Name": "BoardId",
+          "JsonName": "board_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "ComponentIds",
+          "JsonName": "component_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "ComponentsGetComponentsFields",
+      "SchemaName": "ComponentsGetComponentsFields",
+      "Fields": [
+        {
+          "Name": "BoardId",
+          "JsonName": "board_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Category",
+          "JsonName": "category",
+          "Type": {
+            "Type": "Any"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "ExcludeCategory",
+          "JsonName": "exclude_category",
+          "Type": {
+            "Type": "Any"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Limit",
+          "JsonName": "limit",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Offset",
+          "JsonName": "offset",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Provides",
+          "JsonName": "provides",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Query",
+          "JsonName": "query",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntry",
+      "SchemaName": "ConfigEntry",
+      "Fields": [
+        {
+          "Name": "Advanced",
+          "JsonName": "advanced",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "AllowCustomValue",
+          "JsonName": "allow_custom_value",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigEntries",
+          "JsonName": "config_entries",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "DefaultValue",
+          "JsonName": "default_value",
+          "Type": {
+            "Type": "Any"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "DependsOn",
+          "JsonName": "depends_on",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "DependsOnComponent",
+          "JsonName": "depends_on_component",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "DependsOnValue",
+          "JsonName": "depends_on_value",
+          "Type": {
+            "Type": "Any"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "DependsOnValueAny",
+          "JsonName": "depends_on_value_any",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "DependsOnValueNot",
+          "JsonName": "depends_on_value_not",
+          "Type": {
+            "Type": "Any"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "DisplayFormat",
+          "JsonName": "display_format",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "DurationMinUnit",
+          "JsonName": "duration_min_unit",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ExclusiveGroup",
+          "JsonName": "exclusive_group",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "FromPreset",
+          "JsonName": "from_preset",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Group",
+          "JsonName": "group",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "HelpLink",
+          "JsonName": "help_link",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Hidden",
+          "JsonName": "hidden",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Label",
+          "JsonName": "label",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Locked",
+          "JsonName": "locked",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MaybeKey",
+          "JsonName": "maybe_key",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "MultiValue",
+          "JsonName": "multi_value",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Options",
+          "JsonName": "options",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ConfigValueOption"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "PinFeatures",
+          "JsonName": "pin_features",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "PinMode",
+          "JsonName": "pin_mode",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntryPinMode"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "PlatformDefaults",
+          "JsonName": "platform_defaults",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "PlatformOptions",
+          "JsonName": "platform_options",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "List",
+              "NestedItem": {
+                "Type": "Reference",
+                "ReferenceName": "ConfigValueOption"
+              }
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "PlatformType",
+          "JsonName": "platform_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Range",
+          "JsonName": "range",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Double"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ReferencesClass",
+          "JsonName": "references_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ReferencesComponent",
+          "JsonName": "references_component",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Registry",
+          "JsonName": "registry",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Required",
+          "JsonName": "required",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RequiredGroups",
+          "JsonName": "required_groups",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "RequiredGroup"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Suggestions",
+          "JsonName": "suggestions",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "SupportedPlatforms",
+          "JsonName": "supported_platforms",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Templatable",
+          "JsonName": "templatable",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TranslationKey",
+          "JsonName": "translation_key",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "TranslationParams",
+          "JsonName": "translation_params",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntryType"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UnitOptions",
+          "JsonName": "unit_options",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigValueOption",
+      "SchemaName": "ConfigValueOption",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Label",
+          "JsonName": "label",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Variants",
+          "JsonName": "variants",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "IntegrationDocEntry",
+      "SchemaName": "IntegrationDocEntry",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PagedComponentsResponse",
+      "SchemaName": "PagedComponentsResponse",
+      "Fields": [
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Components",
+          "JsonName": "components",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ComponentCatalogIndexEntry"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Limit",
+          "JsonName": "limit",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Offset",
+          "JsonName": "offset",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Total",
+          "JsonName": "total",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RequiredGroup",
+      "SchemaName": "RequiredGroup",
+      "Fields": [
+        {
+          "Name": "Keys",
+          "JsonName": "keys",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Kind",
+          "JsonName": "kind",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RequiredGroupKind"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "ConfigEntryPinMode",
+      "SchemaName": "ConfigEntryPinMode",
+      "Values": [
+        {
+          "Name": "ConfigEntryPinModeInput",
+          "Value": "input"
+        },
+        {
+          "Name": "ConfigEntryPinModeOutput",
+          "Value": "output"
+        },
+        {
+          "Name": "ConfigEntryPinModeInputOutput",
+          "Value": "input_output"
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntryType",
+      "SchemaName": "ConfigEntryType",
+      "Values": [
+        {
+          "Name": "ConfigEntryTypeString",
+          "Value": "string"
+        },
+        {
+          "Name": "ConfigEntryTypeSecureString",
+          "Value": "secure_string"
+        },
+        {
+          "Name": "ConfigEntryTypeInteger",
+          "Value": "integer"
+        },
+        {
+          "Name": "ConfigEntryTypeFloat",
+          "Value": "float"
+        },
+        {
+          "Name": "ConfigEntryTypeBoolean",
+          "Value": "boolean"
+        },
+        {
+          "Name": "ConfigEntryTypePin",
+          "Value": "pin"
+        },
+        {
+          "Name": "ConfigEntryTypeTimePeriod",
+          "Value": "time_period"
+        },
+        {
+          "Name": "ConfigEntryTypeFloatWithUnit",
+          "Value": "float_with_unit"
+        },
+        {
+          "Name": "ConfigEntryTypeIcon",
+          "Value": "icon"
+        },
+        {
+          "Name": "ConfigEntryTypeId",
+          "Value": "id"
+        },
+        {
+          "Name": "ConfigEntryTypeTrigger",
+          "Value": "trigger"
+        },
+        {
+          "Name": "ConfigEntryTypeColor",
+          "Value": "color"
+        },
+        {
+          "Name": "ConfigEntryTypeMacAddress",
+          "Value": "mac_address"
+        },
+        {
+          "Name": "ConfigEntryTypeLambda",
+          "Value": "lambda"
+        },
+        {
+          "Name": "ConfigEntryTypeJson",
+          "Value": "json"
+        },
+        {
+          "Name": "ConfigEntryTypeNested",
+          "Value": "nested"
+        },
+        {
+          "Name": "ConfigEntryTypeMap",
+          "Value": "map"
+        },
+        {
+          "Name": "ConfigEntryTypeRegistryList",
+          "Value": "registry_list"
+        },
+        {
+          "Name": "ConfigEntryTypeLabel",
+          "Value": "label"
+        },
+        {
+          "Name": "ConfigEntryTypeDivider",
+          "Value": "divider"
+        },
+        {
+          "Name": "ConfigEntryTypeAlert",
+          "Value": "alert"
+        },
+        {
+          "Name": "ConfigEntryTypeUnknown",
+          "Value": "unknown"
+        }
+      ]
+    },
+    {
+      "Name": "RequiredGroupKind",
+      "SchemaName": "RequiredGroupKind",
+      "Values": [
+        {
+          "Name": "RequiredGroupKindExactlyOne",
+          "Value": "exactly_one"
+        },
+        {
+          "Name": "RequiredGroupKindAtLeastOne",
+          "Value": "at_least_one"
+        },
+        {
+          "Name": "RequiredGroupKindAtMostOne",
+          "Value": "at_most_one"
+        },
+        {
+          "Name": "RequiredGroupKindNoneOrAll",
+          "Value": "none_or_all"
+        }
+      ]
+    }
+  ]
+}

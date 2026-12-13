@@ -1,0 +1,60 @@
+---
+name: tests
+on:
+  push:
+    branches: [ 'main' ]
+  pull_request:
+    types: ['opened', 'synchronize']
+    paths:
+      - '**.go'
+      - 'go.mod'
+      - 'go.sum'
+      - 'vendor/**'
+      - 'makefile'
+      - '.scripts/testenv.sh'
+      - 'acceptance/**'
+      # sdk/pandorest's tests read the spec again, failing when api-defs/ or the generated client is stale
+      - 'api-defs/**'
+      - '.github/workflows/pr-acceptance.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # the unit tests need no dashboard: the client against a stand-in, and the spec reader on its own
+  unit:
+    name: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: ./.go-version
+      - run: make test
+
+  sdk:
+    name: acceptance (the clients against a real ESPHome dashboard and devices)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: ./.go-version
+
+      # the script that starts the dashboard needs these, and says so itself when one is missing
+      - name: Check prerequisites
+        run: command -v python3 docker
+
+      # make owns the containers, so CI runs exactly what a developer runs
+      - name: Run the client suites
+        run: make testacc-sdk
+
+      - name: Tear down
+        if: always()
+        run: ESPHOME_TEST_CONTAINER=esphome-mcp-sdk ESPHOME_TEST_DATA="$HOME/.cache/esphome-mcp/testenv/sdk" .scripts/testenv.sh down || true

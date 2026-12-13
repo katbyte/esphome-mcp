@@ -1,0 +1,367 @@
+{
+  "Name": "Common",
+  "Models": [
+    {
+      "Name": "FirmwareJob",
+      "SchemaName": "FirmwareJob",
+      "Fields": [
+        {
+          "Name": "CompileEndedAt",
+          "JsonName": "compile_ended_at",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "CompileStartedAt",
+          "JsonName": "compile_started_at",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "CompletedAt",
+          "JsonName": "completed_at",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DependencyReleased",
+          "JsonName": "dependency_released",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DependsOn",
+          "JsonName": "depends_on",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceFriendlyName",
+          "JsonName": "device_friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceName",
+          "JsonName": "device_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Error",
+          "JsonName": "error",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ExitCode",
+          "JsonName": "exit_code",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "FailureReason",
+          "JsonName": "failure_reason",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareJobFailureReason"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FlashBootloader",
+          "JsonName": "flash_bootloader",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsDeferredInstall",
+          "JsonName": "is_deferred_install",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "JobId",
+          "JsonName": "job_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "JobType",
+          "JsonName": "job_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareJobJobType"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NewName",
+          "JsonName": "new_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Output",
+          "JsonName": "output",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Port",
+          "JsonName": "port",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Progress",
+          "JsonName": "progress",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "RemoteJobId",
+          "JsonName": "remote_job_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemotePeer",
+          "JsonName": "remote_peer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemotePeerLabel",
+          "JsonName": "remote_peer_label",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SkipBootloader",
+          "JsonName": "skip_bootloader",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareJobSource"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SourceEsphomeVersion",
+          "JsonName": "source_esphome_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SourceLabel",
+          "JsonName": "source_label",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SourcePinSha256",
+          "JsonName": "source_pin_sha256",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StartedAt",
+          "JsonName": "started_at",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareJobStatus"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TargetEsphomeVersion",
+          "JsonName": "target_esphome_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "FirmwareJobFailureReason",
+      "SchemaName": "FirmwareJobFailureReason",
+      "Values": [
+        {
+          "Name": "FirmwareJobFailureReasonEmpty",
+          "Value": ""
+        },
+        {
+          "Name": "FirmwareJobFailureReasonProvision",
+          "Value": "provision"
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareJobJobType",
+      "SchemaName": "FirmwareJobJobType",
+      "Values": [
+        {
+          "Name": "FirmwareJobJobTypeCompile",
+          "Value": "compile"
+        },
+        {
+          "Name": "FirmwareJobJobTypeUpload",
+          "Value": "upload"
+        },
+        {
+          "Name": "FirmwareJobJobTypeInstall",
+          "Value": "install"
+        },
+        {
+          "Name": "FirmwareJobJobTypeClean",
+          "Value": "clean"
+        },
+        {
+          "Name": "FirmwareJobJobTypeResetBuildEnv",
+          "Value": "reset_build_env"
+        },
+        {
+          "Name": "FirmwareJobJobTypeRename",
+          "Value": "rename"
+        },
+        {
+          "Name": "FirmwareJobJobTypeAnalyzeMemory",
+          "Value": "analyze_memory"
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareJobSource",
+      "SchemaName": "FirmwareJobSource",
+      "Values": [
+        {
+          "Name": "FirmwareJobSourceLocal",
+          "Value": "local"
+        },
+        {
+          "Name": "FirmwareJobSourceRemote",
+          "Value": "remote"
+        },
+        {
+          "Name": "FirmwareJobSourceRemotePending",
+          "Value": "remote_pending"
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareJobStatus",
+      "SchemaName": "FirmwareJobStatus",
+      "Values": [
+        {
+          "Name": "FirmwareJobStatusQueued",
+          "Value": "queued"
+        },
+        {
+          "Name": "FirmwareJobStatusRunning",
+          "Value": "running"
+        },
+        {
+          "Name": "FirmwareJobStatusCompleted",
+          "Value": "completed"
+        },
+        {
+          "Name": "FirmwareJobStatusFailed",
+          "Value": "failed"
+        },
+        {
+          "Name": "FirmwareJobStatusCancelled",
+          "Value": "cancelled"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "Name": "Core",
+  "Tag": "core",
+  "Operations": [
+    {
+      "Name": "Ping",
+      "OperationId": "ping",
+      "Method": "CALL",
+      "Path": "ping",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PingResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "ping",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "SubscribeEvents",
+      "OperationId": "subscribe_events",
+      "Method": "CALL",
+      "Path": "subscribe_events",
+      "Description": "Streams: answers with events until it ends or is stopped. Call it through the connection's Stream.",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "subscribe_events",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PingResult",
+      "SchemaName": "PingResult",
+      "Fields": [
+        {
+          "Name": "Pong",
+          "JsonName": "pong",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

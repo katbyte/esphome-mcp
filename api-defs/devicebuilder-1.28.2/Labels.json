@@ -1,0 +1,223 @@
+{
+  "Name": "Labels",
+  "Tag": "labels",
+  "Operations": [
+    {
+      "Name": "LabelsCreate",
+      "OperationId": "labels/create",
+      "Method": "CALL",
+      "Path": "labels/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Label"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "labels/create",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LabelsCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LabelsDelete",
+      "OperationId": "labels/delete",
+      "Method": "CALL",
+      "Path": "labels/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Boolean"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "labels/delete",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LabelsDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LabelsList",
+      "OperationId": "labels/list",
+      "Method": "CALL",
+      "Path": "labels/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Label"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "labels/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "LabelsUpdate",
+      "OperationId": "labels/update",
+      "Method": "CALL",
+      "Path": "labels/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Label"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "labels/update",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LabelsUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "Label",
+      "SchemaName": "Label",
+      "Fields": [
+        {
+          "Name": "Color",
+          "JsonName": "color",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LabelsCreateFields",
+      "SchemaName": "LabelsCreateFields",
+      "Fields": [
+        {
+          "Name": "Color",
+          "JsonName": "color",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LabelsDeleteFields",
+      "SchemaName": "LabelsDeleteFields",
+      "Fields": [
+        {
+          "Name": "LabelId",
+          "JsonName": "label_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LabelsUpdateFields",
+      "SchemaName": "LabelsUpdateFields",
+      "Fields": [
+        {
+          "Name": "Color",
+          "JsonName": "color",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "LabelId",
+          "JsonName": "label_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    }
+  ]
+}

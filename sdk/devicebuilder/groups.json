@@ -1,0 +1,180 @@
+{
+  "Package": "devicebuilder",
+  "ImportPath": "github.com/katbyte/esphome-mcp/sdk/devicebuilder",
+  "Client": "github.com/katbyte/esphome-mcp/sdk/devicebuilder/devicebuilderclient",
+  "Groups": {
+    "Auth": {
+      "Package": "auth",
+      "Field": "Auth"
+    },
+    "Automations": {
+      "Package": "automations",
+      "Field": "Automations"
+    },
+    "Boards": {
+      "Package": "boards",
+      "Field": "Boards"
+    },
+    "Components": {
+      "Package": "components",
+      "Field": "Components"
+    },
+    "Config": {
+      "Package": "config",
+      "Field": "Config"
+    },
+    "Core": {
+      "Package": "core",
+      "Field": "Core"
+    },
+    "Desktop": {
+      "Package": "desktop",
+      "Field": "Desktop"
+    },
+    "Devices": {
+      "Package": "devices",
+      "Field": "Devices"
+    },
+    "Editor": {
+      "Package": "editor",
+      "Field": "Editor"
+    },
+    "Firmware": {
+      "Package": "firmware",
+      "Field": "Firmware"
+    },
+    "Labels": {
+      "Package": "labels",
+      "Field": "Labels"
+    },
+    "Onboarding": {
+      "Package": "onboarding",
+      "Field": "Onboarding"
+    },
+    "RemoteBuild": {
+      "Package": "remotebuild",
+      "Field": "RemoteBuild"
+    },
+    "VersionHistory": {
+      "Package": "versionhistory",
+      "Field": "VersionHistory"
+    },
+    "Yaml": {
+      "Package": "yaml",
+      "Field": "Yaml"
+    }
+  },
+  "Methods": {
+    "AuthLogin": "Auth",
+    "AuthLogout": "Auth",
+    "AuthRefresh": "Auth",
+    "AutomationsDelete": "Automations",
+    "AutomationsGetActions": "Automations",
+    "AutomationsGetAvailable": "Automations",
+    "AutomationsGetBodies": "Automations",
+    "AutomationsGetConditions": "Automations",
+    "AutomationsGetFilters": "Automations",
+    "AutomationsGetLightEffects": "Automations",
+    "AutomationsGetTriggers": "Automations",
+    "AutomationsParse": "Automations",
+    "AutomationsUpsert": "Automations",
+    "BoardsGetBoard": "Boards",
+    "BoardsGetBoards": "Boards",
+    "BoardsGetCompatibleBoards": "Boards",
+    "ComponentsGetCategories": "Components",
+    "ComponentsGetComponentBodies": "Components",
+    "ComponentsGetComponents": "Components",
+    "ComponentsGetIntegrationDocs": "Components",
+    "ComponentsGetPinRegistryModes": "Components",
+    "ConfigDetectChip": "Config",
+    "ConfigGetInfo": "Config",
+    "ConfigGetPreferences": "Config",
+    "ConfigGetSecrets": "Config",
+    "ConfigSerialPorts": "Config",
+    "ConfigSetPreferences": "Config",
+    "ConfigSetSecret": "Config",
+    "ConfigSetWifiCredentials": "Config",
+    "ConfigVersion": "Config",
+    "DesktopCheckUpdate": "Desktop",
+    "DesktopUpdate": "Desktop",
+    "DevicesAddComponent": "Devices",
+    "DevicesArchive": "Devices",
+    "DevicesArchiveBulk": "Devices",
+    "DevicesClone": "Devices",
+    "DevicesCreate": "Devices",
+    "DevicesDecodeBacktrace": "Devices",
+    "DevicesDelete": "Devices",
+    "DevicesDeleteArchived": "Devices",
+    "DevicesDeleteBulk": "Devices",
+    "DevicesEditFriendlyName": "Devices",
+    "DevicesGetConfig": "Devices",
+    "DevicesGetEncryptionKey": "Devices",
+    "DevicesGetStates": "Devices",
+    "DevicesIgnore": "Devices",
+    "DevicesImport": "Devices",
+    "DevicesImportBundleToken": "Devices",
+    "DevicesList": "Devices",
+    "DevicesListArchived": "Devices",
+    "DevicesLogs": "Devices",
+    "DevicesRename": "Devices",
+    "DevicesSetLabels": "Devices",
+    "DevicesSetLabelsBulk": "Devices",
+    "DevicesStopStream": "Devices",
+    "DevicesSubscribeReachability": "Devices",
+    "DevicesTroubleshoot": "Devices",
+    "DevicesUnarchive": "Devices",
+    "DevicesUpdate": "Devices",
+    "DevicesUpdateConfig": "Devices",
+    "DevicesValidate": "Devices",
+    "EditorMigrateConfig": "Editor",
+    "EditorValidateYaml": "Editor",
+    "FirmwareAnalyzeMemory": "Firmware",
+    "FirmwareCancel": "Firmware",
+    "FirmwareClean": "Firmware",
+    "FirmwareClear": "Firmware",
+    "FirmwareClearQueuedUpdate": "Firmware",
+    "FirmwareCompile": "Firmware",
+    "FirmwareCompileBulk": "Firmware",
+    "FirmwareDownloadToken": "Firmware",
+    "FirmwareFollowJob": "Firmware",
+    "FirmwareFollowJobs": "Firmware",
+    "FirmwareGetBinaries": "Firmware",
+    "FirmwareGetJob": "Firmware",
+    "FirmwareGetJobs": "Firmware",
+    "FirmwareInstall": "Firmware",
+    "FirmwareInstallBulk": "Firmware",
+    "FirmwareRename": "Firmware",
+    "FirmwareResetBuildEnv": "Firmware",
+    "FirmwareUpload": "Firmware",
+    "LabelsCreate": "Labels",
+    "LabelsDelete": "Labels",
+    "LabelsList": "Labels",
+    "LabelsUpdate": "Labels",
+    "OnboardingGetState": "Onboarding",
+    "OnboardingMarkAcknowledged": "Onboarding",
+    "Ping": "Core",
+    "RemoteBuildApprovePeer": "RemoteBuild",
+    "RemoteBuildDownloadArtifacts": "RemoteBuild",
+    "RemoteBuildEditPairingEndpoint": "RemoteBuild",
+    "RemoteBuildGetIdentity": "RemoteBuild",
+    "RemoteBuildGetOffloaderSettings": "RemoteBuild",
+    "RemoteBuildGetSettings": "RemoteBuild",
+    "RemoteBuildPreviewPair": "RemoteBuild",
+    "RemoteBuildRemovePeer": "RemoteBuild",
+    "RemoteBuildRequestPair": "RemoteBuild",
+    "RemoteBuildResetPeerBuildEnv": "RemoteBuild",
+    "RemoteBuildRotateIdentity": "RemoteBuild",
+    "RemoteBuildSetOffloaderSettings": "RemoteBuild",
+    "RemoteBuildSetPairingEnabled": "RemoteBuild",
+    "RemoteBuildSetPairingWindow": "RemoteBuild",
+    "RemoteBuildSetSettings": "RemoteBuild",
+    "RemoteBuildUnpair": "RemoteBuild",
+    "SubscribeEvents": "Core",
+    "VersionHistoryGetDiff": "VersionHistory",
+    "VersionHistoryGetVersion": "VersionHistory",
+    "VersionHistoryListDeleted": "VersionHistory",
+    "VersionHistoryListVersions": "VersionHistory",
+    "VersionHistoryRestore": "VersionHistory",
+    "YamlSearch": "Yaml"
+  }
+}

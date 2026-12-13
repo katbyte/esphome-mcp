@@ -1,0 +1,50 @@
+{
+  "Name": "Desktop",
+  "Tag": "desktop",
+  "Operations": [
+    {
+      "Name": "DesktopCheckUpdate",
+      "OperationId": "desktop/check_update",
+      "Method": "CALL",
+      "Path": "desktop/check_update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Any"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "desktop/check_update",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "DesktopUpdate",
+      "OperationId": "desktop/update",
+      "Method": "CALL",
+      "Path": "desktop/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Any"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "desktop/update",
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ]
+}

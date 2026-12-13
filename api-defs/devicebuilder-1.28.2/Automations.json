@@ -1,0 +1,1655 @@
+{
+  "Name": "Automations",
+  "Tag": "automations",
+  "Operations": [
+    {
+      "Name": "AutomationsDelete",
+      "OperationId": "automations/delete",
+      "Method": "CALL",
+      "Path": "automations/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "automations/delete",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetActions",
+      "OperationId": "automations/get_actions",
+      "Method": "CALL",
+      "Path": "automations/get_actions",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsGetActionsResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "automations/get_actions",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsGetActionsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetAvailable",
+      "OperationId": "automations/get_available",
+      "Method": "CALL",
+      "Path": "automations/get_available",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "AutomationsGetAvailableResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "automations/get_available",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsGetAvailableFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetBodies",
+      "OperationId": "automations/get_bodies",
+      "Method": "CALL",
+      "Path": "automations/get_bodies",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "AutomationsGetBodiesResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "automations/get_bodies",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsGetBodiesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetConditions",
+      "OperationId": "automations/get_conditions",
+      "Method": "CALL",
+      "Path": "automations/get_conditions",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsGetConditionsResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "automations/get_conditions",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsGetConditionsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetFilters",
+      "OperationId": "automations/get_filters",
+      "Method": "CALL",
+      "Path": "automations/get_filters",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsGetFiltersResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "automations/get_filters",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsGetFiltersFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetLightEffects",
+      "OperationId": "automations/get_light_effects",
+      "Method": "CALL",
+      "Path": "automations/get_light_effects",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsGetLightEffectsResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "automations/get_light_effects",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsGetLightEffectsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetTriggers",
+      "OperationId": "automations/get_triggers",
+      "Method": "CALL",
+      "Path": "automations/get_triggers",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsGetTriggersResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "automations/get_triggers",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsGetTriggersFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsParse",
+      "OperationId": "automations/parse",
+      "Method": "CALL",
+      "Path": "automations/parse",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsParseResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "automations/parse",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsParseFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsUpsert",
+      "OperationId": "automations/upsert",
+      "Method": "CALL",
+      "Path": "automations/upsert",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "automations/upsert",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsUpsertFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "AutomationBodyRef",
+      "SchemaName": "AutomationBodyRef",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsDeleteFields",
+      "SchemaName": "AutomationsDeleteFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Expected",
+          "JsonName": "expected",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Location",
+          "JsonName": "location",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Save",
+          "JsonName": "save",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Yaml",
+          "JsonName": "yaml",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetActionsFields",
+      "SchemaName": "AutomationsGetActionsFields",
+      "Fields": [
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetActionsResultItem",
+      "SchemaName": "AutomationsGetActionsResultItem",
+      "Fields": [
+        {
+          "Name": "AcceptsActionList",
+          "JsonName": "accepts_action_list",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "ConditionGateKeys",
+          "JsonName": "condition_gate_keys",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DocsUrl",
+          "JsonName": "docs_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DurationMinUnit",
+          "JsonName": "duration_min_unit",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "HasBranches",
+          "JsonName": "has_branches",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasConditionGate",
+          "JsonName": "has_condition_gate",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasElseBranch",
+          "JsonName": "has_else_branch",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsControlFlow",
+          "JsonName": "is_control_flow",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Templatable",
+          "JsonName": "templatable",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ValueType",
+          "JsonName": "value_type",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetAvailableFields",
+      "SchemaName": "AutomationsGetAvailableFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Yaml",
+          "JsonName": "yaml",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetAvailableResult",
+      "SchemaName": "AutomationsGetAvailableResult",
+      "Fields": [
+        {
+          "Name": "Actions",
+          "JsonName": "actions",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "AutomationsGetAvailableResultActionsItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Conditions",
+          "JsonName": "conditions",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "AutomationsGetAvailableResultConditionsItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Devices",
+          "JsonName": "devices",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "AutomationsGetAvailableResultDevicesItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Scripts",
+          "JsonName": "scripts",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Triggers",
+          "JsonName": "triggers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "AutomationsGetAvailableResultTriggersItem"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetAvailableResultActionsItem",
+      "SchemaName": "AutomationsGetAvailableResultActionsItem",
+      "Fields": [
+        {
+          "Name": "AcceptsActionList",
+          "JsonName": "accepts_action_list",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "ConditionGateKeys",
+          "JsonName": "condition_gate_keys",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DocsUrl",
+          "JsonName": "docs_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DurationMinUnit",
+          "JsonName": "duration_min_unit",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "HasBranches",
+          "JsonName": "has_branches",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasConditionGate",
+          "JsonName": "has_condition_gate",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasElseBranch",
+          "JsonName": "has_else_branch",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsControlFlow",
+          "JsonName": "is_control_flow",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Templatable",
+          "JsonName": "templatable",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ValueType",
+          "JsonName": "value_type",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetAvailableResultConditionsItem",
+      "SchemaName": "AutomationsGetAvailableResultConditionsItem",
+      "Fields": [
+        {
+          "Name": "AcceptsConditionList",
+          "JsonName": "accepts_condition_list",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DocsUrl",
+          "JsonName": "docs_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetAvailableResultDevicesItem",
+      "SchemaName": "AutomationsGetAvailableResultDevicesItem",
+      "Fields": [
+        {
+          "Name": "ComponentId",
+          "JsonName": "component_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetAvailableResultTriggersItem",
+      "SchemaName": "AutomationsGetAvailableResultTriggersItem",
+      "Fields": [
+        {
+          "Name": "AppliesTo",
+          "JsonName": "applies_to",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DocsUrl",
+          "JsonName": "docs_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsDeviceLevel",
+          "JsonName": "is_device_level",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsList",
+          "JsonName": "supports_list",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetBodiesFields",
+      "SchemaName": "AutomationsGetBodiesFields",
+      "Fields": [
+        {
+          "Name": "Refs",
+          "JsonName": "refs",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "AutomationBodyRef"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetBodiesResult",
+      "SchemaName": "AutomationsGetBodiesResult",
+      "Fields": [
+        {
+          "Name": "Bodies",
+          "JsonName": "bodies",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "AutomationsGetBodiesResultBodiesValue"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Remaining",
+          "JsonName": "remaining",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetBodiesResultBodiesValue",
+      "SchemaName": "AutomationsGetBodiesResultBodiesValue",
+      "Fields": [
+        {
+          "Name": "ConfigEntries",
+          "JsonName": "config_entries",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "AutomationsGetBodiesResultBodiesValueConfigEntriesItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DocsUrl",
+          "JsonName": "docs_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ScalarShorthandKey",
+          "JsonName": "scalar_shorthand_key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetBodiesResultBodiesValueConfigEntriesItem",
+      "SchemaName": "AutomationsGetBodiesResultBodiesValueConfigEntriesItem",
+      "Fields": [
+        {
+          "Name": "Advanced",
+          "JsonName": "advanced",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "DefaultValue",
+          "JsonName": "default_value",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "HelpLink",
+          "JsonName": "help_link",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Label",
+          "JsonName": "label",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MultiValue",
+          "JsonName": "multi_value",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Options",
+          "JsonName": "options",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "AutomationsGetBodiesResultBodiesValueConfigEntriesItemOptionsItem"
+            }
+          }
+        },
+        {
+          "Name": "ReferencesComponent",
+          "JsonName": "references_component",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Required",
+          "JsonName": "required",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetBodiesResultBodiesValueConfigEntriesItemOptionsItem",
+      "SchemaName": "AutomationsGetBodiesResultBodiesValueConfigEntriesItemOptionsItem",
+      "Fields": [
+        {
+          "Name": "Label",
+          "JsonName": "label",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetConditionsFields",
+      "SchemaName": "AutomationsGetConditionsFields",
+      "Fields": [
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetConditionsResultItem",
+      "SchemaName": "AutomationsGetConditionsResultItem",
+      "Fields": [
+        {
+          "Name": "AcceptsConditionList",
+          "JsonName": "accepts_condition_list",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DocsUrl",
+          "JsonName": "docs_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetFiltersFields",
+      "SchemaName": "AutomationsGetFiltersFields",
+      "Fields": [
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetFiltersResultItem",
+      "SchemaName": "AutomationsGetFiltersResultItem",
+      "Fields": [
+        {
+          "Name": "AppliesTo",
+          "JsonName": "applies_to",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "DurationMinUnit",
+          "JsonName": "duration_min_unit",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Templatable",
+          "JsonName": "templatable",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ValueType",
+          "JsonName": "value_type",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetLightEffectsFields",
+      "SchemaName": "AutomationsGetLightEffectsFields",
+      "Fields": [
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetLightEffectsResultItem",
+      "SchemaName": "AutomationsGetLightEffectsResultItem",
+      "Fields": [
+        {
+          "Name": "AppliesTo",
+          "JsonName": "applies_to",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetTriggersFields",
+      "SchemaName": "AutomationsGetTriggersFields",
+      "Fields": [
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsGetTriggersResultItem",
+      "SchemaName": "AutomationsGetTriggersResultItem",
+      "Fields": [
+        {
+          "Name": "AppliesTo",
+          "JsonName": "applies_to",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DocsUrl",
+          "JsonName": "docs_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsDeviceLevel",
+          "JsonName": "is_device_level",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsList",
+          "JsonName": "supports_list",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsParseFields",
+      "SchemaName": "AutomationsParseFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Yaml",
+          "JsonName": "yaml",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsParseResultItem",
+      "SchemaName": "AutomationsParseResultItem",
+      "Fields": [
+        {
+          "Name": "Automation",
+          "JsonName": "automation",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsParseResultItemAutomation"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FromLine",
+          "JsonName": "from_line",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Label",
+          "JsonName": "label",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Location",
+          "JsonName": "location",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsParseResultItemLocation"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RawYaml",
+          "JsonName": "raw_yaml",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ToLine",
+          "JsonName": "to_line",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsParseResultItemAutomation",
+      "SchemaName": "AutomationsParseResultItemAutomation",
+      "Fields": [
+        {
+          "Name": "Actions",
+          "JsonName": "actions",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "AutomationsParseResultItemAutomationActionsItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "TriggerId",
+          "JsonName": "trigger_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TriggerParams",
+          "JsonName": "trigger_params",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsParseResultItemAutomationActionsItem",
+      "SchemaName": "AutomationsParseResultItemAutomationActionsItem",
+      "Fields": [
+        {
+          "Name": "ActionId",
+          "JsonName": "action_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Branches",
+          "JsonName": "branches",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Children",
+          "JsonName": "children",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Conditions",
+          "JsonName": "conditions",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Params",
+          "JsonName": "params",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AutomationsParseResultItemAutomationActionsItemParams"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RawBody",
+          "JsonName": "raw_body",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Unknown",
+          "JsonName": "unknown",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsParseResultItemAutomationActionsItemParams",
+      "SchemaName": "AutomationsParseResultItemAutomationActionsItemParams",
+      "Fields": [
+        {
+          "Name": "Format",
+          "JsonName": "format",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsParseResultItemLocation",
+      "SchemaName": "AutomationsParseResultItemLocation",
+      "Fields": [
+        {
+          "Name": "Kind",
+          "JsonName": "kind",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Trigger",
+          "JsonName": "trigger",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AutomationsUpsertFields",
+      "SchemaName": "AutomationsUpsertFields",
+      "Fields": [
+        {
+          "Name": "Automation",
+          "JsonName": "automation",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Expected",
+          "JsonName": "expected",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Location",
+          "JsonName": "location",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Save",
+          "JsonName": "save",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Yaml",
+          "JsonName": "yaml",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    }
+  ]
+}

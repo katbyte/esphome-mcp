@@ -1,0 +1,2333 @@
+{
+  "Name": "Devices",
+  "Tag": "devices",
+  "Operations": [
+    {
+      "Name": "DevicesAddComponent",
+      "OperationId": "devices/add_component",
+      "Method": "CALL",
+      "Path": "devices/add_component",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "AddComponentResponse"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/add_component",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesAddComponentFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesArchive",
+      "OperationId": "devices/archive",
+      "Method": "CALL",
+      "Path": "devices/archive",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/archive",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesArchiveFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesArchiveBulk",
+      "OperationId": "devices/archive_bulk",
+      "Method": "CALL",
+      "Path": "devices/archive_bulk",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/archive_bulk",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesArchiveBulkFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesClone",
+      "OperationId": "devices/clone",
+      "Method": "CALL",
+      "Path": "devices/clone",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/clone",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesCloneFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesCreate",
+      "OperationId": "devices/create",
+      "Method": "CALL",
+      "Path": "devices/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "WizardResponse"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/create",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesDecodeBacktrace",
+      "OperationId": "devices/decode_backtrace",
+      "Method": "CALL",
+      "Path": "devices/decode_backtrace",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DevicesDecodeBacktraceResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/decode_backtrace",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesDecodeBacktraceFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesDelete",
+      "OperationId": "devices/delete",
+      "Method": "CALL",
+      "Path": "devices/delete",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/delete",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesDeleteArchived",
+      "OperationId": "devices/delete_archived",
+      "Method": "CALL",
+      "Path": "devices/delete_archived",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/delete_archived",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesDeleteArchivedFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesDeleteBulk",
+      "OperationId": "devices/delete_bulk",
+      "Method": "CALL",
+      "Path": "devices/delete_bulk",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/delete_bulk",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesDeleteBulkFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesEditFriendlyName",
+      "OperationId": "devices/edit_friendly_name",
+      "Method": "CALL",
+      "Path": "devices/edit_friendly_name",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Any"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/edit_friendly_name",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesEditFriendlyNameFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesGetConfig",
+      "OperationId": "devices/get_config",
+      "Method": "CALL",
+      "Path": "devices/get_config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/get_config",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesGetConfigFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesGetEncryptionKey",
+      "OperationId": "devices/get_encryption_key",
+      "Method": "CALL",
+      "Path": "devices/get_encryption_key",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/get_encryption_key",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesGetEncryptionKeyFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesGetStates",
+      "OperationId": "devices/get_states",
+      "Method": "CALL",
+      "Path": "devices/get_states",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/get_states",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "DevicesIgnore",
+      "OperationId": "devices/ignore",
+      "Method": "CALL",
+      "Path": "devices/ignore",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/ignore",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesIgnoreFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesImport",
+      "OperationId": "devices/import",
+      "Method": "CALL",
+      "Path": "devices/import",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/import",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesImportFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesImportBundleToken",
+      "OperationId": "devices/import_bundle_token",
+      "Method": "CALL",
+      "Path": "devices/import_bundle_token",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/import_bundle_token",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "DevicesList",
+      "OperationId": "devices/list",
+      "Method": "CALL",
+      "Path": "devices/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DevicesResponse"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "DevicesListArchived",
+      "OperationId": "devices/list_archived",
+      "Method": "CALL",
+      "Path": "devices/list_archived",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/list_archived",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "DevicesLogs",
+      "OperationId": "devices/logs",
+      "Method": "CALL",
+      "Path": "devices/logs",
+      "Description": "Streams: answers with events until it ends or is stopped. Call it through the connection's Stream.",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/logs",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesLogsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesRename",
+      "OperationId": "devices/rename",
+      "Method": "CALL",
+      "Path": "devices/rename",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Any"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/rename",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesRenameFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesSetLabels",
+      "OperationId": "devices/set_labels",
+      "Method": "CALL",
+      "Path": "devices/set_labels",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Device"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/set_labels",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesSetLabelsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesSetLabelsBulk",
+      "OperationId": "devices/set_labels_bulk",
+      "Method": "CALL",
+      "Path": "devices/set_labels_bulk",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/set_labels_bulk",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesSetLabelsBulkFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesStopStream",
+      "OperationId": "devices/stop_stream",
+      "Method": "CALL",
+      "Path": "devices/stop_stream",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DevicesStopStreamResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/stop_stream",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesStopStreamFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesSubscribeReachability",
+      "OperationId": "devices/subscribe_reachability",
+      "Method": "CALL",
+      "Path": "devices/subscribe_reachability",
+      "Description": "Streams: answers with events until it ends or is stopped. Call it through the connection's Stream.",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/subscribe_reachability",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesSubscribeReachabilityFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesTroubleshoot",
+      "OperationId": "devices/troubleshoot",
+      "Method": "CALL",
+      "Path": "devices/troubleshoot",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeviceTroubleshootResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/troubleshoot",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesTroubleshootFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesUnarchive",
+      "OperationId": "devices/unarchive",
+      "Method": "CALL",
+      "Path": "devices/unarchive",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/unarchive",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesUnarchiveFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesUpdate",
+      "OperationId": "devices/update",
+      "Method": "CALL",
+      "Path": "devices/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "UpdateDeviceResponse"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/update",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesUpdateConfig",
+      "OperationId": "devices/update_config",
+      "Method": "CALL",
+      "Path": "devices/update_config",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/update_config",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesUpdateConfigFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesValidate",
+      "OperationId": "devices/validate",
+      "Method": "CALL",
+      "Path": "devices/validate",
+      "Description": "Streams: answers with events until it ends or is stopped. Call it through the connection's Stream.",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "devices/validate",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DevicesValidateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "AddComponentResponse",
+      "SchemaName": "AddComponentResponse",
+      "Fields": [
+        {
+          "Name": "Yaml",
+          "JsonName": "yaml",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AdoptableDevice",
+      "SchemaName": "AdoptableDevice",
+      "Fields": [
+        {
+          "Name": "FriendlyName",
+          "JsonName": "friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ignored",
+          "JsonName": "ignored",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Network",
+          "JsonName": "network",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OtaSigned",
+          "JsonName": "ota_signed",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PackageImportUrl",
+          "JsonName": "package_import_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProjectName",
+          "JsonName": "project_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProjectVersion",
+          "JsonName": "project_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WebUrl",
+          "JsonName": "web_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "Device",
+      "SchemaName": "Device",
+      "Fields": [
+        {
+          "Name": "Address",
+          "JsonName": "address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ApiEnabled",
+          "JsonName": "api_enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ApiEncrypted",
+          "JsonName": "api_encrypted",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Area",
+          "JsonName": "area",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BluetoothMac",
+          "JsonName": "bluetooth_mac",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BoardId",
+          "JsonName": "board_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Bootloader",
+          "JsonName": "bootloader",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "BuildSizeBytes",
+          "JsonName": "build_size_bytes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CurrentVersion",
+          "JsonName": "current_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DirectlyReferencedIntegrations",
+          "JsonName": "directly_referenced_integrations",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "EthernetMac",
+          "JsonName": "ethernet_mac",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExpectedConfigHash",
+          "JsonName": "expected_config_hash",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FriendlyName",
+          "JsonName": "friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HasPendingChanges",
+          "JsonName": "has_pending_changes",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ip",
+          "JsonName": "ip",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "LoadedIntegrations",
+          "JsonName": "loaded_integrations",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "LoadedPlatforms",
+          "JsonName": "loaded_platforms",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "LoggerBaudRate",
+          "JsonName": "logger_baud_rate",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "LoggerInterface",
+          "JsonName": "logger_interface",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "MacAddress",
+          "JsonName": "mac_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mcu",
+          "JsonName": "mcu",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "MdnsDisabled",
+          "JsonName": "mdns_disabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MigrationAvailable",
+          "JsonName": "migration_available",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NameAddMacSuffix",
+          "JsonName": "name_add_mac_suffix",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OtaEncryptionRequired",
+          "JsonName": "ota_encryption_required",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OtaPartitionAccess",
+          "JsonName": "ota_partition_access",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OtaSigningKey",
+          "JsonName": "ota_signing_key",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PendingChangesViaHash",
+          "JsonName": "pending_changes_via_hash",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RuntimeState",
+          "JsonName": "runtime_state",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceRuntimeState"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TargetPlatform",
+          "JsonName": "target_platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UpdateAvailable",
+          "JsonName": "update_available",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UsesDeepSleep",
+          "JsonName": "uses_deep_sleep",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UsesMqtt",
+          "JsonName": "uses_mqtt",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WebPort",
+          "JsonName": "web_port",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceRuntimeState",
+      "SchemaName": "DeviceRuntimeState",
+      "Fields": [
+        {
+          "Name": "ActiveSource",
+          "JsonName": "active_source",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceRuntimeStateActiveSource"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ApiEncryptionActive",
+          "JsonName": "api_encryption_active",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "DeployedConfigHash",
+          "JsonName": "deployed_config_hash",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeployedIdentityLive",
+          "JsonName": "deployed_identity_live",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeployedVersion",
+          "JsonName": "deployed_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IpAddresses",
+          "JsonName": "ip_addresses",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Network",
+          "JsonName": "network",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OfflineSeconds",
+          "JsonName": "offline_seconds",
+          "Type": {
+            "Type": "Double"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "OtaSigned",
+          "JsonName": "ota_signed",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "QueuedUpdate",
+          "JsonName": "queued_update",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceRuntimeStateState"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceTroubleshootResult",
+      "SchemaName": "DeviceTroubleshootResult",
+      "Fields": [
+        {
+          "Name": "Address",
+          "JsonName": "address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DnsAddresses",
+          "JsonName": "dns_addresses",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "DnsHadCachedFailure",
+          "JsonName": "dns_had_cached_failure",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DnsInconclusive",
+          "JsonName": "dns_inconclusive",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DnsResolved",
+          "JsonName": "dns_resolved",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IcmpAvailable",
+          "JsonName": "icmp_available",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "MdnsAddresses",
+          "JsonName": "mdns_addresses",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "MdnsHasCachedTrace",
+          "JsonName": "mdns_has_cached_trace",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MdnsHasLiveAnchorPtr",
+          "JsonName": "mdns_has_live_anchor_ptr",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MdnsInconclusive",
+          "JsonName": "mdns_inconclusive",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PingAttempted",
+          "JsonName": "ping_attempted",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PingRttMs",
+          "JsonName": "ping_rtt_ms",
+          "Type": {
+            "Type": "Double"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "PingTarget",
+          "JsonName": "ping_target",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PingTargetSource",
+          "JsonName": "ping_target_source",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceTroubleshootResultPingTargetSource"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ZeroconfRunning",
+          "JsonName": "zeroconf_running",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesAddComponentFields",
+      "SchemaName": "DevicesAddComponentFields",
+      "Fields": [
+        {
+          "Name": "ComponentId",
+          "JsonName": "component_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Fields",
+          "JsonName": "fields",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Yaml",
+          "JsonName": "yaml",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesArchiveBulkFields",
+      "SchemaName": "DevicesArchiveBulkFields",
+      "Fields": [
+        {
+          "Name": "Configurations",
+          "JsonName": "configurations",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesArchiveFields",
+      "SchemaName": "DevicesArchiveFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesCloneFields",
+      "SchemaName": "DevicesCloneFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NewFriendlyName",
+          "JsonName": "new_friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "NewName",
+          "JsonName": "new_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesCreateFields",
+      "SchemaName": "DevicesCreateFields",
+      "Fields": [
+        {
+          "Name": "BoardId",
+          "JsonName": "board_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "FileContent",
+          "JsonName": "file_content",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "FriendlyName",
+          "JsonName": "friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Overwrite",
+          "JsonName": "overwrite",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Psk",
+          "JsonName": "psk",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Ssid",
+          "JsonName": "ssid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "DevicesDecodeBacktraceFields",
+      "SchemaName": "DevicesDecodeBacktraceFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Lines",
+          "JsonName": "lines",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesDecodeBacktraceResult",
+      "SchemaName": "DevicesDecodeBacktraceResult",
+      "Fields": [
+        {
+          "Name": "Decoded",
+          "JsonName": "decoded",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "LocalConfigHash",
+          "JsonName": "local_config_hash",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StaleBuild",
+          "JsonName": "stale_build",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UnavailableReason",
+          "JsonName": "unavailable_reason",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesDeleteArchivedFields",
+      "SchemaName": "DevicesDeleteArchivedFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesDeleteBulkFields",
+      "SchemaName": "DevicesDeleteBulkFields",
+      "Fields": [
+        {
+          "Name": "Configurations",
+          "JsonName": "configurations",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesDeleteFields",
+      "SchemaName": "DevicesDeleteFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesEditFriendlyNameFields",
+      "SchemaName": "DevicesEditFriendlyNameFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NewFriendlyName",
+          "JsonName": "new_friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesGetConfigFields",
+      "SchemaName": "DevicesGetConfigFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesGetEncryptionKeyFields",
+      "SchemaName": "DevicesGetEncryptionKeyFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesIgnoreFields",
+      "SchemaName": "DevicesIgnoreFields",
+      "Fields": [
+        {
+          "Name": "Ignore",
+          "JsonName": "ignore",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesImportFields",
+      "SchemaName": "DevicesImportFields",
+      "Fields": [
+        {
+          "Name": "Encryption",
+          "JsonName": "encryption",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "FriendlyName",
+          "JsonName": "friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PackageImportUrl",
+          "JsonName": "package_import_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ProjectName",
+          "JsonName": "project_name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "DevicesLogsFields",
+      "SchemaName": "DevicesLogsFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NoStates",
+          "JsonName": "no_states",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Port",
+          "JsonName": "port",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "DevicesRenameFields",
+      "SchemaName": "DevicesRenameFields",
+      "Fields": [
+        {
+          "Name": "ConfigOnly",
+          "JsonName": "config_only",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NewFriendlyName",
+          "JsonName": "new_friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "NewName",
+          "JsonName": "new_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesResponse",
+      "SchemaName": "DevicesResponse",
+      "Fields": [
+        {
+          "Name": "Configured",
+          "JsonName": "configured",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "Device"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Importable",
+          "JsonName": "importable",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "AdoptableDevice"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesSetLabelsBulkFields",
+      "SchemaName": "DevicesSetLabelsBulkFields",
+      "Fields": [
+        {
+          "Name": "Updates",
+          "JsonName": "updates",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesSetLabelsFields",
+      "SchemaName": "DevicesSetLabelsFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LabelIds",
+          "JsonName": "label_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesStopStreamFields",
+      "SchemaName": "DevicesStopStreamFields",
+      "Fields": [
+        {
+          "Name": "StreamId",
+          "JsonName": "stream_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesStopStreamResult",
+      "SchemaName": "DevicesStopStreamResult",
+      "Fields": [
+        {
+          "Name": "Cancelled",
+          "JsonName": "cancelled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesSubscribeReachabilityFields",
+      "SchemaName": "DevicesSubscribeReachabilityFields",
+      "Fields": [
+        {
+          "Name": "DeviceName",
+          "JsonName": "device_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesTroubleshootFields",
+      "SchemaName": "DevicesTroubleshootFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesUnarchiveFields",
+      "SchemaName": "DevicesUnarchiveFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesUpdateConfigFields",
+      "SchemaName": "DevicesUpdateConfigFields",
+      "Fields": [
+        {
+          "Name": "AllowWipe",
+          "JsonName": "allow_wipe",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Content",
+          "JsonName": "content",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Expected",
+          "JsonName": "expected",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesUpdateFields",
+      "SchemaName": "DevicesUpdateFields",
+      "Fields": [
+        {
+          "Name": "BoardId",
+          "JsonName": "board_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FriendlyName",
+          "JsonName": "friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "DevicesValidateFields",
+      "SchemaName": "DevicesValidateFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ShowSecrets",
+          "JsonName": "show_secrets",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "UpdateDeviceResponse",
+      "SchemaName": "UpdateDeviceResponse",
+      "Fields": [
+        {
+          "Name": "BoardId",
+          "JsonName": "board_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "FriendlyName",
+          "JsonName": "friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "WizardResponse",
+      "SchemaName": "WizardResponse",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Warning",
+          "JsonName": "warning",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "DeviceRuntimeStateActiveSource",
+      "SchemaName": "DeviceRuntimeStateActiveSource",
+      "Values": [
+        {
+          "Name": "DeviceRuntimeStateActiveSourceUnknown",
+          "Value": "unknown"
+        },
+        {
+          "Name": "DeviceRuntimeStateActiveSourcePing",
+          "Value": "ping"
+        },
+        {
+          "Name": "DeviceRuntimeStateActiveSourceMqtt",
+          "Value": "mqtt"
+        },
+        {
+          "Name": "DeviceRuntimeStateActiveSourceMdns",
+          "Value": "mdns"
+        }
+      ]
+    },
+    {
+      "Name": "DeviceRuntimeStateState",
+      "SchemaName": "DeviceRuntimeStateState",
+      "Values": [
+        {
+          "Name": "DeviceRuntimeStateStateUnknown",
+          "Value": "unknown"
+        },
+        {
+          "Name": "DeviceRuntimeStateStateOnline",
+          "Value": "online"
+        },
+        {
+          "Name": "DeviceRuntimeStateStateOffline",
+          "Value": "offline"
+        }
+      ]
+    },
+    {
+      "Name": "DeviceTroubleshootResultPingTargetSource",
+      "SchemaName": "DeviceTroubleshootResultPingTargetSource",
+      "Values": [
+        {
+          "Name": "DeviceTroubleshootResultPingTargetSourceEmpty",
+          "Value": ""
+        },
+        {
+          "Name": "DeviceTroubleshootResultPingTargetSourceDns",
+          "Value": "dns"
+        },
+        {
+          "Name": "DeviceTroubleshootResultPingTargetSourceMdns",
+          "Value": "mdns"
+        },
+        {
+          "Name": "DeviceTroubleshootResultPingTargetSourceRuntime",
+          "Value": "runtime"
+        },
+        {
+          "Name": "DeviceTroubleshootResultPingTargetSourcePersisted",
+          "Value": "persisted"
+        }
+      ]
+    }
+  ]
+}

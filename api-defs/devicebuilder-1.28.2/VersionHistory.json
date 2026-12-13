@@ -1,0 +1,352 @@
+{
+  "Name": "VersionHistory",
+  "Tag": "version_history",
+  "Operations": [
+    {
+      "Name": "VersionHistoryGetDiff",
+      "OperationId": "version_history/get_diff",
+      "Method": "CALL",
+      "Path": "version_history/get_diff",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "VersionHistoryGetDiffResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "version_history/get_diff",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "VersionHistoryGetDiffFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "VersionHistoryGetVersion",
+      "OperationId": "version_history/get_version",
+      "Method": "CALL",
+      "Path": "version_history/get_version",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "VersionHistoryGetVersionResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "version_history/get_version",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "VersionHistoryGetVersionFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "VersionHistoryListDeleted",
+      "OperationId": "version_history/list_deleted",
+      "Method": "CALL",
+      "Path": "version_history/list_deleted",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "version_history/list_deleted",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "VersionHistoryListVersions",
+      "OperationId": "version_history/list_versions",
+      "Method": "CALL",
+      "Path": "version_history/list_versions",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "VersionHistoryListVersionsResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "version_history/list_versions",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "VersionHistoryListVersionsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "VersionHistoryRestore",
+      "OperationId": "version_history/restore",
+      "Method": "CALL",
+      "Path": "version_history/restore",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Any"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "version_history/restore",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "VersionHistoryRestoreFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "VersionHistoryGetDiffFields",
+      "SchemaName": "VersionHistoryGetDiffFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Sha",
+          "JsonName": "sha",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "VersionHistoryGetDiffResult",
+      "SchemaName": "VersionHistoryGetDiffResult",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Diff",
+          "JsonName": "diff",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Sha",
+          "JsonName": "sha",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "VersionHistoryGetVersionFields",
+      "SchemaName": "VersionHistoryGetVersionFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Sha",
+          "JsonName": "sha",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "VersionHistoryGetVersionResult",
+      "SchemaName": "VersionHistoryGetVersionResult",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Content",
+          "JsonName": "content",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Sha",
+          "JsonName": "sha",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "VersionHistoryListVersionsFields",
+      "SchemaName": "VersionHistoryListVersionsFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "VersionHistoryListVersionsResultItem",
+      "SchemaName": "VersionHistoryListVersionsResultItem",
+      "Fields": [
+        {
+          "Name": "Author",
+          "JsonName": "author",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Sha",
+          "JsonName": "sha",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ShortSha",
+          "JsonName": "short_sha",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Timestamp",
+          "JsonName": "timestamp",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "VersionHistoryRestoreFields",
+      "SchemaName": "VersionHistoryRestoreFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Sha",
+          "JsonName": "sha",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    }
+  ]
+}

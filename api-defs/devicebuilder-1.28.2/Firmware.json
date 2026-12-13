@@ -1,0 +1,888 @@
+{
+  "Name": "Firmware",
+  "Tag": "firmware",
+  "Operations": [
+    {
+      "Name": "FirmwareAnalyzeMemory",
+      "OperationId": "firmware/analyze_memory",
+      "Method": "CALL",
+      "Path": "firmware/analyze_memory",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FirmwareJob"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/analyze_memory",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareAnalyzeMemoryFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareCancel",
+      "OperationId": "firmware/cancel",
+      "Method": "CALL",
+      "Path": "firmware/cancel",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/cancel",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareCancelFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareClean",
+      "OperationId": "firmware/clean",
+      "Method": "CALL",
+      "Path": "firmware/clean",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FirmwareJob"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/clean",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareCleanFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareClear",
+      "OperationId": "firmware/clear",
+      "Method": "CALL",
+      "Path": "firmware/clear",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/clear",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareClearFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareClearQueuedUpdate",
+      "OperationId": "firmware/clear_queued_update",
+      "Method": "CALL",
+      "Path": "firmware/clear_queued_update",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/clear_queued_update",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareClearQueuedUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareCompile",
+      "OperationId": "firmware/compile",
+      "Method": "CALL",
+      "Path": "firmware/compile",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FirmwareJob"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/compile",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareCompileFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareCompileBulk",
+      "OperationId": "firmware/compile_bulk",
+      "Method": "CALL",
+      "Path": "firmware/compile_bulk",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareJob"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/compile_bulk",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareCompileBulkFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareDownloadToken",
+      "OperationId": "firmware/download_token",
+      "Method": "CALL",
+      "Path": "firmware/download_token",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/download_token",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareDownloadTokenFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareFollowJob",
+      "OperationId": "firmware/follow_job",
+      "Method": "CALL",
+      "Path": "firmware/follow_job",
+      "Description": "Streams: answers with events until it ends or is stopped. Call it through the connection's Stream.",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/follow_job",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareFollowJobFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareFollowJobs",
+      "OperationId": "firmware/follow_jobs",
+      "Method": "CALL",
+      "Path": "firmware/follow_jobs",
+      "Description": "Streams: answers with events until it ends or is stopped. Call it through the connection's Stream.",
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/follow_jobs",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareFollowJobsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareGetBinaries",
+      "OperationId": "firmware/get_binaries",
+      "Method": "CALL",
+      "Path": "firmware/get_binaries",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareGetBinariesResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/get_binaries",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareGetBinariesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareGetJob",
+      "OperationId": "firmware/get_job",
+      "Method": "CALL",
+      "Path": "firmware/get_job",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FirmwareJob"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/get_job",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareGetJobFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareGetJobs",
+      "OperationId": "firmware/get_jobs",
+      "Method": "CALL",
+      "Path": "firmware/get_jobs",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareJob"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/get_jobs",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareGetJobsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareInstall",
+      "OperationId": "firmware/install",
+      "Method": "CALL",
+      "Path": "firmware/install",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FirmwareJob"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/install",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareInstallFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareInstallBulk",
+      "OperationId": "firmware/install_bulk",
+      "Method": "CALL",
+      "Path": "firmware/install_bulk",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareJob"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/install_bulk",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareInstallBulkFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareRename",
+      "OperationId": "firmware/rename",
+      "Method": "CALL",
+      "Path": "firmware/rename",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FirmwareJob"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/rename",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareRenameFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareResetBuildEnv",
+      "OperationId": "firmware/reset_build_env",
+      "Method": "CALL",
+      "Path": "firmware/reset_build_env",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FirmwareJob"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/reset_build_env",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "FirmwareUpload",
+      "OperationId": "firmware/upload",
+      "Method": "CALL",
+      "Path": "firmware/upload",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FirmwareJob"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "firmware/upload",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FirmwareUploadFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "FirmwareAnalyzeMemoryFields",
+      "SchemaName": "FirmwareAnalyzeMemoryFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareCancelFields",
+      "SchemaName": "FirmwareCancelFields",
+      "Fields": [
+        {
+          "Name": "JobId",
+          "JsonName": "job_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareCleanFields",
+      "SchemaName": "FirmwareCleanFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareClearFields",
+      "SchemaName": "FirmwareClearFields",
+      "Fields": [
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareClearQueuedUpdateFields",
+      "SchemaName": "FirmwareClearQueuedUpdateFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareCompileBulkFields",
+      "SchemaName": "FirmwareCompileBulkFields",
+      "Fields": [
+        {
+          "Name": "Configurations",
+          "JsonName": "configurations",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ForceLocal",
+          "JsonName": "force_local",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareCompileFields",
+      "SchemaName": "FirmwareCompileFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ForceLocal",
+          "JsonName": "force_local",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareDownloadTokenFields",
+      "SchemaName": "FirmwareDownloadTokenFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "File",
+          "JsonName": "file",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareFollowJobFields",
+      "SchemaName": "FirmwareFollowJobFields",
+      "Fields": [
+        {
+          "Name": "JobId",
+          "JsonName": "job_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareFollowJobsFields",
+      "SchemaName": "FirmwareFollowJobsFields",
+      "Fields": [
+        {
+          "Name": "Snapshot",
+          "JsonName": "snapshot",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareGetBinariesFields",
+      "SchemaName": "FirmwareGetBinariesFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareGetBinariesResultItem",
+      "SchemaName": "FirmwareGetBinariesResultItem",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "File",
+          "JsonName": "file",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareGetJobFields",
+      "SchemaName": "FirmwareGetJobFields",
+      "Fields": [
+        {
+          "Name": "JobId",
+          "JsonName": "job_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareGetJobsFields",
+      "SchemaName": "FirmwareGetJobsFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareInstallBulkFields",
+      "SchemaName": "FirmwareInstallBulkFields",
+      "Fields": [
+        {
+          "Name": "Configurations",
+          "JsonName": "configurations",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Port",
+          "JsonName": "port",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareInstallFields",
+      "SchemaName": "FirmwareInstallFields",
+      "Fields": [
+        {
+          "Name": "Bootloader",
+          "JsonName": "bootloader",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ForceLocal",
+          "JsonName": "force_local",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Port",
+          "JsonName": "port",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareRenameFields",
+      "SchemaName": "FirmwareRenameFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NewName",
+          "JsonName": "new_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FirmwareUploadFields",
+      "SchemaName": "FirmwareUploadFields",
+      "Fields": [
+        {
+          "Name": "Bootloader",
+          "JsonName": "bootloader",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Port",
+          "JsonName": "port",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

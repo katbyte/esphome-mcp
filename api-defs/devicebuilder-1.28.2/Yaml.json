@@ -1,0 +1,173 @@
+{
+  "Name": "Yaml",
+  "Tag": "yaml",
+  "Operations": [
+    {
+      "Name": "YamlSearch",
+      "OperationId": "yaml/search",
+      "Method": "CALL",
+      "Path": "yaml/search",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "YamlSearchResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "yaml/search",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "YamlSearchFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "YamlSearchFields",
+      "SchemaName": "YamlSearchFields",
+      "Fields": [
+        {
+          "Name": "CaseSensitive",
+          "JsonName": "case_sensitive",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ContextLines",
+          "JsonName": "context_lines",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "MaxResults",
+          "JsonName": "max_results",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Query",
+          "JsonName": "query",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "YamlSearchResultItem",
+      "SchemaName": "YamlSearchResultItem",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceName",
+          "JsonName": "device_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FriendlyName",
+          "JsonName": "friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Matches",
+          "JsonName": "matches",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "YamlSearchResultItemMatchesItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "TotalMatches",
+          "JsonName": "total_matches",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "YamlSearchResultItemMatchesItem",
+      "SchemaName": "YamlSearchResultItemMatchesItem",
+      "Fields": [
+        {
+          "Name": "After",
+          "JsonName": "after",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Before",
+          "JsonName": "before",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "LineNumber",
+          "JsonName": "line_number",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LineText",
+          "JsonName": "line_text",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

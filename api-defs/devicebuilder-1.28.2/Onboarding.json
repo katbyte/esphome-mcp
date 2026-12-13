@@ -1,0 +1,137 @@
+{
+  "Name": "Onboarding",
+  "Tag": "onboarding",
+  "Operations": [
+    {
+      "Name": "OnboardingGetState",
+      "OperationId": "onboarding/get_state",
+      "Method": "CALL",
+      "Path": "onboarding/get_state",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "OnboardingState"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "onboarding/get_state",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "OnboardingMarkAcknowledged",
+      "OperationId": "onboarding/mark_acknowledged",
+      "Method": "CALL",
+      "Path": "onboarding/mark_acknowledged",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "OnboardingState"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "onboarding/mark_acknowledged",
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "OnboardingState",
+      "SchemaName": "OnboardingState",
+      "Fields": [
+        {
+          "Name": "CompletedVersion",
+          "JsonName": "completed_version",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CurrentVersion",
+          "JsonName": "current_version",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Steps",
+          "JsonName": "steps",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "OnboardingStep"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "OnboardingStep",
+      "SchemaName": "OnboardingStep",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "OnboardingStepId"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "OnboardingStepStatus"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "OnboardingStepId",
+      "SchemaName": "OnboardingStepId",
+      "Values": [
+        {
+          "Name": "OnboardingStepIdUseCase",
+          "Value": "use_case"
+        },
+        {
+          "Name": "OnboardingStepIdExperienceLevel",
+          "Value": "experience_level"
+        }
+      ]
+    },
+    {
+      "Name": "OnboardingStepStatus",
+      "SchemaName": "OnboardingStepStatus",
+      "Values": [
+        {
+          "Name": "OnboardingStepStatusPending",
+          "Value": "pending"
+        },
+        {
+          "Name": "OnboardingStepStatusDone",
+          "Value": "done"
+        }
+      ]
+    }
+  ]
+}

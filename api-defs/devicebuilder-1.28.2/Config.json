@@ -1,0 +1,601 @@
+{
+  "Name": "Config",
+  "Tag": "config",
+  "Operations": [
+    {
+      "Name": "ConfigDetectChip",
+      "OperationId": "config/detect_chip",
+      "Method": "CALL",
+      "Path": "config/detect_chip",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/detect_chip",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigGetInfo",
+      "OperationId": "config/get_info",
+      "Method": "CALL",
+      "Path": "config/get_info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/get_info",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigGetInfoFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigGetPreferences",
+      "OperationId": "config/get_preferences",
+      "Method": "CALL",
+      "Path": "config/get_preferences",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "UserPreferences"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/get_preferences",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigGetSecrets",
+      "OperationId": "config/get_secrets",
+      "Method": "CALL",
+      "Path": "config/get_secrets",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/get_secrets",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigSerialPorts",
+      "OperationId": "config/serial_ports",
+      "Method": "CALL",
+      "Path": "config/serial_ports",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "SerialPortInfo"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/serial_ports",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigSetPreferences",
+      "OperationId": "config/set_preferences",
+      "Method": "CALL",
+      "Path": "config/set_preferences",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "UserPreferences"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/set_preferences",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigSetSecret",
+      "OperationId": "config/set_secret",
+      "Method": "CALL",
+      "Path": "config/set_secret",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/set_secret",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigSetSecretFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigSetWifiCredentials",
+      "OperationId": "config/set_wifi_credentials",
+      "Method": "CALL",
+      "Path": "config/set_wifi_credentials",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/set_wifi_credentials",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigSetWifiCredentialsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigVersion",
+      "OperationId": "config/version",
+      "Method": "CALL",
+      "Path": "config/version",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ConfigVersionResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/version",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigGetInfoFields",
+      "SchemaName": "ConfigGetInfoFields",
+      "Fields": [
+        {
+          "Name": "Configuration",
+          "JsonName": "configuration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigSetSecretFields",
+      "SchemaName": "ConfigSetSecretFields",
+      "Fields": [
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Overwrite",
+          "JsonName": "overwrite",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigSetWifiCredentialsFields",
+      "SchemaName": "ConfigSetWifiCredentialsFields",
+      "Fields": [
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Ssid",
+          "JsonName": "ssid",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigVersionResult",
+      "SchemaName": "ConfigVersionResult",
+      "Fields": [
+        {
+          "Name": "EsphomeVersion",
+          "JsonName": "esphome_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ServerVersion",
+          "JsonName": "server_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SerialPortInfo",
+      "SchemaName": "SerialPortInfo",
+      "Fields": [
+        {
+          "Name": "Desc",
+          "JsonName": "desc",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Hint",
+          "JsonName": "hint",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SerialPortInfoHint"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Pid",
+          "JsonName": "pid",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Port",
+          "JsonName": "port",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Vid",
+          "JsonName": "vid",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "UserPreferences",
+      "SchemaName": "UserPreferences",
+      "Fields": [
+        {
+          "Name": "DashboardView",
+          "JsonName": "dashboard_view",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "UserPreferencesDashboardView"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceEditorLayout",
+          "JsonName": "device_editor_layout",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "UserPreferencesDeviceEditorLayout"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExperienceLevel",
+          "JsonName": "experience_level",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "UserPreferencesExperienceLevel"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "HideDeviceBuilder",
+          "JsonName": "hide_device_builder",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NavigatorVisible",
+          "JsonName": "navigator_visible",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OnboardingCompletedVersion",
+          "JsonName": "onboarding_completed_version",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemoteComputeOnly",
+          "JsonName": "remote_compute_only",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SecretsEditorLayout",
+          "JsonName": "secrets_editor_layout",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "UserPreferencesSecretsEditorLayout"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TableColumnVisibility",
+          "JsonName": "table_column_visibility",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Boolean"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "TablePageSize",
+          "JsonName": "table_page_size",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TableSortColumn",
+          "JsonName": "table_sort_column",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "TableSortDirection",
+          "JsonName": "table_sort_direction",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "UserPreferencesTableSortDirection"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Theme",
+          "JsonName": "theme",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "UserPreferencesTheme"
+          },
+          "Required": true
+        },
+        {
+          "Name": "VersionHistoryEnabled",
+          "JsonName": "version_history_enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "SerialPortInfoHint",
+      "SchemaName": "SerialPortInfoHint",
+      "Values": [
+        {
+          "Name": "SerialPortInfoHintEsp",
+          "Value": "esp"
+        },
+        {
+          "Name": "SerialPortInfoHintBridge",
+          "Value": "bridge"
+        }
+      ]
+    },
+    {
+      "Name": "UserPreferencesDashboardView",
+      "SchemaName": "UserPreferencesDashboardView",
+      "Values": [
+        {
+          "Name": "UserPreferencesDashboardViewCards",
+          "Value": "cards"
+        },
+        {
+          "Name": "UserPreferencesDashboardViewTable",
+          "Value": "table"
+        }
+      ]
+    },
+    {
+      "Name": "UserPreferencesDeviceEditorLayout",
+      "SchemaName": "UserPreferencesDeviceEditorLayout",
+      "Values": [
+        {
+          "Name": "UserPreferencesDeviceEditorLayoutVisual",
+          "Value": "visual"
+        },
+        {
+          "Name": "UserPreferencesDeviceEditorLayoutYaml",
+          "Value": "yaml"
+        },
+        {
+          "Name": "UserPreferencesDeviceEditorLayoutBoth",
+          "Value": "both"
+        }
+      ]
+    },
+    {
+      "Name": "UserPreferencesExperienceLevel",
+      "SchemaName": "UserPreferencesExperienceLevel",
+      "Values": [
+        {
+          "Name": "UserPreferencesExperienceLevelBeginner",
+          "Value": "beginner"
+        },
+        {
+          "Name": "UserPreferencesExperienceLevelExpert",
+          "Value": "expert"
+        }
+      ]
+    },
+    {
+      "Name": "UserPreferencesSecretsEditorLayout",
+      "SchemaName": "UserPreferencesSecretsEditorLayout",
+      "Values": [
+        {
+          "Name": "UserPreferencesSecretsEditorLayoutVisual",
+          "Value": "visual"
+        },
+        {
+          "Name": "UserPreferencesSecretsEditorLayoutYaml",
+          "Value": "yaml"
+        }
+      ]
+    },
+    {
+      "Name": "UserPreferencesTableSortDirection",
+      "SchemaName": "UserPreferencesTableSortDirection",
+      "Values": [
+        {
+          "Name": "UserPreferencesTableSortDirectionAsc",
+          "Value": "asc"
+        },
+        {
+          "Name": "UserPreferencesTableSortDirectionDesc",
+          "Value": "desc"
+        }
+      ]
+    },
+    {
+      "Name": "UserPreferencesTheme",
+      "SchemaName": "UserPreferencesTheme",
+      "Values": [
+        {
+          "Name": "UserPreferencesThemeLight",
+          "Value": "light"
+        },
+        {
+          "Name": "UserPreferencesThemeDark",
+          "Value": "dark"
+        },
+        {
+          "Name": "UserPreferencesThemeSystem",
+          "Value": "system"
+        }
+      ]
+    }
+  ]
+}
