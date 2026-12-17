@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -134,21 +135,38 @@ func readConfigFiles() {
 
 	read := false
 	for _, f := range files {
-		if _, err := os.Stat(f); err != nil {
+		raw, err := os.ReadFile(f) //nolint:gosec // G304: the path is this tool's own settings file in $HOME and the working directory
+		if err != nil {
 			continue
 		}
-		viper.SetConfigFile(f)
-		merge := viper.ReadInConfig
+		merge := viper.ReadConfig
 		if read {
-			merge = viper.MergeInConfig
+			merge = viper.MergeConfig
 		}
-		if err := merge(); err != nil {
+		if err := merge(bytes.NewReader(dashesToUnderscores(raw))); err != nil {
 			clog.Log.Errorf("Error reading config file %s: %v", f, err)
 
 			continue
 		}
 		read = true
 	}
+}
+
+// dashesToUnderscores rewrites each setting's name in a config file with dashes as underscores, so a file may spell a setting the way the flag
+// is (ha-server) or the environment is (HA_SERVER). The reader takes only letters, digits, underscore and dot in a name and would skip the
+// whole file over one dash, losing every setting in it; the underscore form is mapped back to the flag's name where the flags are bound.
+func dashesToUnderscores(raw []byte) []byte {
+	lines := strings.Split(string(raw), "\n")
+	for i, line := range lines {
+		if trimmed := strings.TrimSpace(line); trimmed == "" || strings.HasPrefix(trimmed, "#") {
+			continue
+		}
+		if key, value, ok := strings.Cut(line, "="); ok {
+			lines[i] = strings.ReplaceAll(key, "-", "_") + "=" + value
+		}
+	}
+
+	return []byte(strings.Join(lines, "\n"))
 }
 
 // GetFlags returns the fully populated FlagData. It is read from viper, not from the flags themselves, because the flags hold only what was
