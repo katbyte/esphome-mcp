@@ -30,7 +30,7 @@ func (c *changes) did(format string, args ...any) bool {
 // afterWouldHave is a change said in the past as it reads after "would have": "gave", "ran" and "took" are the words said first here that take
 // another form there.
 func afterWouldHave(text string) string {
-	for past, after := range map[string]string{"gave ": "given ", "ran ": "run ", "took ": "taken ", "built ": "built "} {
+	for past, after := range map[string]string{"gave ": "given ", "ran ": "run ", "took ": "taken ", "built ": "built ", "wrote ": "written "} {
 		if rest, found := strings.CutPrefix(text, past); found {
 			return after + rest
 		}

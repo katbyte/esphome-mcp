@@ -28,7 +28,7 @@ func TestReadOnlyRegistersOnlyReads(t *testing.T) {
 	t.Parallel()
 
 	got := names(t, Options{Toolsets: []string{"core", "config"}})
-	want := []string{"config_read", "config_validate", "device_list"}
+	want := []string{"config_read", "config_validate", "device_list", "firmware_jobs"}
 	if !slices.Equal(got, want) {
 		t.Errorf("read-only tools\n got %q\nwant %q", got, want)
 	}
@@ -39,7 +39,7 @@ func TestEnableWriteAddsTheWrites(t *testing.T) {
 	t.Parallel()
 
 	got := names(t, Options{Toolsets: []string{"core", "config"}, EnableWrite: true})
-	want := []string{"config_create", "config_read", "config_validate", "config_write", "device_list", "firmware_install", "undo"}
+	want := []string{"config_create", "config_read", "config_validate", "config_write", "device_list", "firmware_cancel", "firmware_clean", "firmware_install", "firmware_jobs", "firmware_reset_build_env", "undo"}
 	if !slices.Equal(got, want) {
 		t.Errorf("write tools\n got %q\nwant %q", got, want)
 	}

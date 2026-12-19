@@ -45,7 +45,7 @@ var Toolsets = map[string][]string{
 	},
 	// read, check, make, change and flash a device's configuration, as the dashboard's editor does: validate it, make one for a device that
 	// has none, change one with --enable-write (dry_run and --undo throughout), and build and install the firmware
-	"config": {"config_validate", "config_create", "config_write", "firmware_install"},
+	"config": {"config_validate", "config_create", "config_write", "firmware_install", "firmware_jobs", "firmware_cancel", "firmware_clean", "firmware_reset_build_env"},
 }
 
 // ToolsetOrder is the order a listing shows the sets in: the base first.
@@ -70,6 +70,12 @@ var toolHints = map[string]mcpregistry.Hints{
 	"config_write": {Idempotent: true},
 	// builds the firmware and flashes it, really, each time
 	"firmware_install": {Installs: true},
+	// stops a job; stopping one already stopped changes nothing more
+	"firmware_cancel": {Idempotent: true},
+	// deletes a device's build files; a second time changes nothing more
+	"firmware_clean": {Idempotent: true},
+	// resets the shared build environment; a second time changes nothing more
+	"firmware_reset_build_env": {Idempotent: true},
 	// puts back what was, or is refused once it has
 	"undo": {Idempotent: true},
 }

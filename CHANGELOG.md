@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 (2026-12-19)
+
+- **A flash is reported only when it finishes.** `firmware_install` waits for the upload, not just the build, and shows why a failed one failed.
+- **`device_list` no longer calls everything online.** A device the dashboard has not heard from reads offline.
+- **See and clear build jobs.** `firmware_jobs` lists them; `firmware_cancel`, `firmware_clean` and `firmware_reset_build_env` stop or clear them.
+
 ## 0.1.1 (2026-12-16)
 
 - **Your settings file reads again.** A name spelled with dashes like the flags, such as `ha-server`, no longer drops the whole file.

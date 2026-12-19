@@ -25,7 +25,7 @@ type deviceRow struct {
 	Board          string `json:"board,omitempty"`
 	Version        string `json:"version,omitempty"       jsonschema:"the ESPHome version its firmware was built with"`
 	Address        string `json:"address,omitempty"       jsonschema:"where the dashboard reaches it"`
-	Online         bool   `json:"online"                  jsonschema:"the dashboard heard from it recently"`
+	Online         bool   `json:"online"                  jsonschema:"the dashboard reports it online; a device it has not heard from reads false"`
 	UpdateWaiting  bool   `json:"update_waiting"          jsonschema:"newer firmware is waiting to be built and installed"`
 	PendingChanges bool   `json:"pending_changes"         jsonschema:"its configuration was changed since its firmware was built, so a build and install would change the device"`
 	Encrypted      bool   `json:"encrypted"               jsonschema:"the dashboard talks to it with an encryption key"`
@@ -71,7 +71,7 @@ func registerDeviceTools(r *registry) {
 				UpdateWaiting: d.UpdateAvailable, PendingChanges: d.HasPendingChanges, Encrypted: d.ApiEncrypted,
 			}
 			if rs := d.RuntimeState; rs != nil {
-				row.Online = rs.OfflineSeconds == 0
+				row.Online = rs.State == devicebuilder.DeviceRuntimeStateStateOnline
 			}
 			rows = append(rows, row)
 		}
