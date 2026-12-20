@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.3 (2026-12-19)
+## 0.1.3 (2026-12-20)
 
 - **Lighter on a big dashboard.** Reading a long list of devices or jobs uses less memory than before.
 
