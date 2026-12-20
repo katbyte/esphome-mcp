@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 (2026-12-20)
+
+- **Ask a device itself.** `device_info`, `device_states` and `device_logs` show its firmware, its readings now and its live log.
+- **Find out why a device is offline or crashed.** `device_troubleshoot` and `device_backtrace`.
+- **Go back to an earlier configuration.** `config_history` and `config_version` show the saved ones; `config_restore` puts one back, or a deleted one.
+- **Rename, copy, archive, delete and label devices.** The `manage` toolset; deleting needs `--enable-delete`.
+- **Look up components and boards.** The `catalog` toolset, with `yaml_search` across every configuration.
+- **See what fills a firmware's memory.** `firmware_analyze_memory`.
+- **`secrets.yaml` stays out of reach.** No tool reads, changes or searches it, and a password written in place is hidden in searches.
+
 ## 0.1.3 (2026-12-20)
 
 - **Lighter on a big dashboard.** Reading a long list of devices or jobs uses less memory than before.

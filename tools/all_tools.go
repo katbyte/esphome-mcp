@@ -1,5 +1,5 @@
-// Package tools defines the MCP tools esphome-mcp serves, split by what they act on (devices.go, config.go, firmware.go). Tools are named
-// resource first (device_*, config_*, firmware_*) so they group by what they act on.
+// Package tools defines the MCP tools esphome-mcp serves, split by the job they do (config.go, device.go, manage.go, history.go, catalog.go,
+// firmware.go). Tools are named resource first (device_*, config_*, firmware_*, label_*) so they group by what they act on.
 //
 // Every tool is registered through add with a kind: read tools never change what the dashboard holds, write tools do and are only registered
 // with --enable-write, and delete tools remove what cannot be put back and are only registered with --enable-delete as well. A session reads
@@ -45,11 +45,19 @@ var Toolsets = map[string][]string{
 	},
 	// read, check, make, change and flash a device's configuration, as the dashboard's editor does: validate it, make one for a device that
 	// has none, change one with --enable-write (dry_run and --undo throughout), and build and install the firmware
-	"config": {"config_validate", "config_create", "config_write", "firmware_install", "firmware_jobs", "firmware_cancel", "firmware_clean", "firmware_reset_build_env"},
+	"config": {"config_validate", "config_create", "config_write", "firmware_install", "firmware_jobs", "firmware_cancel", "firmware_clean", "firmware_reset_build_env", "firmware_analyze_memory"},
+	// ask a device itself what it is and what it is doing, read its log, and find out why it cannot be reached or why it crashed
+	"live": {"device_info", "device_states", "device_logs", "device_troubleshoot", "device_backtrace"},
+	// the versions the dashboard keeps of each configuration: read one, see what changed, put one back, bring back a deleted one
+	"history": {"config_history", "config_version", "config_deleted", "config_restore"},
+	// rename, copy, archive, delete and label devices, and hide found ones that are not yours
+	"manage": {"device_rename", "device_clone", "device_archive", "device_archived", "device_delete", "device_ignore", "device_set_labels", "label_list", "label_create", "label_update", "label_delete"},
+	// what a configuration can be written from: the components and boards ESPHome supports, the configurations there are, and the version
+	"catalog": {"component_list", "component_get", "board_list", "board_get", "yaml_search", "dashboard_version"},
 }
 
 // ToolsetOrder is the order a listing shows the sets in: the base first.
-var ToolsetOrder = []string{mcpregistry.Core, "config"}
+var ToolsetOrder = []string{mcpregistry.Core, "config", "live", "history", "manage", "catalog"}
 
 // EssentialTools is the preset --allow-tools essential asks for: enough to find a device and read its configuration.
 var EssentialTools = []string{"device_list", "config_read"}
@@ -76,6 +84,28 @@ var toolHints = map[string]mcpregistry.Hints{
 	"firmware_clean": {Idempotent: true},
 	// resets the shared build environment; a second time changes nothing more
 	"firmware_reset_build_env": {Idempotent: true},
+	// builds to measure; nothing is flashed, and a second time changes nothing more
+	"firmware_analyze_memory": {Idempotent: true},
+	// puts back a saved version; a second time changes nothing more
+	"config_restore": {Idempotent: true},
+	// renames, and unless told not to builds and flashes the device under its new name
+	"device_rename": {Installs: true},
+	// makes a new configuration and changes none that was there
+	"device_clone": {Additive: true},
+	// puts a device aside or brings it back; a second time changes nothing more
+	"device_archive": {Idempotent: true},
+	// deletes a configuration; a second time changes nothing more
+	"device_delete": {Idempotent: true},
+	// hides or lists a found device; a second time changes nothing more
+	"device_ignore": {Idempotent: true},
+	// sets a device's labels whole; a second time changes nothing more
+	"device_set_labels": {Idempotent: true},
+	// makes a new label and changes none that was there
+	"label_create": {Additive: true},
+	// changes a label to what is given; a second time changes nothing more
+	"label_update": {Idempotent: true},
+	// deletes a label; a second time changes nothing more
+	"label_delete": {Idempotent: true},
 	// puts back what was, or is refused once it has
 	"undo": {Idempotent: true},
 }
@@ -123,6 +153,10 @@ func queueTools(r *registry) {
 	registerDeviceTools(r)
 	registerConfigTools(r)
 	registerFirmwareTools(r)
+	registerLiveTools(r)
+	registerHistoryTools(r)
+	registerManageTools(r)
+	registerCatalogTools(r)
 	registerUndoTools(r)
 }
 

@@ -17,6 +17,8 @@ import (
 const (
 	outputTail  = 60
 	failureTail = 15
+	// memoryTail is the lines a memory analysis keeps: its tables are long, and the whole of them is the answer
+	memoryTail = 200
 )
 
 func registerFirmwareTools(r *registry) {
@@ -25,6 +27,62 @@ func registerFirmwareTools(r *registry) {
 	registerFirmwareCancel(r)
 	registerFirmwareClean(r)
 	registerFirmwareResetBuildEnv(r)
+	registerFirmwareAnalyzeMemory(r)
+}
+
+func registerFirmwareAnalyzeMemory(r *registry) {
+	type in struct {
+		Configuration string `json:"configuration" jsonschema:"the device's configuration file, as device_list gives it (plug.yaml)"`
+		dryRunIn
+	}
+	type out struct {
+		Changed bool     `json:"changed"          jsonschema:"the firmware was built to measure it; nothing was flashed"`
+		Changes []string `json:"changes"`
+		Status  string   `json:"status,omitempty" jsonschema:"how the job ended: completed, failed or cancelled"`
+		Output  []string `json:"output,omitempty" jsonschema:"the analysis: how much flash and memory each part of the firmware takes"`
+	}
+	add(r, writeTool, &mcp.Tool{
+		Name:        "firmware_analyze_memory",
+		Description: "Build a device's firmware and say how much flash and memory each part of it takes, to find what to cut when a build no longer fits. Nothing is flashed; the device is not touched. It runs to completion, which for a first build is minutes.",
+	}, func(ctx context.Context, _ *mcp.CallToolRequest, in in) (*mcp.CallToolResult, out, error) {
+		if err := checkName(in.Configuration); err != nil {
+			return nil, out{}, err
+		}
+
+		o := out{Changes: []string{}}
+		done := &changes{dry: in.DryRun}
+		if !done.did("built the firmware for %s to measure it", in.Configuration) {
+			o.Changed, o.Changes = true, done.list()
+
+			return nil, o, nil
+		}
+
+		job, err := r.db.Firmware.AnalyzeMemory(ctx, devicebuilder.FirmwareAnalyzeMemoryFields{Configuration: in.Configuration})
+		if err != nil {
+			return nil, out{}, fmt.Errorf("starting the memory analysis of %s: %w", in.Configuration, err)
+		}
+		if job.Answer == nil || job.Answer.JobId == "" {
+			return nil, out{}, fmt.Errorf("the dashboard started no job to analyse %s", in.Configuration)
+		}
+
+		final, lines, err := r.followJob(ctx, job.Answer.JobId)
+		if err != nil {
+			return nil, out{}, fmt.Errorf("following the memory analysis of %s: %w", in.Configuration, err)
+		}
+		o.Output = tail(lines, memoryTail)
+		if final != nil {
+			o.Status = string(final.Status)
+		}
+		if final != nil && final.Status != devicebuilder.FirmwareJobStatusCompleted {
+			why := firstNonEmpty(strings.Join(tail(lines, failureTail), "\n"), final.Error)
+			text := fmt.Sprintf("the memory analysis of %s ended %s:\n%s", in.Configuration, final.Status, why)
+
+			return &mcp.CallToolResult{IsError: true, Content: []mcp.Content{&mcp.TextContent{Text: text}}}, o, nil
+		}
+		o.Changed, o.Changes = true, done.list()
+
+		return nil, o, nil
+	})
 }
 
 // jobRow is one build or flash job as firmware_jobs gives it. The dashboard keeps no output for a finished job, so that is not here: the build
@@ -108,6 +166,10 @@ func registerFirmwareClean(r *registry) {
 		Name:        "firmware_clean",
 		Description: "Delete a device's build files so its next build starts from scratch. Nothing on the device changes; the next firmware_install rebuilds. Use it when a build is stuck on stale files.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in in) (*mcp.CallToolResult, out, error) {
+		if err := checkName(in.Configuration); err != nil {
+			return nil, out{}, err
+		}
+
 		o := out{Changes: []string{}}
 		done := &changes{dry: in.DryRun}
 		if done.did("cleaned the build files for %s", in.Configuration) {
@@ -173,6 +235,10 @@ func registerFirmwareInstall(r *registry) {
 		Name:        "firmware_install",
 		Description: "Build a device's firmware from its configuration and flash it, over the air by default or over a serial port. This is what makes a config_write or config_create take effect on the device. The device restarts when it is done. It runs to completion, which for a first build is minutes.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in in) (*mcp.CallToolResult, out, error) {
+		if err := checkName(in.Configuration); err != nil {
+			return nil, out{}, err
+		}
+
 		o := out{Changes: []string{}}
 		done := &changes{dry: in.DryRun}
 		if !done.did("built the firmware for %s and flashed it", in.Configuration) {
@@ -268,7 +334,7 @@ func (r *registry) followJob(ctx context.Context, id string) (*devicebuilder.Fir
 		case "output":
 			var line string
 			if json.Unmarshal(e.Data, &line) == nil {
-				lines = append(lines, line)
+				lines = append(lines, strings.TrimRight(colour.ReplaceAllString(line, ""), "\r\n"))
 			}
 		case "result":
 			var job devicebuilder.FirmwareJob

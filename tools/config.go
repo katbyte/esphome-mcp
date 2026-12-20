@@ -18,18 +18,19 @@ import (
 
 // deviceRow is one configured device as device_list gives it.
 type deviceRow struct {
-	Configuration  string `json:"configuration"           jsonschema:"the device's configuration file, as config_read, config_write, config_validate and firmware_install take it"`
-	Name           string `json:"name"`
-	FriendlyName   string `json:"friendly_name,omitempty"`
-	Area           string `json:"area,omitempty"`
-	Platform       string `json:"platform,omitempty"      jsonschema:"the chip family it builds for, as esp32 or esp8266"`
-	Board          string `json:"board,omitempty"`
-	Version        string `json:"version,omitempty"       jsonschema:"the ESPHome version its firmware was built with"`
-	Address        string `json:"address,omitempty"       jsonschema:"where the dashboard reaches it"`
-	Online         bool   `json:"online"                  jsonschema:"the dashboard reports it online; a device it has not heard from reads false"`
-	UpdateWaiting  bool   `json:"update_waiting"          jsonschema:"newer firmware is waiting to be built and installed"`
-	PendingChanges bool   `json:"pending_changes"         jsonschema:"its configuration was changed since its firmware was built, so a build and install would change the device"`
-	Encrypted      bool   `json:"encrypted"               jsonschema:"the dashboard talks to it with an encryption key"`
+	Configuration  string   `json:"configuration"           jsonschema:"the device's configuration file, as config_read, config_write, config_validate and firmware_install take it"`
+	Name           string   `json:"name"`
+	FriendlyName   string   `json:"friendly_name,omitempty"`
+	Area           string   `json:"area,omitempty"`
+	Platform       string   `json:"platform,omitempty"      jsonschema:"the chip family it builds for, as esp32 or esp8266"`
+	Board          string   `json:"board,omitempty"`
+	Version        string   `json:"version,omitempty"       jsonschema:"the ESPHome version its firmware was built with"`
+	Address        string   `json:"address,omitempty"       jsonschema:"where the dashboard reaches it"`
+	Online         bool     `json:"online"                  jsonschema:"the dashboard reports it online; a device it has not heard from reads false"`
+	UpdateWaiting  bool     `json:"update_waiting"          jsonschema:"newer firmware is waiting to be built and installed"`
+	PendingChanges bool     `json:"pending_changes"         jsonschema:"its configuration was changed since its firmware was built, so a build and install would change the device"`
+	Encrypted      bool     `json:"encrypted"               jsonschema:"the dashboard talks to it with an encryption key"`
+	Labels         []string `json:"labels,omitempty"        jsonschema:"the labels it has, by name"`
 }
 
 // adoptableRow is one device the dashboard found that has no configuration yet, as device_list gives it: config_create makes one for it.
@@ -43,7 +44,7 @@ type adoptableRow struct {
 
 func registerDeviceTools(r *registry) {
 	type in struct {
-		Query string `json:"query,omitempty" jsonschema:"only devices with this in their configuration, name, friendly name or area, whatever its case"`
+		Query string `json:"query,omitempty" jsonschema:"only devices with this in their configuration, name, friendly name, area or a label, whatever its case"`
 		mcpregistry.PageIn
 	}
 	type out struct {
@@ -60,16 +61,28 @@ func registerDeviceTools(r *registry) {
 			return nil, out{}, fmt.Errorf("listing the devices: %w", err)
 		}
 
+		// labels are named only when a device has one, so a dashboard without them is asked nothing more
+		var labels []devicebuilder.Label
+		if slices.ContainsFunc(got.Configured, func(d devicebuilder.Device) bool { return len(d.Labels) > 0 }) {
+			if labels, err = r.labels(ctx); err != nil {
+				return nil, out{}, err
+			}
+		}
+
 		rows := []deviceRow{}
 		for i := range got.Configured {
 			d := &got.Configured[i]
-			if !has(in.Query, d.Configuration, d.Name, d.FriendlyName, d.Area) {
+			var named []string
+			for _, id := range d.Labels {
+				named = append(named, labelNames(labels, []string{id}))
+			}
+			if !has(in.Query, append([]string{d.Configuration, d.Name, d.FriendlyName, d.Area}, named...)...) {
 				continue
 			}
 			row := deviceRow{
 				Configuration: d.Configuration, Name: d.Name, FriendlyName: d.FriendlyName, Area: d.Area,
 				Platform: d.TargetPlatform, Board: d.BoardId, Version: d.CurrentVersion, Address: cmp.Or(d.Ip, d.Address),
-				UpdateWaiting: d.UpdateAvailable, PendingChanges: d.HasPendingChanges, Encrypted: d.ApiEncrypted,
+				UpdateWaiting: d.UpdateAvailable, PendingChanges: d.HasPendingChanges, Encrypted: d.ApiEncrypted, Labels: named,
 			}
 			if rs := d.RuntimeState; rs != nil {
 				row.Online = rs.State == devicebuilder.DeviceRuntimeStateStateOnline
@@ -157,6 +170,10 @@ func registerConfigRead(r *registry) {
 		Name:        "config_read",
 		Description: "Read a device's configuration: its YAML as the dashboard's editor shows it, with !secret references left as they are. config_write sends it back changed.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in in) (*mcp.CallToolResult, out, error) {
+		if err := checkName(in.Configuration); err != nil {
+			return nil, out{}, err
+		}
+
 		content, err := r.readConfig(ctx, in.Configuration)
 		if err != nil {
 			return nil, out{}, fmt.Errorf("reading the configuration %s: %w", in.Configuration, err)
@@ -181,6 +198,10 @@ func registerConfigValidate(r *registry) {
 		Name:        "config_validate",
 		Description: "Check a device's configuration without building firmware: whether it compiles, and the validator's lines. Secret values stay hidden. Run it after config_write, before firmware_install.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in in) (*mcp.CallToolResult, out, error) {
+		if err := checkName(in.Configuration); err != nil {
+			return nil, out{}, err
+		}
+
 		o := out{Output: []string{}}
 		var result struct {
 			Success bool `json:"success"`
@@ -227,6 +248,10 @@ func registerConfigCreate(r *registry) {
 		Name:        "config_create",
 		Description: "Make a configuration for a device that has none, from a name and its YAML: for a device flashed elsewhere that device_list shows as adoptable, or a new one. Validate it with config_validate and build it with firmware_install. Undo does not remove it; delete it in the dashboard.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in in) (*mcp.CallToolResult, out, error) {
+		if err := checkName(in.Configuration); err != nil {
+			return nil, out{}, err
+		}
+
 		o := out{Changes: []string{}}
 		done := &changes{dry: in.DryRun}
 		name := strings.TrimSpace(strings.TrimSuffix(in.Configuration, ".yaml"))
@@ -263,6 +288,10 @@ func registerConfigWrite(r *registry) {
 		Name:        "config_write",
 		Description: "Write a device's configuration whole, replacing what is there with the content given. Read it first with config_read, change it, and send it all back. Check it with config_validate and flash it with firmware_install. Nothing is built or flashed here, so the device runs the old firmware until then.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in in) (*mcp.CallToolResult, out, error) {
+		if err := checkName(in.Configuration); err != nil {
+			return nil, out{}, err
+		}
+
 		o := out{Changes: []string{}}
 		was, err := r.readConfig(ctx, in.Configuration)
 		if err != nil {
