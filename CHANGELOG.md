@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 (2026-12-19)
+
+- **Lighter on a big dashboard.** Reading a long list of devices or jobs uses less memory than before.
+
 ## 0.1.2 (2026-12-19)
 
 - **A flash is reported only when it finishes.** `firmware_install` waits for the upload, not just the build, and shows why a failed one failed.

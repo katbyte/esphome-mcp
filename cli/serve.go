@@ -59,7 +59,12 @@ The dashboard is not called at start, except that the Home Assistant proxy path 
 				Name:    "esphome",
 				Title:   "ESPHome",
 				Version: version.Version,
-			}, &mcp.ServerOptions{Instructions: server.Instructions(tools.Instructions...)})
+			}, &mcp.ServerOptions{
+				Instructions: server.Instructions(tools.Instructions...),
+				// the tools never change while the server runs, so the heavy schemas are built on the first call that needs them, not at start, and the one cache shares a schema across tools of the same shape
+				Capabilities: server.FixedTools(),
+				SchemaCache:  mcp.NewSchemaCache(),
+			})
 
 			registered, err := tools.RegisterAll(srv, conn, opts)
 			if err != nil {

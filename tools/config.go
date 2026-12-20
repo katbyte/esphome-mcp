@@ -11,6 +11,7 @@ import (
 
 	"github.com/katbyte/esphome-mcp/sdk/devicebuilder"
 	"github.com/katbyte/esphome-mcp/sdk/devicebuilderws"
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/pandorest/client"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -43,12 +44,12 @@ type adoptableRow struct {
 func registerDeviceTools(r *registry) {
 	type in struct {
 		Query string `json:"query,omitempty" jsonschema:"only devices with this in their configuration, name, friendly name or area, whatever its case"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type out struct {
 		Devices   []deviceRow    `json:"devices"`
 		Adoptable []adoptableRow `json:"adoptable,omitempty" jsonschema:"devices the dashboard found with no configuration yet"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "device_list",
@@ -80,7 +81,7 @@ func registerDeviceTools(r *registry) {
 		})
 
 		var o out
-		o.Devices, o.pageOut = pageRows(rows, in.pageIn)
+		o.Devices, o.PageOut = mcpregistry.Page(rows, in.PageIn)
 		for i := range got.Importable {
 			a := &got.Importable[i]
 			if a.Ignored || !has(in.Query, a.Name, a.FriendlyName, a.Network) {

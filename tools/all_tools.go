@@ -101,6 +101,8 @@ func (r *registry) queued() *mcpregistry.Registry {
 			Essential: EssentialTools,
 			Hints:     toolHints,
 			LogError:  r.errorLog,
+			// the schema of each tool is built on its first call, not at start: nothing heavy is spent until a tool is used (the server is made with server.FixedTools so the tool list is still fixed)
+			SchemasOnFirstCall: true,
 		})
 	}
 

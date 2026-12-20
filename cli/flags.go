@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/katbyte/esphome-mcp/sdk/devicebuilder"
 	"github.com/katbyte/esphome-mcp/sdk/devicebuilderws"
 	"github.com/katbyte/esphome-mcp/sdk/ingress"
-	"github.com/katbyte/esphome-mcp/sdk/pandorest/workarounds"
 	"github.com/katbyte/esphome-mcp/tools"
 	"github.com/katbyte/go-kt/clog"
 	"github.com/katbyte/go-kt/mcp/server"
@@ -186,7 +186,7 @@ func GetFlags() *FlagData {
 func (f *FlagData) NewConn(ctx context.Context) (*devicebuilderws.Conn, error) {
 	opts := []devicebuilderws.Option{}
 	if !f.EnableWrite {
-		opts = append(opts, devicebuilderws.ReadsOnly(workarounds.IsRead))
+		opts = append(opts, devicebuilderws.ReadsOnly(devicebuilder.IsRead))
 	}
 
 	if f.HAServer == "" {

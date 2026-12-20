@@ -310,6 +310,15 @@ type message struct {
 	Data      json.RawMessage `json:"data"`
 }
 
+// envelope is a frame's routing fields alone: the id and whether it is an error or an event. The big result or event data is taken from the frame by
+// name with client.Member, a slice of the frame rather than a copy, so a large answer is read straight from where it arrived.
+type envelope struct {
+	MessageID string `json:"message_id"`
+	ErrorCode string `json:"error_code"`
+	Details   string `json:"details"`
+	Event     string `json:"event"`
+}
+
 // read reads one message.
 func read(ctx context.Context, socket *websocket.Conn, into any) error {
 	_, data, err := socket.Read(ctx)
@@ -367,9 +376,15 @@ func (l *link) listen() {
 			return
 		}
 
-		var m message
-		if json.Unmarshal(data, &m) != nil || m.MessageID == "" {
+		var e envelope
+		if json.Unmarshal(data, &e) != nil || e.MessageID == "" {
 			continue
+		}
+		m := message{MessageID: e.MessageID, ErrorCode: e.ErrorCode, Details: e.Details, Event: e.Event}
+		if e.Event != "" {
+			m.Data = client.Member(data, "data")
+		} else {
+			m.Result = client.Member(data, "result")
 		}
 
 		l.mu.Lock()
@@ -455,7 +470,8 @@ func (c *Conn) answer(method string, got message, into any) error {
 	if into == nil || len(got.Result) == 0 {
 		return nil
 	}
-	if err := json.Unmarshal(got.Result, into); err != nil {
+	// ReadAnswer is json.Unmarshal that counts a long list first, so a big answer's rows are not copied over and over as the slice grows
+	if err := client.ReadAnswer(got.Result, into); err != nil {
 		return fmt.Errorf("%s: reading the answer: %w", method, err)
 	}
 

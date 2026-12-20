@@ -34,6 +34,8 @@ var Services = []config.Service{{
 	Notes:        "Every command goes over one socket. A device is named by its configuration, the YAML file's path under the config folder. Commands that stream (logs, validate, following a job) answer through the connection's Stream, not their generated method.",
 	// Device Builder has no role that may only read, so the commands that change nothing are named (reads.go)
 	Reads: reads,
+	// generate devicebuilder.IsRead(method) from those reads, so the read-only connection gates on the generated list, not a second copy kept here
+	IsRead: true,
 	// most answers are a loose dictionary in the source, so each is typed from what a real dashboard was seen to answer (make testacc-sdk notes them)
 	LearnAnswers: true,
 	AnswerRules:  answerRules,
@@ -42,22 +44,7 @@ var Services = []config.Service{{
 // All are the fixes to the list of methods. None are needed yet.
 var All = []workarounds.Workaround{}
 
-// IsRead reports whether a command changes nothing, by its name as it is sent.
-func IsRead(command string) bool {
-	return readSet[command]
-}
-
-// readSet is reads as a set.
-var readSet = func() map[string]bool {
-	m := make(map[string]bool, len(reads))
-	for _, r := range reads {
-		m[r] = true
-	}
-
-	return m
-}()
-
-// Reads are the commands that change nothing, by name.
+// Reads are the commands that change nothing, by name: the source the generator builds devicebuilder.IsRead from, and the list the live suites read.
 func Reads() []string {
 	return reads
 }

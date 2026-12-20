@@ -57,6 +57,16 @@ func TestEveryToolsetToolIsRegistered(t *testing.T) {
 	}
 }
 
+// TestSchemasBuild proves every tool's schemas build whole. The server builds them on the first call that needs one, not at start, so a schema with
+// a fault would fail that call rather than the start; CheckSchemas is what catches it here instead.
+func TestSchemasBuild(t *testing.T) {
+	t.Parallel()
+
+	if err := described(Options{EnableWrite: true, EnableDelete: true}).CheckSchemas(); err != nil {
+		t.Errorf("building the tool schemas: %v", err)
+	}
+}
+
 // TestUndoNeedsWrite proves --undo is refused without --enable-write: with nothing changed there is nothing to undo.
 func TestUndoNeedsWrite(t *testing.T) {
 	t.Parallel()

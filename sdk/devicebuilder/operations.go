@@ -132,3 +132,18 @@ var Operations = []OperationInfo{
 	{Name: "VersionHistoryRestore", Method: "version_history/restore", Group: "VersionHistory"},
 	{Name: "YamlSearch", Method: "yaml/search", Group: "Yaml", Read: true},
 }
+
+// reads is the method of every call that changes nothing.
+var reads = func() map[string]bool {
+	out := map[string]bool{}
+	for _, op := range Operations {
+		if op.Read {
+			out[op.Method] = true
+		}
+	}
+
+	return out
+}()
+
+// IsRead reports whether a call changes nothing, by its method's name. A method this release of the package does not know is not a read.
+func IsRead(method string) bool { return reads[method] }
