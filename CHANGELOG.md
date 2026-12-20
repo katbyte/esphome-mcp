@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-20)
+
+- **Built with Go 1.27.5.** It fixes six flaws in Go's web code that 0.2.0 was built with.
+
 ## 0.2.0 (2026-12-20)
 
 - **Ask a device itself.** `device_info`, `device_states` and `device_logs` show its firmware, its readings now and its live log.

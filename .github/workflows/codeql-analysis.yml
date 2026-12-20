@@ -67,13 +67,15 @@ jobs:
       # acceptance/ suites out entirely: every file there is
       # behind //go:build acceptance, so `go list ./...` does not even report
       # the packages. Compiling the test binaries and throwing them away puts
-      # those in front of the extractor.
+      # those in front of the extractor. Each suite there is listed, so a new
+      # one is built without a change here.
       - name: Build
         if: matrix.language == 'go'
         run: |
           go build ./...
-          go test -c -o /dev/null -tags acceptance ./acceptance/devicebuilder/
-          go test -c -o /dev/null -tags acceptance ./acceptance/tools/
+          for pkg in $(go list -tags acceptance ./acceptance/...); do
+            go test -c -o /dev/null -tags acceptance "$pkg"
+          done
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4.38.0
