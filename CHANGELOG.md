@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **A mistyped settings line is no longer logged.** The error names the file, not the line, which may hold a key.
+
 ## 0.2.1 (2026-12-20)
 
 - **Built with Go 1.27.5.** It fixes six flaws in Go's web code that 0.2.0 was built with.

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	"github.com/katbyte/esphome-mcp/sdk/devicebuilder"
@@ -144,7 +145,7 @@ func readConfigFiles() {
 			merge = viper.MergeConfig
 		}
 		if err := merge(bytes.NewReader(dashesToUnderscores(raw))); err != nil {
-			clog.Log.Errorf("Error reading config file %s: %v", f, err)
+			clog.Log.Errorf("Error reading config file %s: %s", f, unquoted(err))
 
 			continue
 		}
@@ -258,4 +259,17 @@ func (f *FlagData) serveOptions() server.Options {
 		Name:        "esphome-mcp",
 		EnvPrefix:   "ESPHOME",
 	}
+}
+
+// aLine is how a config file's reader quotes a line it cannot read, which may be the one holding a token or a key.
+var aLine = regexp.MustCompile("line `[^`]*`")
+
+// unquoted is why a config file could not be read, without the line it could not read: the error says that line whole.
+func unquoted(err error) string {
+	said := err.Error()
+	if !aLine.MatchString(said) {
+		return said
+	}
+
+	return aLine.ReplaceAllString(said, "a line") + ": each line is NAME=value, as AUTH_TOKEN"
 }
