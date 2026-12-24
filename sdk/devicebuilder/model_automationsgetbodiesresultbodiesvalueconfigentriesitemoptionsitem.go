@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// AutomationsGetBodiesResultBodiesValueConfigEntriesItemOptionsItem is the "AutomationsGetBodiesResultBodiesValueConfigEntriesItemOptionsItem" schema.
+// AutomationsGetBodiesResultBodiesValueConfigEntriesItemOptionsItem is what a real server was seen to answer, which the document does not say.
 type AutomationsGetBodiesResultBodiesValueConfigEntriesItemOptionsItem struct {
 	Label string `json:"label"`
 	Value string `json:"value"`

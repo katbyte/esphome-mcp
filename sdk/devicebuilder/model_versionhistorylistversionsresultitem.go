@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// VersionHistoryListVersionsResultItem is the "VersionHistoryListVersionsResultItem" schema.
+// VersionHistoryListVersionsResultItem is what a real server was seen to answer, which the document does not say.
 type VersionHistoryListVersionsResultItem struct {
 	Author    string `json:"author"`
 	Message   string `json:"message"`

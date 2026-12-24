@@ -53,7 +53,7 @@ func spec(args []string, dir string, out io.Writer) error {
 		if c.Streams {
 			streams++
 		}
-		if workarounds.IsRead(c.Name) {
+		if slices.Contains(workarounds.Reads(), c.Name) {
 			reads++
 		}
 		if r := methods[c.Name].Returns[0]; !c.Streams && r.AdditionalProperties == nil && len(r.Properties) == 0 && len(r.AnyOf) == 0 && r.Items == nil && len(r.Enum) == 0 && r.Type != "null" && r.Type != "string" && r.Type != "boolean" {

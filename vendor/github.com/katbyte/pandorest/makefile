@@ -18,11 +18,11 @@ GOLANGCI_LINT=$(TOOLS_BIN)/golangci-lint
 # binaries downloaded from their github releases, yamllint is python installed into a repo-local
 # venv, markdownlint-cli2 is npm installed into a repo-local prefix. all rebuild when this makefile
 # changes.
-MARKDOWNLINT_CLI2_VERSION=0.23.2
-SHELLCHECK_VERSION=v0.11.0
-TYPOS_VERSION=v1.50.1
+MARKDOWNLINT_CLI2_VERSION=0.24.2
+SHELLCHECK_VERSION=v0.12.0
+TYPOS_VERSION=v1.53.0
 YAMLLINT_VERSION=1.38.0
-ZIZMOR_VERSION=v1.30.1
+ZIZMOR_VERSION=v1.33.1
 MARKDOWNLINT=$(TOOLS_BIN)/markdownlint-cli2
 SHELLCHECK=$(TOOLS_BIN)/shellcheck
 TYPOS=$(TOOLS_BIN)/typos
@@ -185,6 +185,11 @@ cover: build ## Run the tests with coverage and report the total
 cover-html: cover ## Run the tests with coverage and open the HTML report
 	@go tool cover -html=$(COVERDIR)/coverage.out
 
+# the servers built on pandorest are regenerated with this tree and with BASE, and what moved or broke is listed (.scripts/consumers.sh)
+consumers: ## Check what this change does to the servers built on pandorest (BASE=<ref> to compare with, CONSUMERS="a b" for some)
+	@echo "==> Regenerating the servers built on pandorest..."
+	@.scripts/consumers.sh
+
 check-all: build test lint lint-generated actionlint yamllint shellcheck typos zizmor markdownlint depscheck ## Run build + test + all linters + depscheck
 
-.PHONY: default all help fmt goimports build lint lint-fix lint-generated actionlint yamllint shellcheck typos typos-fix zizmor markdownlint depscheck check-all tools test cover cover-html
+.PHONY: default all help fmt goimports build lint lint-fix lint-generated actionlint yamllint shellcheck typos typos-fix zizmor markdownlint depscheck check-all tools test cover cover-html consumers

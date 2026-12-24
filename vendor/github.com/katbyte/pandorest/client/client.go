@@ -45,9 +45,11 @@ package client
 
 import (
 	"cmp"
+	"crypto/tls"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"net/http"
 	"net/url"
 	"slices"
@@ -112,6 +114,22 @@ func (t Bearer) Authorize(req *http.Request) {
 	}
 }
 
+// PBSToken authenticates with a Proxmox Backup Server API token, written as the server shows it: user@realm!name:secret.
+type PBSToken string
+
+// Authorize sends the token in the Authorization header, as PBS reads one.
+func (t PBSToken) Authorize(req *http.Request) {
+	req.Header.Set("Authorization", "PBSAPIToken="+string(t))
+}
+
+// PVEToken authenticates with a Proxmox VE API token, written as the server shows it: user@realm!name=secret.
+type PVEToken string
+
+// Authorize sends the token in the Authorization header, as Proxmox VE reads one.
+func (t PVEToken) Authorize(req *http.Request) {
+	req.Header.Set("Authorization", "PVEAPIToken="+string(t))
+}
+
 // Service is what is one service's own about being talked to. The zero value
 // is a server of no particular kind, which is what New makes a client for.
 type Service struct {
@@ -145,6 +163,13 @@ type Service struct {
 	// the call worked, for a service that does; nil for one whose status
 	// says it.
 	Outcome *Outcome
+	// AnswerIn is the member of a JSON answer a server that wraps every
+	// answer puts what it answers in ("data" on Proxmox), which a call
+	// then reads straight through; empty reads the answer as it is.
+	AnswerIn string
+	// BareAnswers reads an answer without AnswerIn's member as it is, for a server that wraps most answers but not all, as Technitium's login
+	// answers beside its status. A list read item by item still looks inside the member.
+	BareAnswers bool
 
 	// FollowRedirects follows a redirect no operation documents, without
 	// the credentials when it leaves the server's host or goes from https
@@ -262,6 +287,12 @@ func WithTransport(base http.RoundTripper) Option {
 	return func(c *settings) { c.http.Base = base }
 }
 
+// WithTLS sets how the server's certificate is checked, for one that makes its own: httpc.Certificate{Fingerprint: "AB:CD:…"}.TLS() trusts
+// only the certificate with that fingerprint, as Proxmox shows it. It is used only when WithTransport gives no transport of the caller's own.
+func WithTLS(config *tls.Config) Option {
+	return func(c *settings) { c.http.TLS = config }
+}
+
 // WithRetry sets what is asked again, how often and how long after, in place
 // of the Service's rule: a test's, so a request tried again does not wait.
 func WithRetry(retry httpc.Retry) Option {
@@ -295,6 +326,8 @@ type Client struct {
 	// retries is how HTTPClient was made, kept so an answer read whole is
 	// asked again for the same failures a request is
 	retries *httpc.Client
+	// retry is the rule retries was made with, for a read refused in the body, which httpc never sees
+	retry httpc.Retry
 	// redirects is the service's redirect rule, for an HTTPClient put in
 	// its place that has none, and follow the rule for an operation that
 	// documents a redirect on the way to its answer
@@ -354,7 +387,28 @@ func (s Service) New(baseURL string, authorizer Authorizer, opts ...Option) (*Cl
 		secrets = append(secrets, holder.Secrets()...)
 	}
 
-	return &Client{BaseURL: strings.TrimRight(baseURL, "/"), HTTPClient: retries.Client, Authorizer: authorizer, service: s, calls: cfg.calls, misfits: cfg.misfits, secrets: secrets, retries: retries, redirects: retries.CheckRedirect, follow: follow}, nil
+	return &Client{BaseURL: strings.TrimRight(baseURL, "/"), HTTPClient: retries.Client, Authorizer: authorizer, service: s, calls: cfg.calls, misfits: cfg.misfits, secrets: secrets, retries: retries, retry: cfg.http.Retry, redirects: retries.CheckRedirect, follow: follow}, nil
+}
+
+// AnswersIn is the service reading every answer from inside the member named, as AnswerIn says; a generated New calls it for a service
+// whose config sets AnswerIn.
+func (s Service) AnswersIn(member string) Service {
+	s.AnswerIn = member
+
+	return s
+}
+
+// As is a client like c that sends another credential, sharing c's connections, settings and record of calls: for a program that acts as
+// another account for some calls. Secrets are what no error may repeat, beside what the authorizer holds.
+func (c *Client) As(authorizer Authorizer, secrets ...string) *Client {
+	other := *c
+	other.Authorizer = authorizer
+	other.secrets = append(slices.Clip(c.secrets), secrets...)
+	if holder, ok := authorizer.(secretHolder); ok {
+		other.secrets = append(other.secrets, holder.Secrets()...)
+	}
+
+	return &other
 }
 
 // Call is one request a client sent: its method, the path it went to, and
@@ -423,6 +477,22 @@ func (k APIKey) Secrets() []string { return nonEmpty(string(k)) }
 // Secrets is the token.
 func (t Bearer) Secrets() []string { return nonEmpty(string(t)) }
 
+// Secrets is the token, and the secret in it.
+func (t PBSToken) Secrets() []string { return tokenSecrets(string(t), ":") }
+
+// Secrets is the token, and the secret in it.
+func (t PVEToken) Secrets() []string { return tokenSecrets(string(t), "=") }
+
+// tokenSecrets is a Proxmox token and the secret after its last separator, each kept out of errors on its own.
+func tokenSecrets(token, separator string) []string {
+	out := nonEmpty(token)
+	if at := strings.LastIndex(token, separator); at >= 0 {
+		out = append(out, nonEmpty(token[at+1:])...)
+	}
+
+	return out
+}
+
 func nonEmpty(s string) []string {
 	if s == "" {
 		return nil
@@ -480,6 +550,15 @@ type Outcome struct {
 	Field    string
 	Failures map[string]string
 	Message  string
+
+	// Details are other fields of a refusal worth keeping, such as its cause or which server of a cluster answered.
+	Details []string
+	// Describe words a refused call's error the service's own way, from the refusal's parts, for one whose users already know its words;
+	// nil keeps pandorest's.
+	Describe func(e *OutcomeError) string
+	// Again says a refused read is worth asking again, as one refused while the server is busy changing what it reads; the read is sent again
+	// with the service's Retry tries and waits. A write is never sent again.
+	Again func(e *OutcomeError) bool
 }
 
 // OutcomeError is a call the server refused in the body of a 200: the
@@ -490,12 +569,32 @@ type OutcomeError struct {
 	Value        string
 	Meaning      string
 	Message      string
+
+	// Details are the fields the service names in its Outcome's Details that the refusal has, by name.
+	Details map[string]string
+
+	describe func(e *OutcomeError) string
 }
 
 func (e *OutcomeError) Error() string {
+	if e.describe != nil {
+		return e.describe(e)
+	}
+
 	msg := fmt.Sprintf("%s %s: the server answered %s %q", e.Method, e.Path, e.Value, e.Meaning)
 	if e.Message != "" {
 		msg += ": " + e.Message
+	}
+
+	// each detail once, and none that only says the message again
+	var details []string
+	for _, name := range slices.Sorted(maps.Keys(e.Details)) {
+		if said := e.Details[name]; said != "" && said != e.Message {
+			details = append(details, name+": "+said)
+		}
+	}
+	if len(details) > 0 {
+		msg += " (" + strings.Join(details, ", ") + ")"
 	}
 
 	return msg
@@ -527,9 +626,17 @@ func (r *Request) outcomeError(body []byte) error {
 	if !failed {
 		return nil
 	}
-	e := &OutcomeError{Method: r.Method, Path: r.URL.Path, Value: value, Meaning: meaning}
+	e := &OutcomeError{Method: r.Method, Path: r.URL.Path, Value: value, Meaning: meaning, describe: o.Describe}
 	if msg, ok := textAt(top, o.Message); ok {
 		e.Message = r.client.redact(msg)
+	}
+	for _, name := range o.Details {
+		if said, ok := textAt(top, name); ok {
+			if e.Details == nil {
+				e.Details = map[string]string{}
+			}
+			e.Details[name] = r.client.redact(said)
+		}
 	}
 
 	return e
@@ -563,3 +670,20 @@ var (
 	ErrCommandFailed  = errors.New("the command failed")
 	ErrCommandRunning = errors.New("the command is still running")
 )
+
+// CommandAs reads the body a command was queued with back as that command's own type, given the name the server says the command
+// has and the one the type is for; a command of another name is an error. What the server adds to the body beyond the type is passed
+// over. A generated As<Name>Command method calls it.
+func CommandAs[T any](name, want string, body any) (T, error) {
+	var v T
+	if name != want {
+		return v, fmt.Errorf("the command is %q, not %q", name, want)
+	}
+
+	raw, err := json.Marshal(body)
+	if err != nil {
+		return v, err
+	}
+
+	return Decode[T](raw)
+}

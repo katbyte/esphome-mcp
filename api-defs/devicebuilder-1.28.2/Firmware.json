@@ -737,7 +737,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FirmwareGetJobFields",

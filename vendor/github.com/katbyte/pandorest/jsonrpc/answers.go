@@ -3,6 +3,7 @@ package jsonrpc
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"maps"
 	"slices"
 
@@ -22,6 +23,7 @@ type described struct {
 	AnyOf                []*described          `json:"anyOf,omitempty"`
 	Name                 string                `json:"_name_,omitempty"`
 	Required             *bool                 `json:"_required_,omitempty"`
+	Learned              bool                  `json:"x-learned,omitempty"`
 }
 
 // learn gives each method the list leaves untyped the answer a real server was seen to give it, named for the method (ConfigAreaRegistryList
@@ -31,6 +33,9 @@ func learn(methods map[string]*method, answers shapes.File) error {
 		seen := answers[name]
 		if seen == nil || slices.Contains(seen.Kinds, shapes.NotJSON) || len(m.Returns) != 1 || !loose(m.Returns[0]) || vaguer(seen, m.Returns[0]) {
 			continue
+		}
+		if record := holdsItself(seen, nil); record != "" {
+			return fmt.Errorf("%s: the record %s holds itself, which a list of methods cannot say: leave the place inside it out of Records", name, record)
 		}
 
 		title := m.Returns[0].Title
@@ -79,7 +84,7 @@ func answered(seen *shapes.Shape, title string) *described {
 		case seen.Keyed != nil:
 			out.AdditionalProperties = answered(seen.Keyed, title+"Value")
 		case len(seen.Fields) > 0:
-			out.Title, out.Properties = title, map[string]*described{}
+			out.Title, out.Properties, out.Learned = title, map[string]*described{}, true
 			for _, name := range slices.Sorted(maps.Keys(seen.Fields)) {
 				needed := !slices.Contains(seen.Optional, name)
 				property := answered(seen.Fields[name], title+openapi.Camel(name))
@@ -101,6 +106,37 @@ func answered(seen *shapes.Shape, title string) *described {
 	}
 
 	return &described{AnyOf: []*described{out, {Type: typeNull}}}
+}
+
+// holdsItself is the name of a record that holds itself somewhere in a shape, as one joined with a place inside it does, or "". A list of methods
+// writes each record out in full, so it cannot say that.
+func holdsItself(seen *shapes.Shape, down []*shapes.Shape) string {
+	if seen == nil {
+		return ""
+	}
+	if i := slices.Index(down, seen); i >= 0 {
+		// the way round passes through the record
+		for _, s := range down[i:] {
+			if s.Record != "" {
+				return s.Record
+			}
+		}
+
+		return "a record"
+	}
+
+	down = append(down, seen)
+	inner := []*shapes.Shape{seen.Items, seen.Keyed}
+	for _, name := range slices.Sorted(maps.Keys(seen.Fields)) {
+		inner = append(inner, seen.Fields[name])
+	}
+	for _, s := range inner {
+		if record := holdsItself(s, down); record != "" {
+			return record
+		}
+	}
+
+	return ""
 }
 
 // vaguer reports whether a shape seen says no more than the list's own loose schema: seen as nothing or as several kinds, or as a list only

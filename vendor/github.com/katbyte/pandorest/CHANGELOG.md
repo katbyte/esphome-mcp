@@ -1,4 +1,78 @@
-## v0.15.0 (unreleased)
+## v0.19.0 (2026-12-23)
+
+- **A list's total may be a 64-bit count in the answer,** as UniFi sends, and the list still gets its pagers.
+- **A record made of others with `allOf` holds every part's fields,** where it was empty.
+- **A record that names its members by a field's value is a choice of them,** as UniFi writes one. `TypedUnions` turns it on.
+- **A yes or no can be 1 or 0,** as Proxmox VE reads and writes one. `Flags` turns it on.
+- **A number written as text is read.** A `NumbersAsText` workaround names each, held as `client.Integer` or `client.Decimal`.
+- **A record can learn fields its document leaves out,** from what a real server sent. `LearnFields` turns it on.
+- **A required list can be sent as `[]`.** `SendEmptyLists` turns it on, for a server that refuses a record without it.
+- **Numbered keys are one field.** Proxmox VE's `net[n]` is a map by number, read from and written as `net0`, `net1`.
+- **Built with go-kt v0.10.0,** so a server that takes this release moves to it too.
+- **Fixed: a Proxmox Backup Server call lost the values it takes** where they were written as several records together.
+- **Fixed: a list stopped early on a server that caps its page,** as UniFi does at 200. It now walks to the total.
+- **Fixed: five Proxmox VE calls took nothing,** such as making a storage. Each now takes one record with every kind's fields.
+- **Fixed: a download was learned as an answer's shape** when the file read as JSON. It is now noted as a file.
+- **Fixed: an option named like one of its record's methods,** such as `names`, made a client that did not compile.
+- **Fixed: the sweep could not call a paged list empty** when the server sent back its page size beside no rows.
+- **Fixed: a generated test failed for a text answer** on a server that wraps its answers.
+
+## v0.18.0 (2026-12-21)
+
+- **Swagger 2.0 documents are read,** as Forgejo and Gitea publish. Set `Document` to `config.SwaggerDocument`.
+- **Package `csharp` reads a server's C# source,** as `python` reads Python, for a server with no document of its API.
+- **A form body can be sent field by field.** `FormFields` keeps passwords out of web addresses.
+- **An upload is built for you.** `UploadFields` makes a multipart body's file a `client.File` option beside its text.
+- **A server may leave some answers unwrapped.** `BareAnswers` reads those as they are, beside `AnswerIn`.
+- **The sweep reads an answer from inside `AnswerIn`,** as the client does, so the wrapper is not reported as dropped.
+- **A refusal keeps more of what the server said.** Name the fields in `Outcome`'s `Details`, such as which server answered.
+- **A service can word its own refusals.** `Outcome`'s `Describe` writes the error from the refusal's parts.
+- **A read refused while the server is busy can be asked again.** `Outcome`'s `Again` names those refusals; writes never are.
+- **A refused download is an error,** for a service with an `Outcome`, not the refusal saved as the file.
+- **A read answered by 204 alone is imported,** as a call with no answer: a yes or no told by its status.
+- **A schema that only names another is that schema.** Before, it was an empty record, so a body of it was sent empty.
+- **A list whose total comes in a header pages.** Name the header in `Paging`'s `TotalHeader`; the list may be the whole answer.
+- **One window of a list can be read,** with its total. `Windows` adds `<Name>Window(ctx, offset, limit)`.
+- **Options can be set by name from text.** `OptionsByName` adds `Names()` and `With(name, text)` to each options struct.
+- **Package `csharp` reads a whole source tree.** `Load` joins split classes and answers what a type derives from and holds.
+- **Text can be sent empty.** Mark the parameter `"x-send-empty": true`, then `new("")` clears a setting on a server that works that way.
+
+## v0.17.1 (2026-12-20)
+
+- **A queued command reads back with its own fields.** Before, `As<Name>Command()` lost those every command does not share.
+- **`KeepNull` with `Schema.*` leaves lists as they are.** Before, it let each item of a list be null.
+- **A field of a body a call sends can be marked nullable.** `UndeclaredSentNulls` names it by call and place.
+- **`MessagesIn` reads a list of failed checks,** as the *arr servers answer one.
+
+## v0.17.0 (2026-12-19)
+
+- **Reading an answer that was let go now fails and says why.** Before, it read as empty; `client.KeepAnswers(ctx)` keeps it.
+- **A queued command reads back as its own type.** Set `Body` on `Commands`, then call `As<Name>Command()`.
+- **A record turns into named values and back.** `client.ToMap` and `client.FromMap`; `client.Whole` puts back a switch left off.
+- **Settings kept as named fields can be read and set by name.** Set `Settings`, then use `FieldText`, `SetFields` and the like.
+- **`UndeclaredProperties` and `DeclaredShapes` reach inside an answer.** Name the call and the place: `GET /api/activity events[]`.
+- **Proxmox Backup Server and Proxmox VE can be generated from.** Set `Document: config.ProxmoxDocument`, `AnswerIn: "data"` and `Auth: "PBSToken"` or `"PVEToken"`.
+- **Errors are easier to read.** `client.MessagesIn` reads a server's error words; `client.ErrorBody` reads the whole body as your type.
+- **One call's options can be made from another's.** `OptionsFrom` adds a `For<Call>()` copy of every option they share.
+- **A record can be copied into a smaller one.** `CopiesTo` adds a `To<Record>()` copy of every field they share.
+- **A service of calls can say which calls only read.** Set `IsRead` for a generated `IsRead(method)`.
+- **A server with a certificate of its own can be trusted.** Pass `client.WithTLS` with its fingerprint.
+- **A very big list can be read as it arrives, in about half the memory.** Pass `client.ListInto` or `client.EachItem`.
+- **A call can read into your own smaller record.** Pass `client.AnswerInto(ctx, &own)`.
+- **A redirect can be handed back for one call.** Pass `client.HandBackRedirects(ctx)`, then read `client.RedirectTo(err)`.
+- **Small helpers:** `client.Record`, `client.ReadStart`, `client.NullIfZero`, and `Client.As` for another credential on one connection.
+- **Nulls the document leaves out are easier to fix.** `UndeclaredNulls` marks fields, and `KeepNull` takes a whole record as `Schema.*`.
+- **Four default workarounds can be used inside your own:** `AddAnswers`, `AddProperties`, `AddShapes` and `AddNulls`.
+
+## v0.16.0 (2026-12-19)
+
+- **A record keyed by labels with commas in them is read as a map.** Before, its generated code did not build.
+- **A long list of big records is read in far less memory.** It is counted first, so it is never regrown as it fills.
+- **A JSON-RPC connection can read its answers the same way.** `client.ReadAnswer` counts first, and `client.Member` takes a result out of its envelope uncopied.
+- **A large answer is no longer held twice.** Once decoded into `Answer`, `HttpResponse.Body` is empty; `client.KeepAnswers(ctx)` keeps it.
+- **Built with go-kt v0.9.4.** An answer whose server says how long it is is read in less than half the memory.
+
+## v0.15.0 (2026-12-12)
 
 - **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.
 - **Folding records that differ only in spacing now needs `IgnoreSpacing`.** Set it to keep what v0.14.1 wrote; without it, `Device2` and the like come back.
@@ -9,6 +83,8 @@
 - **The sweep can survey a real server.** `Survey` calls every read once and reports what the model misses, failing nothing.
 - **The Python reader keeps a function's parameters and return type, and a class's keyword arguments.**
 - **Answers a document leaves untyped can be learned from a real server.** `LearnAnswers` turns it on; the sweep's `Notes` record what it hears.
+- **A generated paging test checks the error when it stops early.** golangci-lint 2.16 reports it as dropped.
+- **Built and tested with Go 1.27.5 and the newest modules.**
 
 ## v0.14.1 (2026-12-11)
 

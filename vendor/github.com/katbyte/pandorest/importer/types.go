@@ -1,8 +1,11 @@
 package importer
 
 import (
+	"bytes"
 	"cmp"
+	"encoding/json"
 	"fmt"
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -32,6 +35,12 @@ func (im *importer) kindOf(schemaName string) schemaKind {
 		return kindEnum
 	case s.IsUnion():
 		return kindUnion
+	case s.RefName() != "" && len(s.Properties) == 0:
+		// a second name for another schema (Forgejo's CreatePullReviewCommentOptions): the one it names, not an empty struct
+		return kindAlias
+	case len(s.Properties) > 0 && openapi.Labelled(maps.Keys(s.Properties)):
+		// a record keyed by labels is a map, resolved where it is referenced
+		return kindAlias
 	case len(s.Properties) == 0 && len(s.AdditionalProperties) > 0 && string(s.AdditionalProperties) != "false":
 		// a named map (Emby's ProviderIdDictionary): the map, not an empty struct
 		return kindAlias
@@ -39,6 +48,21 @@ func (im *importer) kindOf(schemaName string) schemaKind {
 		return kindObject
 	default:
 		return kindAlias
+	}
+}
+
+// namesItself reports whether a schema that is only a second name for another comes back to itself by the names it follows.
+func (im *importer) namesItself(name string) bool {
+	seen := map[string]bool{}
+	for {
+		s := im.spec.Components.Schemas[name]
+		if s == nil || s.RefName() == "" || len(s.Properties) > 0 {
+			return false
+		}
+		if seen[name] {
+			return true
+		}
+		seen[name], name = true, s.RefName()
 	}
 }
 
@@ -76,6 +100,10 @@ func (im *importer) typeRef(s *openapi.Schema, owner, field string) definitions.
 			im.fail(fmt.Sprintf("%s.%s: $ref to undefined schema %q", owner, field, ref))
 			return definitions.TypeRef{Type: definitions.Any}
 		}
+		if im.namesItself(ref) {
+			im.fail(fmt.Sprintf("%s.%s: schema %q names only itself, by way of the schemas it names", owner, field, ref))
+			return definitions.TypeRef{Type: definitions.Any}
+		}
 		if im.kindOf(ref) == kindAlias {
 			return im.typeRef(im.spec.Components.Schemas[ref], owner, field)
 		}
@@ -102,6 +130,8 @@ func (im *importer) typeRef(s *openapi.Schema, owner, field string) definitions.
 		return integerType(s)
 	case openapi.TypeNumber:
 		switch s.Format {
+		case openapi.FormatAsText:
+			return definitions.TypeRef{Type: definitions.TextNumber}
 		case openapi.FormatUnixFloat:
 			return definitions.TypeRef{Type: definitions.UnixFloat}
 		case "float":
@@ -109,6 +139,10 @@ func (im *importer) typeRef(s *openapi.Schema, owner, field string) definitions.
 		}
 		return definitions.TypeRef{Type: definitions.Double}
 	case openapi.TypeBoolean:
+		if im.cfg.Flags {
+			return definitions.TypeRef{Type: definitions.Flag}
+		}
+
 		return definitions.TypeRef{Type: definitions.Boolean}
 	case openapi.TypeArray:
 		if len(s.PrefixItems) > 0 && im.cfg.Tuples {
@@ -124,6 +158,16 @@ func (im *importer) typeRef(s *openapi.Schema, owner, field string) definitions.
 		item := im.typeRef(s.Items, owner, field)
 		return definitions.TypeRef{Type: definitions.List, NestedItem: &item}
 	case openapi.TypeObject, "":
+		if len(s.Properties) > 0 && openapi.Labelled(maps.Keys(s.Properties)) {
+			// a record keyed by labels, as TrueNAS's "TLS Client (e.g. Syslog, LDAP, KMIP) - EC", is a map of the one shape its values share,
+			// or of anything
+			item := definitions.TypeRef{Type: definitions.Any}
+			if shared := sharedValue(s); shared != nil {
+				item = im.typeRef(shared, owner, field)
+			}
+
+			return definitions.TypeRef{Type: definitions.Dictionary, NestedItem: &item}
+		}
 		if len(s.Properties) > 0 {
 			name := owner + field
 			im.addInlineModel(name, s)
@@ -147,6 +191,29 @@ func reference(name string) definitions.TypeRef {
 	return definitions.TypeRef{Type: definitions.Reference, ReferenceName: name}
 }
 
+// sharedValue is the one schema every property of a record has, and its other keys too when it allows them, or nil when they differ.
+func sharedValue(s *openapi.Schema) *openapi.Schema {
+	values := make([]*openapi.Schema, 0, len(s.Properties)+1)
+	for _, p := range openapi.SortedKeys(s.Properties) {
+		values = append(values, s.Properties[p])
+	}
+	if add, ok := s.Additional(); ok {
+		values = append(values, add)
+	}
+
+	first, err := json.Marshal(values[0])
+	if err != nil {
+		return nil
+	}
+	for _, v := range values[1:] {
+		if b, err := json.Marshal(v); err != nil || !bytes.Equal(b, first) {
+			return nil
+		}
+	}
+
+	return values[0]
+}
+
 // ownName is a type's name as the package writes it in a field, for a named type to stand in for: a model, enum or id by name,
 // a primitive by Go's; a date, a list, a map or raw JSON has no one name and answers false.
 func ownName(t definitions.TypeRef) (string, bool) {
@@ -165,6 +232,12 @@ func ownName(t definitions.TypeRef) (string, bool) {
 		return "float64", true
 	case definitions.Boolean:
 		return "bool", true
+	case definitions.Flag:
+		return "client.Flag", true
+	case definitions.TextInteger:
+		return "client.Integer", true
+	case definitions.TextNumber:
+		return "client.Decimal", true
 	default:
 		return "", false
 	}
@@ -197,6 +270,45 @@ func (im *importer) importSchemas() {
 			im.fail(fmt.Sprintf("the config's WrittenWhole names %s, and the document has no object schema by that name: change or remove the entry", schemaName))
 		}
 	}
+
+	if im.cfg.Settings != "" {
+		im.markSettings(im.cfg.Settings)
+	}
+}
+
+// markSettings marks the record the config's Settings names, failing the import unless it has what the setting helpers read: a text
+// name and type, a value of any kind, and selectOptions, a list of records each with a text name and a value.
+func (im *importer) markSettings(schemaName string) {
+	m := im.models[typeName(schemaName)]
+	if im.spec.Components.Schemas[schemaName] == nil || im.kindOf(schemaName) != kindObject || m == nil {
+		im.fail(fmt.Sprintf("the config's Settings names %s, and the document has no object schema by that name: change or remove it", schemaName))
+		return
+	}
+
+	field := func(m *definitions.Model, jsonName string) *definitions.TypeRef {
+		for i := range m.Fields {
+			if m.Fields[i].JSONName == jsonName {
+				return &m.Fields[i].Type
+			}
+		}
+
+		return nil
+	}
+	is := func(t *definitions.TypeRef, kind definitions.ObjectType) bool { return t != nil && t.Type == kind }
+
+	var option *definitions.Model
+	if options := field(m, "selectOptions"); is(options, definitions.List) && is(options.NestedItem, definitions.Reference) {
+		option = im.models[options.NestedItem.ReferenceName]
+	}
+
+	switch {
+	case !is(field(m, "name"), definitions.String) || !is(field(m, "type"), definitions.String) || !is(field(m, "value"), definitions.Any):
+		im.fail(fmt.Sprintf("the config's Settings names %s, which needs a text name and type and a value of any kind", schemaName))
+	case option == nil || !is(field(option, "name"), definitions.String) || field(option, "value") == nil:
+		im.fail(fmt.Sprintf("the config's Settings names %s, which needs selectOptions, a list of records each with a text name and a value", schemaName))
+	default:
+		m.Settings = true
+	}
 }
 
 // claimName records a Go type name, failing the import when two schemas (or
@@ -227,7 +339,7 @@ func (im *importer) addInlineModel(name string, s *openapi.Schema) {
 
 // objectModel builds the fields of an object schema.
 func (im *importer) objectModel(name, schemaName string, s *openapi.Schema) definitions.Model {
-	m := definitions.Model{Name: name, SchemaName: schemaName, Description: cleanText(s.Description)}
+	m := definitions.Model{Name: name, SchemaName: schemaName, Description: cleanText(s.Description), Learned: s.Learned}
 	seen := map[string]string{}
 	// a property with a leading underscore goes last, so that beside its
 	// plain twin (TMDB's "_id" and "id") the plain one keeps the plain name
@@ -253,13 +365,19 @@ func (im *importer) objectModel(name, schemaName string, s *openapi.Schema) defi
 			continue
 		}
 		seen[fname] = prop
+		// a run of numbered keys is a map by number: none of them need be there, so it is never required
+		numbered := ps.Numbered && strings.HasSuffix(prop, openapi.NumberedMark) && prop != openapi.NumberedMark
+		typ := im.typeRef(ps, name, fname)
 		m.Fields = append(m.Fields, definitions.Field{
 			Name:        fname,
 			JSONName:    prop,
 			Description: cleanText(ps.Description),
-			Type:        im.typeRef(ps, name, fname),
-			Nullable:    ps.Nullable,
-			Required:    im.cfg.SendRequired && slices.Contains(s.Required, prop),
+			Type:        typ,
+			Nullable:    ps.Nullable && !numbered,
+			Required:    im.cfg.SendRequired && slices.Contains(s.Required, prop) && !numbered,
+			Numbered:    numbered,
+			// kept only in the records a request sends, once those are known (sendEmptyLists)
+			SendsEmpty: im.cfg.SendEmptyLists && typ.Type == definitions.List && slices.Contains(s.Required, prop) && !ps.Nullable && !numbered,
 		})
 	}
 	if _, others := s.Additional(); others && im.cfg.ExtraKeys && len(m.Fields) > 0 {
@@ -449,6 +567,8 @@ func (im *importer) memberRefs(s *openapi.Schema) bool {
 // int64 or an int otherwise.
 func integerType(s *openapi.Schema) definitions.TypeRef {
 	switch s.Format {
+	case openapi.FormatAsText:
+		return definitions.TypeRef{Type: definitions.TextInteger}
 	case openapi.FormatUnixSeconds:
 		return definitions.TypeRef{Type: definitions.UnixSeconds}
 	case openapi.FormatUnixMillis:

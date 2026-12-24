@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// FirmwareGetBinariesResultItem is the "FirmwareGetBinariesResultItem" schema.
+// FirmwareGetBinariesResultItem is what a real server was seen to answer, which the document does not say.
 type FirmwareGetBinariesResultItem struct {
 	Description string `json:"description"`
 	File        string `json:"file"`

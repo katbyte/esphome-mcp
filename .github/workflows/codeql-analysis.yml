@@ -48,13 +48,13 @@ jobs:
 
       - name: Set up Go
         if: matrix.language == 'go'
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: ./.go-version
 
       # Initializes the CodeQL tools for scanning.
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4.38.0
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
@@ -67,15 +67,17 @@ jobs:
       # acceptance/ suites out entirely: every file there is
       # behind //go:build acceptance, so `go list ./...` does not even report
       # the packages. Compiling the test binaries and throwing them away puts
-      # those in front of the extractor.
+      # those in front of the extractor. Each suite there is listed, so a new
+      # one is built without a change here.
       - name: Build
         if: matrix.language == 'go'
         run: |
           go build ./...
-          go test -c -o /dev/null -tags acceptance ./acceptance/devicebuilder/
-          go test -c -o /dev/null -tags acceptance ./acceptance/tools/
+          for pkg in $(go list -tags acceptance ./acceptance/...); do
+            go test -c -o /dev/null -tags acceptance "$pkg"
+          done
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4.38.0
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           category: "/language:${{ matrix.language }}"

@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// AutomationsParseResultItemAutomation is the "AutomationsParseResultItemAutomation" schema.
+// AutomationsParseResultItemAutomation is what a real server was seen to answer, which the document does not say.
 type AutomationsParseResultItemAutomation struct {
 	Actions       []AutomationsParseResultItemAutomationActionsItem `json:"actions"`
 	TriggerId     string                                            `json:"trigger_id"`

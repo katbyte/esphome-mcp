@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// AutomationsParseResultItemLocation is the "AutomationsParseResultItemLocation" schema.
+// AutomationsParseResultItemLocation is what a real server was seen to answer, which the document does not say.
 type AutomationsParseResultItemLocation struct {
 	Kind    string `json:"kind"`
 	Trigger string `json:"trigger"`

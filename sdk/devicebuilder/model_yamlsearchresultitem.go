@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// YamlSearchResultItem is the "YamlSearchResultItem" schema.
+// YamlSearchResultItem is what a real server was seen to answer, which the document does not say.
 type YamlSearchResultItem struct {
 	Configuration string                            `json:"configuration"`
 	DeviceName    string                            `json:"device_name"`

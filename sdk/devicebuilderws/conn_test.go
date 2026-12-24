@@ -14,7 +14,6 @@ import (
 	"github.com/katbyte/esphome-mcp/sdk/devicebuilder/devicebuilderclient"
 	"github.com/katbyte/esphome-mcp/sdk/devicebuildertest"
 	"github.com/katbyte/esphome-mcp/sdk/devicebuilderws"
-	"github.com/katbyte/esphome-mcp/sdk/pandorest/workarounds"
 )
 
 func TestAddress(t *testing.T) {
@@ -126,7 +125,7 @@ func TestReadsOnly(t *testing.T) {
 	srv := devicebuildertest.New(t)
 	srv.Answer("devices/list", map[string]any{"configured": []any{}})
 
-	conn, _ := devicebuilderws.New(srv.URL, devicebuilderws.ReadsOnly(workarounds.IsRead))
+	conn, _ := devicebuilderws.New(srv.URL, devicebuilderws.ReadsOnly(devicebuilder.IsRead))
 	t.Cleanup(func() { _ = conn.Close() })
 
 	if err := conn.Call(t.Context(), "devices/list", nil, nil); err != nil {

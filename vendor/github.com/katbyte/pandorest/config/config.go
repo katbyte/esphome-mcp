@@ -46,6 +46,10 @@ const (
 	OpenAPIDocument Document = "openapi"
 	// JSONRPCDocument is a server's description of its JSON-RPC methods, as the jsonrpc package reads it.
 	JSONRPCDocument Document = "jsonrpc"
+	// ProxmoxDocument is the description of its API a Proxmox server publishes (apidoc.js), as the proxmox package reads it.
+	ProxmoxDocument Document = "proxmox"
+	// SwaggerDocument is a Swagger 2.0 document, the version of OpenAPI before 3, as the swagger package reads it.
+	SwaggerDocument Document = "swagger"
 )
 
 // ID is one kind of id. Name is the type's (SeriesID). Of names the models
@@ -126,6 +130,12 @@ type Paging struct {
 	// list property is then the items, and an answer with two is no list.
 	Items string
 	Total string
+	// TotalHeader is the response header that carries the total, in place of Total, for a service whose answers do not (Forgejo's
+	// X-Total-Count). The list may then be the whole answer, with no object around it. Such a server may answer fewer a page than asked
+	// for, and leave the header off some lists, so the pager takes the first page's length as the page size: a shorter page is the last,
+	// and so is the one that reaches the total. A Total named beside it is the answer's own, which a Window reads on a list that sends
+	// no header (Forgejo's total_count).
+	TotalHeader string
 	// ByPage says Start is a page number, counted from 1, rather than an
 	// index: Sonarr's page and pageSize, answering records and
 	// totalRecords.
@@ -166,7 +176,9 @@ type Service struct {
 	// Document is what kind of document the service vendors: empty, or OpenAPIDocument, is an OpenAPI document named
 	// <name>-openapi-<version>.json; JSONRPCDocument is a server's description of its JSON-RPC methods (TrueNAS's answer to
 	// core.get_methods) named <name>-methods-<version>.json, from which each method becomes a call with its arguments in
-	// order, grouped by its namespace, and the package takes a client.Caller the repository writes over its connection.
+	// order, grouped by its namespace, and the package takes a client.Caller the repository writes over its connection;
+	// ProxmoxDocument is a Proxmox server's apidoc.js, or the tree of paths inside it, named <name>-apidoc-<version>.json;
+	// SwaggerDocument is a Swagger 2.0 document named <name>-swagger-<version>.json.
 	Document Document
 	// MethodSeparator, for a JSON-RPC service, is what stands between a method's group and its own name: "." when empty
 	// (pool.dataset.query), "/" for Home Assistant (config/entity_registry/list). Ungrouped is the group a method with no group in
@@ -229,6 +241,11 @@ type Service struct {
 	// the generator writes by default makes its client from it; without one
 	// the client is for a server of no particular kind.
 	ClientService string
+	// AnswerIn is the member of every JSON answer a server that wraps them
+	// puts what it answers in ("data" on Proxmox): the client.go the
+	// generator writes reads through it, and the generated tests answer
+	// inside it.
+	AnswerIn string
 	// Credential is what the service calls the credential New is given, as
 	// a caller would read it: "API key". The client.go the generator writes
 	// by default names New's parameter after it (apiKey) and refuses an
@@ -307,12 +324,21 @@ type Service struct {
 	// as "" rather than not at all (Radarr refuses host settings saved
 	// without theirs). Without it required is not read.
 	SendRequired bool
+	// SendEmptyLists sends a list the document requires, in the records a request sends, as [] when it holds nothing, for a server
+	// that refuses the record without it (UniFi Network: "networkIds must not be null"). A list the document says may be null is
+	// left alone. Without it an empty list is left out, or sent as null with SendRequired.
+	SendEmptyLists bool
 	// WrittenWhole names the object schemas callers read and write back
 	// whole - settings objects - whose empty strings and zero numbers the
 	// generated models send rather than leave out: the server reads a field
 	// left out as null, which is not the value that was read. A name the
 	// document does not have fails the import.
 	WrittenWhole []string
+	// Settings names the object schema a server keeps one of a thing's settings in, by name with its value, as the *arr keep an
+	// indexer's or a download client's (Field: name, type, value and selectOptions). The package then has <Model>Named, <Model>Text,
+	// <Model>Number and <Model>Numbers to read one by name from a list of them, and Set<Model>s to set them by name, each value made what
+	// its setting holds. A schema the document does not have, or one without those fields, fails the import.
+	Settings string
 	// KeepNull names the model fields, as Schema.property, or as
 	// Model.property for a record the document declares inline and the
 	// importer names (Dockhand's PostRegistriesTestAnswer), whose zero is
@@ -331,6 +357,7 @@ type Service struct {
 	// sent and read as one (a login's handler, ["homeassistant", null]).
 	// Each must be a boolean, a string, a number the document declares
 	// nullable or a request sends, or a list of them, or the import fails naming it.
+	// Schema.* names every such field of a record, its records and maps aside.
 	KeepNull []string
 	// SendNull holds the document to its word on null in the records a request sends: a field it says may be null is a
 	// client.Nullable, which tells left out, null and a value apart, so a server that clears a value on null (Home Assistant) can be
@@ -340,12 +367,22 @@ type Service struct {
 	// additionalProperties): the record gets an Extra map, read and written with the rest (a Home Assistant device trigger's type and
 	// subtype, which each integration adds). Without it such a record holds its named fields alone and the rest are dropped.
 	ExtraKeys bool
+	// FormFields makes the fields of a form body options sent in the body, so a password stays out of the web address (Technitium's
+	// user create). Without it a form body is the caller's raw bytes.
+	FormFields bool
+	// UploadFields makes the parts of a multipart body options: a file is a client.File and the rest are text, and the client builds the
+	// body (Forgejo's release attachment). Without it a multipart body is the caller's raw bytes, built by hand.
+	UploadFields bool
 	// LearnAnswers types each answer the document leaves untyped from what a real server was seen to answer, kept beside the document as
 	// <name>-answers-<version>.json, which a sweep given shapes.Notes or a live suite writes. AnswerRules say what the answers' shapes alone
 	// cannot: which records are kept by key, which places hold anything, and which records several places answer. Without it such an answer
 	// stays anything.
 	LearnAnswers bool
 	AnswerRules  shapes.Rules
+	// LearnFields, with LearnAnswers, also gives a record the document does describe the fields a real server was seen to send that the
+	// document leaves out, each never required (Proxmox VE's node list leaves out disk and maxdisk). Without it those need a workaround
+	// each. An OpenAPI, Swagger or Proxmox document's records gain them; a JSON-RPC one's do not.
+	LearnFields bool
 	// Dates and Days say how the server writes a date-time and a date,
 	// which the document declares but never spells out. Set, every such
 	// field, option and path parameter is the package's Time or Day, a
@@ -375,6 +412,28 @@ type Service struct {
 	// list that pages, and a document that adds a second parameter changes
 	// the operation's shape at the next generation.
 	InlineSingleOptions bool
+	// Flags is for a server that writes a yes or no as 1 or 0 and takes one so in a query (Proxmox VE). Every yes or no in a record or
+	// an answer is a client.Flag, which reads 1 and 0 as well as true and false: a bool underneath, written as true or false. An
+	// option stays a plain bool and is sent as 1 or 0.
+	Flags bool
+	// OptionsByName gives each options struct Names and With, which set an option by the name it is sent as, from text: for a caller
+	// that holds names and text, as a record's fields or a server's settings come (Technitium), and would otherwise find the Go field
+	// for each by hand.
+	OptionsByName bool
+	// Windows gives each list operation a <Name>Window method beside its pagers: results offset to offset+limit and how many there are
+	// in all, loading only the pages they are on, for a caller that shows one screen of a list at a time.
+	Windows bool
+	// OptionsFrom names operations whose options can be made from another's, as operation: the one they are made from. The other's
+	// options type then has For<operation>() copying every option the two share, so a caller that builds one can send it to both
+	// (Emby's GetUsersByUserIdItems from GetItems, which differ only in where the user goes).
+	OptionsFrom map[string]string
+	// IsRead has a service of calls get IsRead(method) beside Operations: whether a call changes nothing, by its method's name, for a
+	// connection that refuses everything else (Home Assistant's ReadsOnly).
+	IsRead bool
+	// CopiesTo names records that can be copied into a smaller one, as record: the smaller, by their Go names. The record then has
+	// To<smaller>() copying every field the two share, records in them copied the same way (Audiobookshelf's LibraryItemExpanded into
+	// LibraryItemMinified, which the server writes by adding to the smaller).
+	CopiesTo map[string]string
 
 	// Version, Spec and Definitions are set by Resolve: the document's
 	// version, the vendored OpenAPI document, and where the importer writes
@@ -544,11 +603,16 @@ func (s Service) SpecPath(version string) string {
 
 // documentWord is the word in a vendored document's name that says what kind it is.
 func (s Service) documentWord() string {
-	if s.Document == JSONRPCDocument {
+	switch s.Document {
+	case JSONRPCDocument:
 		return "methods"
+	case ProxmoxDocument:
+		return "apidoc"
+	case SwaggerDocument:
+		return "swagger"
+	default:
+		return "openapi"
 	}
-
-	return "openapi"
 }
 
 // AnswersPath is where what a real server of one version was seen to answer is kept, for LearnAnswers.

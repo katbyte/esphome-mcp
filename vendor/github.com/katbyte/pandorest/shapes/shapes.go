@@ -294,12 +294,21 @@ type File map[string]*Shape
 
 // Borrowed is the shapes with each field that was only ever null, and each list that was only ever empty, given the kind the field of the same
 // name has everywhere else it was seen: an entity's area_id is text wherever one has an area, so it is text where none had. Only a plain value or
-// a list of them is borrowed, and only when every sighting agrees. The shapes kept in the file are not changed.
+// a list of them is borrowed, and only when every sighting agrees. The shapes kept in the file are not changed. A record that holds itself, as
+// one joined with a place inside it does, holds its own copy.
 func (f File) Borrowed() File {
 	// what each field name was seen as: "" for no sighting yet, a kind, a kind of list ("[]string"), or "?" for more than one
 	seen := map[string]string{}
+	// the shapes on the way down, so a record that holds itself is gone into once
+	down := map[*Shape]bool{}
 	var note func(s *Shape)
 	note = func(s *Shape) {
+		if down[s] {
+			return
+		}
+		down[s] = true
+		defer delete(down, s)
+
 		for name, field := range s.Fields {
 			if kind := plainKind(field); kind != "" {
 				if was, ok := seen[name]; ok && was != kind {
@@ -319,13 +328,22 @@ func (f File) Borrowed() File {
 		note(s)
 	}
 
+	// the copy of each shape on the way down, which a record that holds itself holds
+	copies := map[*Shape]*Shape{}
 	var fill func(s *Shape) *Shape
 	fill = func(s *Shape) *Shape {
 		if s == nil {
 			return nil
 		}
+		if c, ok := copies[s]; ok {
+			return c
+		}
 
-		out := &Shape{Kinds: s.Kinds, Null: s.Null, Optional: s.Optional, Items: fill(s.Items), Keyed: fill(s.Keyed), Any: s.Any, Record: s.Record}
+		out := &Shape{Kinds: s.Kinds, Null: s.Null, Optional: s.Optional, Any: s.Any, Record: s.Record}
+		copies[s] = out
+		defer delete(copies, s)
+
+		out.Items, out.Keyed = fill(s.Items), fill(s.Keyed)
 		if s.Fields == nil {
 			return out
 		}

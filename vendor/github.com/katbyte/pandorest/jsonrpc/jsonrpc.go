@@ -19,6 +19,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path"
 	"slices"
@@ -70,6 +71,8 @@ type schema struct {
 	Const                json.RawMessage    `json:"const"`
 	Name                 string             `json:"_name_"`
 	Required             bool               `json:"_required_"`
+	// Learned marks a record typed from what a real server was seen to answer
+	Learned bool `json:"x-learned"`
 	// Discriminator, on a choice of records, names the property the records name themselves by, and maps each value of it
 	// to the record ("#/$defs/Class") it names
 	Discriminator *discriminator `json:"discriminator"`
@@ -342,9 +345,11 @@ func (l *loader) surveyRecord(s *schema, name string) {
 		} else if name != "" {
 			l.owners[key] = append(l.owners[key], name)
 		}
+		// a record keyed by labels is a map, so what it holds is named by nothing of its own
+		labelled := openapi.Labelled(maps.Keys(s.Properties))
 		for _, prop := range openapi.SortedKeys(s.Properties) {
 			child := ""
-			if own != "" {
+			if own != "" && !labelled {
 				child = own + openapi.Camel(prop)
 			}
 			l.surveyRecord(s.Properties[prop], child)
@@ -629,7 +634,7 @@ func (l *loader) enum(name string, s *schema) *openapi.Schema {
 // plain turns one schema into the document's without folding it, whatever its title; owner is the name a choice among strings
 // or a record inside it is named from, or "" where it has none and stays a string or is left as it is.
 func (l *loader) plain(s *schema, owner string) *openapi.Schema {
-	out := &openapi.Schema{Description: strings.TrimSpace(s.Description), Format: s.Format}
+	out := &openapi.Schema{Description: strings.TrimSpace(s.Description), Format: s.Format, Learned: s.Learned}
 	switch {
 	case len(s.AnyOf) > 0:
 		l.anyOf(out, s.AnyOf, s.Discriminator)
@@ -664,6 +669,10 @@ func (l *loader) plain(s *schema, owner string) *openapi.Schema {
 		}
 	case typeObject:
 		out.Type = openapi.TypeObject
+		if openapi.Labelled(maps.Keys(s.Properties)) {
+			// a record keyed by labels is a map, and what it holds is left for the importer to read, rather than named for labels
+			owner = ""
+		}
 		for _, name := range openapi.SortedKeys(s.Properties) {
 			p := s.Properties[name]
 			if out.Properties == nil {

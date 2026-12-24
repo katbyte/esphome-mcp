@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// DevicesStopStreamResult is the "DevicesStopStreamResult" schema.
+// DevicesStopStreamResult is what a real server was seen to answer, which the document does not say.
 type DevicesStopStreamResult struct {
 	Cancelled bool `json:"cancelled"`
 }

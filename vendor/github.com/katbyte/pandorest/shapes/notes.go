@@ -45,6 +45,14 @@ func (n *Notes) NoteFile(place string) {
 	n.merge(place, &Shape{Kinds: []string{NotJSON}})
 }
 
+// Fail stops Save, for a run that heard something it should not have, such as an answer at an address the document does not have.
+func (n *Notes) Fail(err error) {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+
+	n.failed = errors.Join(n.failed, err)
+}
+
 // merge adds a shape seen at a place, with the lock held.
 func (n *Notes) merge(place string, s *Shape) {
 	if n.seen == nil {

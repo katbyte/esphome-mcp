@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// AutomationsGetTriggersResultItem is the "AutomationsGetTriggersResultItem" schema.
+// AutomationsGetTriggersResultItem is what a real server was seen to answer, which the document does not say.
 type AutomationsGetTriggersResultItem struct {
 	AppliesTo     []string `json:"applies_to,omitzero"`
 	Description   string   `json:"description"`

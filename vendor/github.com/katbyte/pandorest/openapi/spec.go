@@ -7,6 +7,7 @@ package openapi
 import (
 	"encoding/json"
 	"fmt"
+	"iter"
 	"maps"
 	"os"
 	"slices"
@@ -81,13 +82,14 @@ type CallInfo struct {
 // CommandSet is how a server that queues commands by name through one operation is followed: Get is the operation that answers a
 // queued command by its id ("GET /api/v3/command/{id}"), Status the field of its answer that says how far it is, Finished the
 // values that mean it is over and Failed those among them that mean it failed, and Commands the schema each command's body is, by
-// the command's name as the server takes it.
+// the command's name as the server takes it. Body is the field of Get's answer holding the body a command was queued with, or "".
 type CommandSet struct {
 	Get      string
 	Status   string
 	Finished []string
 	Failed   []string
 	Commands map[string]string
+	Body     string
 }
 
 // Parameter is a path, query or header parameter.
@@ -102,6 +104,8 @@ type Parameter struct {
 	Schema      *Schema `json:"schema"`
 	// RestOfPath marks a path parameter that takes the rest of the path, slashes and all, which OpenAPI has no word for.
 	RestOfPath bool `json:"x-rest-of-path"`
+	// SendEmpty marks a text parameter whose empty value means something to the server, such as clearing a setting, so it can be sent.
+	SendEmpty bool `json:"x-send-empty"`
 	// Added is set for a parameter a workaround added, which no document
 	// can say of its own: the importer keeps an added header named Accept,
 	// where it ignores a document's as OpenAPI says to.
@@ -218,10 +222,20 @@ type Schema struct {
 	// GoType is a Go type a workaround holds the value as in place of what the schema describes, for a value the server writes
 	// in a form of its own: a secret hidden behind a placeholder, a list written two ways.
 	GoType *GoType `json:"x-go-type,omitempty"`
+	// Learned marks a record typed from what a real server was seen to answer, where the document does not say.
+	Learned bool `json:"x-learned,omitempty"`
+	// Numbered marks a property that stands for a run of keys, its name with a number where it has [n]: Proxmox VE describes a guest's
+	// network cards as net[n] and sends net0, net1 and so on.
+	Numbered bool `json:"x-numbered,omitempty"`
+	// SendEmpty marks a text field of a form body whose empty value means something to the server, as a parameter's does.
+	SendEmpty bool `json:"x-send-empty,omitempty"`
 	// Discriminator says, for a choice of records (oneOf, anyOf), which field the records name themselves by and which value
 	// of it names each member schema.
 	Discriminator *Discriminator `json:"discriminator,omitempty"`
 }
+
+// NumberedMark is what the name of a property that stands for a run of numbered keys ends in, where the number goes.
+const NumberedMark = "[n]"
 
 // Discriminator is how a choice of records is told apart: the property every member carries, and each value of it with the
 // reference ("#/components/schemas/Name") of the member it names.
@@ -243,6 +257,8 @@ const SchemaRefPrefix = "#/components/schemas/"
 // (seconds or milliseconds since 1970), which no document declares; FormatUnixFloat is the one for a number that is
 // seconds since 1970 with a fraction (1796786040.123456).
 const (
+	// FormatAsText is the format a workaround gives an integer or a number the server may write as text, "3" for 3.
+	FormatAsText      = "number-as-text"
 	FormatUnixSeconds = "unix-seconds"
 	FormatUnixMillis  = "unix-milliseconds"
 	FormatUnixFloat   = "unix-float-seconds"
@@ -526,6 +542,33 @@ func (p Place) Matches(where, path string) bool {
 	default:
 		return path == p.Path
 	}
+}
+
+// Labelled reports whether a record's property names hold one Go cannot read into a field, such as a label with a comma in it. Such a
+// record is read as a map.
+func Labelled(names iter.Seq[string]) bool {
+	for p := range names {
+		if !tagName(p) {
+			return true
+		}
+	}
+
+	return false
+}
+
+// tagName reports whether a json tag can hold a property's name. The rule is encoding/json's: past it, a comma starts the tag's options and
+// a quote or backslash ends or breaks it.
+func tagName(p string) bool {
+	if p == "" {
+		return false
+	}
+	for _, c := range p {
+		if !unicode.IsLetter(c) && !unicode.IsDigit(c) && !strings.ContainsRune("!#$%&()*+-./:;<=>?@[]^_{|}~ ", c) {
+			return false
+		}
+	}
+
+	return true
 }
 
 // Camel joins the alphanumeric pieces of s, upper-casing the first letter of

@@ -20,6 +20,12 @@ Complete documentation is available at https://github.com/katbyte/esphome-mcp`,
 		},
 	}
 
+	if err := configureFlags(root); err != nil {
+		return nil, err
+	}
+
+	root.AddCommand(serveCmd())
+
 	root.AddCommand(&cobra.Command{
 		Use:           "version",
 		Short:         "Print the version number of esphome-mcp",

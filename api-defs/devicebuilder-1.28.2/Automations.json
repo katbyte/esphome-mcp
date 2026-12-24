@@ -530,7 +530,8 @@
             "Type": "String"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetAvailableFields",
@@ -617,7 +618,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetAvailableResultActionsItem",
@@ -732,7 +734,8 @@
             "Type": "String"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetAvailableResultConditionsItem",
@@ -785,7 +788,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetAvailableResultDevicesItem",
@@ -822,7 +826,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetAvailableResultTriggersItem",
@@ -884,7 +889,8 @@
             "Type": "Boolean"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetBodiesFields",
@@ -931,7 +937,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetBodiesResultBodiesValue",
@@ -997,7 +1004,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetBodiesResultBodiesValueConfigEntriesItem",
@@ -1087,7 +1095,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetBodiesResultBodiesValueConfigEntriesItemOptionsItem",
@@ -1109,7 +1118,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetConditionsFields",
@@ -1176,7 +1186,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetFiltersFields",
@@ -1244,7 +1255,8 @@
             "Type": "String"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetLightEffectsFields",
@@ -1291,7 +1303,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsGetTriggersFields",
@@ -1367,7 +1380,8 @@
             "Type": "Boolean"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsParseFields",
@@ -1445,7 +1459,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsParseResultItemAutomation",
@@ -1482,7 +1497,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsParseResultItemAutomationActionsItem",
@@ -1554,7 +1570,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsParseResultItemAutomationActionsItemParams",
@@ -1568,7 +1585,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsParseResultItemLocation",
@@ -1590,7 +1608,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AutomationsUpsertFields",

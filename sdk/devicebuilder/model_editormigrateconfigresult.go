@@ -2,7 +2,7 @@
 
 package devicebuilder
 
-// EditorMigrateConfigResult is the "EditorMigrateConfigResult" schema.
+// EditorMigrateConfigResult is what a real server was seen to answer, which the document does not say.
 type EditorMigrateConfigResult struct {
 	Changes  []any `json:"changes"`
 	YamlDiff any   `json:"yaml_diff"`

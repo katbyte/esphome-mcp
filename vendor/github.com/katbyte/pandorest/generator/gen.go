@@ -25,8 +25,10 @@ type gen struct {
 	opts  Options
 	kinds map[definitions.ObjectType]bool
 	// sent are the models a request body reaches, whose booleans stay pointers
-	sent      map[string]bool
-	models    map[string]*definitions.Model
+	sent   map[string]bool
+	models map[string]*definitions.Model
+	// copies is every record the config's CopiesTo copies, with the records in it: each one's smaller records
+	copies    map[string][]string
 	constants map[string]*definitions.Constant
 	// paged is the service's first list operation, which says how its lists
 	// page; nil for a service with none
@@ -86,6 +88,15 @@ func newGen(svc *definitions.Service, opts Options) (*gen, error) {
 	}
 	g.kinds = kindsUsed(svc)
 	g.sent = svc.SentModels()
+	if err := g.checkOptionsFrom(); err != nil {
+		return nil, fmt.Errorf("%s: %w", svc.Name, err)
+	}
+	if err := g.checkCopies(); err != nil {
+		return nil, fmt.Errorf("%s: %w", svc.Name, err)
+	}
+	if opts.IsRead && !g.calls() {
+		return nil, fmt.Errorf("%s: IsRead is for a service of calls, whose methods are names; a request's method says whether it reads", svc.Name)
+	}
 
 	if opts.Client != "" && (opts.Credential != "" || opts.NewDoc != "") {
 		return nil, fmt.Errorf("%s: its config words the default client.go's New (Credential, NewDoc) and gives a Client of its own as well, which has its own words: drop one or the other", svc.Name)
@@ -232,6 +243,16 @@ func authorizerExpr(auth, credential string) string {
 	return "client." + auth + "(" + credential + ")"
 }
 
+// maker is what the default client.go makes its client from: the package's own service, or pandorest's client, read through the member
+// every answer is wrapped in when the config names one.
+func (g *gen) maker() string {
+	if g.opts.AnswerIn == "" {
+		return cmpOr(g.opts.ClientService, "client")
+	}
+
+	return fmt.Sprintf("%s.AnswersIn(%q)", cmpOr(g.opts.ClientService, "client.Service{}"), g.opts.AnswerIn)
+}
+
 // cmpOr is the first of two strings that is not empty.
 func cmpOr(a, b string) string {
 	if a != "" {
@@ -267,6 +288,12 @@ func (g *gen) goType(t definitions.TypeRef) string {
 	switch t.Type {
 	case definitions.Boolean:
 		return "bool"
+	case definitions.Flag:
+		return "client.Flag"
+	case definitions.TextInteger:
+		return "client.Integer"
+	case definitions.TextNumber:
+		return "client.Decimal"
 	case definitions.Integer:
 		return "int"
 	case definitions.Integer64:
@@ -293,6 +320,8 @@ func (g *gen) goType(t definitions.TypeRef) string {
 		return "json.RawMessage"
 	case definitions.RawFile:
 		return "io.Reader"
+	case definitions.FilePart:
+		return "client.File"
 	case definitions.List:
 		return "[]" + g.goType(*t.NestedItem)
 	case definitions.Dictionary:
@@ -357,6 +386,10 @@ func (g *gen) heldType(t definitions.TypeRef) string {
 // pointer where boolPointer says, the rest by value. A list whose nulls are kept holds each item by pointer. One that may be sent as null
 // (SendsNull) is a client.Nullable of its type.
 func (g *gen) fieldType(m *definitions.Model, f *definitions.Field) string {
+	if f.Numbered {
+		return "map[int]" + g.goType(f.Type)
+	}
+
 	list := ""
 	if f.KeepsNull && f.Type.Type == definitions.List && f.Type.NestedItem != nil {
 		list = "[]*" + g.goType(*f.Type.NestedItem)
@@ -374,6 +407,11 @@ func (g *gen) fieldType(m *definitions.Model, f *definitions.Field) string {
 	return g.heldType(f.Type)
 }
 
+// yesOrNo reports whether a type is a boolean, plain or one that also reads 1 and 0.
+func yesOrNo(t definitions.TypeRef) bool {
+	return t.Type == definitions.Boolean || t.Type == definitions.Flag
+}
+
 // boolPointer says when a boolean is held by pointer: when the document
 // declares it nullable or KeepNull names it; and in a model a request body
 // reaches, unless the model is written back whole or the field is required,
@@ -383,7 +421,7 @@ func (g *gen) fieldType(m *definitions.Model, f *definitions.Field) string {
 // booleans by value, false when the server left them out, which is what
 // every caller read them as through a helper.
 func (g *gen) boolPointer(m *definitions.Model, f *definitions.Field) bool {
-	if f.Type.Type != definitions.Boolean || f.SendsNull {
+	if !yesOrNo(f.Type) || f.SendsNull {
 		return false
 	}
 
@@ -404,7 +442,11 @@ func (g *gen) fieldTag(m *definitions.Model, f *definitions.Field) string {
 	if f.SendsNull && !f.Required {
 		return f.JSONName + ",omitzero"
 	}
-	if f.Required || (f.Type.Type == definitions.Boolean && !g.boolPointer(m, f)) {
+	if f.SendsEmpty {
+		// always sent: the record writes it as [] when it holds nothing
+		return f.JSONName
+	}
+	if f.Required || (yesOrNo(f.Type) && !g.boolPointer(m, f)) {
 		return f.JSONName
 	}
 	if union := g.models[f.Type.ReferenceName]; f.Type.Type == definitions.Reference && union != nil && len(union.Members) > 0 {
@@ -414,7 +456,7 @@ func (g *gen) fieldTag(m *definitions.Model, f *definitions.Field) string {
 	switch f.Type.Type {
 	case definitions.List, definitions.Dictionary, definitions.DateTime, definitions.Date, definitions.UnixSeconds, definitions.UnixMillis, definitions.UnixFloat, definitions.Named:
 		return f.JSONName + ",omitzero"
-	case definitions.String, definitions.Integer, definitions.Integer64, definitions.Float, definitions.Double:
+	case definitions.String, definitions.Integer, definitions.Integer64, definitions.Float, definitions.Double, definitions.TextInteger, definitions.TextNumber:
 		// a number or string whose null is kept is a pointer, and its nil is left out
 		if m.WrittenWhole && !f.KeepsNull {
 			return f.JSONName
@@ -442,6 +484,9 @@ func (g *gen) fileHeader(body string) string {
 		{"fmt", "fmt."},
 		{"io", "io."},
 		{"iter", "iter."},
+		{"maps", "maps."},
+		{"mime", "mime."},
+		{"mime/multipart", "multipart."},
 		{"net/http", "http."},
 		{"net/http/httptest", "httptest."},
 		{"net/url", "url."},
@@ -679,7 +724,7 @@ func (g *gen) clientFile() string {
 	}
 	doc := cmpOr(g.opts.NewDoc, fmt.Sprintf(defaultNewDoc, g.svc.Title, argument))
 
-	return g.fileHeader(g.apiVersionConsts() + fmt.Sprintf(defaultClient, g.svc.Title, authorizerExpr(g.svc.Auth, argument), cmpOr(g.opts.ClientService, "client"), comment("", doc), argument, refusal))
+	return g.fileHeader(g.apiVersionConsts() + fmt.Sprintf(defaultClient, g.svc.Title, authorizerExpr(g.svc.Auth, argument), g.maker(), comment("", doc), argument, refusal))
 }
 
 // credentialArgument is the name of New's parameter for a credential the
@@ -767,6 +812,9 @@ func (g *gen) docFile() string {
 			pages += " and " + g.paged.Pageable.LimitOption
 		}
 		fmt.Fprintf(&b, "//\n// A list operation, one whose options page with %s, also has a\n// <Name>Complete method that loads every result, and a <Name>Each that\n// hands them out one at a time as a range, so a loop that stops asks for no\n// page more.\n", pages)
+		if g.opts.Windows {
+			b.WriteString("// A <Name>Window loads results offset to offset+limit and how many there are\n// in all, asking only for the pages they are on.\n")
+		}
 	}
 	if notes := comment("", g.opts.Notes); notes != "" {
 		// before the Ids heading, or the service's own words read as part of it
@@ -823,13 +871,16 @@ func (g *gen) writeRequestDoc(b *strings.Builder) {
 // is also embedded, so res.Answer.Name may be read as res.Name, a zero record
 // when nothing was answered, and Record() hands it back by value with an
 // error when none came. HttpResponse is set whenever the server answered,
-// including alongside an error. An operation that answers a file has no
-// Answer: WriteTo(w) copies the file out and closes the body, Bytes(limit)
-// reads it whole up to a size, Reader() hands the body over with its content
-// type, ContentLength() and Filename() say what the server said of it, and
-// the body is also still in HttpResponse.Body. A status the operation does
-// not document is an error: client.StatusCode reads the status from it, and
-// IsNotFound and the other Is helpers say which it is.
+// including alongside an error. Once decoded into Answer, its body is let go
+// so a large answer is not held twice, and reading it fails saying so; a call
+// whose context is client.KeepAnswers(ctx) keeps it. An operation that
+// answers a file has no Answer: WriteTo(w) copies the file out and closes the
+// body, Bytes(limit) reads it whole up to a size, Reader() hands the body
+// over with its content type, ContentLength() and Filename() say what the
+// server said of it, and the body is also still in HttpResponse.Body. A
+// status the operation does not document is an error: client.StatusCode
+// reads the status from it, and IsNotFound and the other Is helpers say which
+// it is.
 `)
 }
 
