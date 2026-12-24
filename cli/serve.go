@@ -25,6 +25,7 @@ clients must send "Authorization: Bearer <token>"; to serve with no token at all
 Reach the dashboard straight with --server and a username and password, or through a Home Assistant's app proxy with --ha-server and a token.
 
 Every tool only reads unless --enable-write (ESPHOME_ENABLE_WRITE=true) is given, and none deletes without --enable-delete beside it.
+With --ask (ESPHOME_ASK=true) beside them, each call of a tool that changes or deletes asks the person at the client first.
 
 The dashboard is not called at start, except that the Home Assistant proxy path finds the app: one that is down is something the tools report, not a reason to have no tools.`,
 		Args: cobra.NoArgs,

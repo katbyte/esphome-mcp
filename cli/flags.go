@@ -35,6 +35,7 @@ type FlagData struct {
 	ReadOnly     bool     `mapstructure:"read-only"`
 	EnableWrite  bool     `mapstructure:"enable-write"`
 	EnableDelete bool     `mapstructure:"enable-delete"`
+	Ask          bool     `mapstructure:"ask"`
 	Toolsets     []string `mapstructure:"toolsets"`
 	AllowTools   []string `mapstructure:"allow-tools"`
 	DenyTools    []string `mapstructure:"deny-tools"`
@@ -59,6 +60,7 @@ var envNames = map[string]string{ //nolint:gosec // G101: these are the names of
 	"read-only":     "ESPHOME_READ_ONLY",
 	"enable-write":  "ESPHOME_ENABLE_WRITE",
 	"enable-delete": "ESPHOME_ENABLE_DELETE",
+	"ask":           "ESPHOME_ASK",
 	"toolsets":      "ESPHOME_TOOLSETS",
 	"allow-tools":   "ESPHOME_ALLOW_TOOLS",
 	"deny-tools":    "ESPHOME_DENY_TOOLS",
@@ -82,9 +84,10 @@ func configureFlags(root *cobra.Command) error {
 
 	pflags.Bool("enable-write", false, "register the tools that change something; without it every tool only reads")
 	pflags.Bool("enable-delete", false, "register the tools that delete as well; needs --enable-write")
+	pflags.Bool("ask", false, "ask the person at the client before each call of a tool that changes or deletes, refusing a client that cannot ask; needs --enable-write")
 	pflags.Bool("undo", false, "have each change keep what it changed in a file first and answer the file, which the undo tool takes to put it back; needs --enable-write")
 	pflags.String("undo-dir", "", "where the undo files are kept (default ~/.local/state/esphome-mcp/undos)")
-	pflags.Bool("read-only", false, "register only tools that never change anything: the default, said out loud, and refused beside --enable-write")
+	pflags.Bool("read-only", false, "register only tools that never change anything: the default, said out loud, and refused beside --enable-write or --ask")
 	pflags.StringSlice("toolsets", nil, "groups of tools to register: all, "+strings.Join(tools.ToolsetOrder, ", ")+" (core and config by default; core is always included), or a resource family like config")
 	pflags.StringSlice("allow-tools", nil, "tools to register by name, prefix globs like config_*, or the essential preset: added to the --toolsets given, or with no --toolsets the only tools registered")
 	pflags.StringSlice("deny-tools", nil, "never register these tools: names or prefix globs like *_install; it is how a toolset is narrowed")
@@ -233,6 +236,9 @@ func (f *FlagData) ToolOptions() (tools.Options, error) {
 	if f.ReadOnly && f.EnableWrite {
 		return tools.Options{}, errors.New("--read-only and --enable-write contradict each other: give one")
 	}
+	if f.ReadOnly && f.Ask {
+		return tools.Options{}, errors.New("--read-only and --ask contradict each other: give one")
+	}
 
 	sets := f.Toolsets
 	if len(sets) == 0 && len(f.AllowTools) == 0 {
@@ -242,6 +248,7 @@ func (f *FlagData) ToolOptions() (tools.Options, error) {
 	return tools.Options{
 		EnableWrite:  f.EnableWrite,
 		EnableDelete: f.EnableDelete,
+		Ask:          f.Ask,
 		Toolsets:     sets,
 		Allow:        f.AllowTools,
 		Deny:         f.DenyTools,

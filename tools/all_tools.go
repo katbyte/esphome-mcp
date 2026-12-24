@@ -21,6 +21,9 @@ type Options struct {
 	EnableWrite bool
 	// EnableDelete registers the tools that delete. A delete is a change, so it needs EnableWrite too, and is refused without it.
 	EnableDelete bool
+	// Ask has each call of a tool that changes or deletes, as EnableWrite and EnableDelete load them, wait for the person at the client to say yes
+	// first. It needs EnableWrite: with nothing loaded that changes, there is nothing to ask about. A client that cannot ask its user is refused.
+	Ask bool
 	// Toolsets, when set, limits registration to the named groups (see Toolsets). Core is always included.
 	Toolsets []string
 	// Allow asks for tools by name: exact names, a pattern with one "*" at either end (config_*, *_read), or the essential preset. Beside
@@ -133,6 +136,8 @@ func (r *registry) queued() *mcpregistry.Registry {
 			LogError:  r.errorLog,
 			// the schema of each tool is built on its first call, not at start: nothing heavy is spent until a tool is used (the server is made with server.FixedTools so the tool list is still fixed)
 			SchemasOnFirstCall: true,
+			// a dry run changes nothing, so with --ask it is run without asking
+			DryRun: "dry_run",
 		})
 	}
 
@@ -168,13 +173,16 @@ func (o *Options) check() error {
 	if o.EnableDelete && !o.EnableWrite {
 		return errors.New("--enable-delete needs --enable-write (ESPHOME_ENABLE_WRITE=true) beside it: a delete is a change, and no change is made without that")
 	}
+	if o.Ask && !o.EnableWrite {
+		return errors.New("--ask needs --enable-write (ESPHOME_ENABLE_WRITE=true) beside it: it asks before each change that loads, and with none there is nothing to ask about")
+	}
 
 	return nil
 }
 
 // selection is the options in go-kt's registry's terms.
 func (o *Options) selection() mcpregistry.Selection {
-	return mcpregistry.Selection{ReadOnly: !o.EnableWrite, EnableDelete: o.EnableDelete, Toolsets: o.Toolsets, Allow: o.Allow, Deny: o.Deny}
+	return mcpregistry.Selection{ReadOnly: !o.EnableWrite, EnableDelete: o.EnableDelete, Ask: o.Ask, Toolsets: o.Toolsets, Allow: o.Allow, Deny: o.Deny}
 }
 
 // RegisterAll adds every tool the options permit to the MCP server and returns the names registered, the tools calling the dashboard over
