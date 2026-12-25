@@ -232,25 +232,29 @@ PROTO_PKG=github.com/katbyte/esphome-mcp/sdk/esphomeapi/pb
 proto: ## Generate sdk/esphomeapi/pb from ESPHome's api.proto in api-defs/
 	protoc -I api-defs/esphomeapi-$(PROTO_RELEASE) --go_out=sdk/esphomeapi/pb --go_opt=paths=source_relative --go_opt=Mapi.proto=$(PROTO_PKG) --go_opt=Mapi_options.proto=$(PROTO_PKG) api.proto api_options.proto
 
-testacc: testacc-sdk ## Run the live suites, each against its own throwaway dashboard
+testacc: testacc-sdk testacc-tools ## Run the live suites, each against its own throwaway dashboard
 
 testacc-sdk: ## The dashboard's client and the device client against a throwaway dashboard and its pretend devices
 	$(call live,sdk,devicebuilder esphomeapi)
+
+testacc-tools: ## Every MCP tool, and the built binary, against a throwaway dashboard and its pretend devices
+	$(call live,tools,tools)
 
 # Coverage has to span the live suites or it lies: the unit tests alone report a fraction, because almost everything real happens against a
 # dashboard. Each suite writes binary coverage into its own directory and covdata merges them, which is stdlib tooling.
 COVERDIR?=.coverage
 COVERPKG=./tools/...,./cli/...,./sdk/...
-COVERDIRS=$(COVERDIR)/unit,$(COVERDIR)/sdk
+COVERDIRS=$(COVERDIR)/unit,$(COVERDIR)/sdk,$(COVERDIR)/tools
 # the dashboard's client is generated, one mechanical method per command, and the device's messages are generated from ESPHome's protocol file
 GENERATED=/sdk/devicebuilder/|/sdk/esphomeapi/pb/
 
 cover: ## Run every suite with coverage and report the total
 	@rm -rf $(COVERDIR)
-	@mkdir -p $(COVERDIR)/unit $(COVERDIR)/sdk
+	@mkdir -p $(COVERDIR)/unit $(COVERDIR)/sdk $(COVERDIR)/tools
 	@echo "==> unit..."
 	@go test -count=1 -coverpkg=$(COVERPKG) ./tools/ ./cli/ ./sdk/... -args -test.gocoverdir=$(CURDIR)/$(COVERDIR)/unit >/dev/null
 	@$(MAKE) --no-print-directory cover-sdk
+	@$(MAKE) --no-print-directory cover-tools
 	@go tool covdata textfmt -i=$(COVERDIRS) -o=$(COVERDIR)/coverage.all
 	@# the total is for the hand-written code, and the generated code gets a line of its own (the per-package figures below include it)
 	@grep -Ev '$(GENERATED)' $(COVERDIR)/coverage.all > $(COVERDIR)/coverage.out
@@ -264,6 +268,9 @@ cover: ## Run every suite with coverage and report the total
 cover-sdk:
 	$(call live,sdk,devicebuilder esphomeapi,-coverpkg=$(COVERPKG) -args -test.gocoverdir=$(CURDIR)/$(COVERDIR)/sdk)
 
+cover-tools:
+	$(call live,tools,tools,-coverpkg=$(COVERPKG) -args -test.gocoverdir=$(CURDIR)/$(COVERDIR)/tools)
+
 cover-html: cover ## Run every suite with coverage and open the HTML report
 	@go tool cover -html=$(COVERDIR)/coverage.out
 
@@ -275,4 +282,4 @@ testenv-down: ## Remove the throwaway dashboard and pretend devices
 
 check-all: build test testacc lint actionlint yamllint shellcheck typos markdownlint depscheck gencheck apicheck ## Run build + tests (incl. live) + all linters + depscheck
 
-.PHONY: default all help fmt goimports build docker generate pandorest-import pandorest-generate pandorest-diff spec lint lint-fix actionlint yamllint shellcheck zizmor typos typos-fix markdownlint gencheck apicheck depscheck check-all install tools test testacc testacc-sdk cover cover-sdk cover-html proto testenv-up testenv-down
+.PHONY: default all help fmt goimports build docker generate pandorest-import pandorest-generate pandorest-diff spec lint lint-fix actionlint yamllint shellcheck zizmor typos typos-fix markdownlint gencheck apicheck depscheck check-all install tools test testacc testacc-sdk testacc-tools cover cover-sdk cover-tools cover-html proto testenv-up testenv-down

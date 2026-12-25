@@ -72,3 +72,4 @@ jobs:
         if: always()
         run: |
           ESPHOME_TEST_CONTAINER=esphome-mcp-sdk ESPHOME_TEST_DATA="$HOME/.cache/esphome-mcp/testenv/sdk" .scripts/testenv.sh down || true
+          ESPHOME_TEST_CONTAINER=esphome-mcp-tools ESPHOME_TEST_DATA="$HOME/.cache/esphome-mcp/testenv/tools" .scripts/testenv.sh down || true

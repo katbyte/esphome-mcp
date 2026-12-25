@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -17,6 +18,7 @@ import (
 	"github.com/katbyte/esphome-mcp/sdk/devicebuilderws"
 	"github.com/katbyte/esphome-mcp/sdk/esphomeapi"
 	"github.com/katbyte/esphome-mcp/sdk/esphomeapi/pb"
+	"github.com/katbyte/go-kt/mcp/acctest"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
@@ -116,17 +118,19 @@ func TestEncrypted(t *testing.T) {
 		t.Errorf("entities %v", names)
 	}
 
-	states, err := c.States(t.Context())
-	if err != nil {
-		t.Fatal(err)
-	}
-	found := false
-	for _, s := range states {
-		if st, ok := s.(*pb.SensorStateResponse); ok && st.GetState() == 21.5 {
-			found = true
+	// desk reads its sensor every ten seconds, so one that has only just started has no reading yet, and it is waited for
+	var states []proto.Message
+	if !acctest.Eventually(func() bool {
+		if states, err = c.States(t.Context()); err != nil {
+			t.Fatal(err)
 		}
-	}
-	if !found {
+
+		return slices.ContainsFunc(states, func(s proto.Message) bool {
+			st, ok := s.(*pb.SensorStateResponse)
+
+			return ok && st.GetState() == 21.5
+		})
+	}) {
 		t.Errorf("no temperature of 21.5 in %d states", len(states))
 	}
 

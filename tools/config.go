@@ -212,7 +212,7 @@ func registerConfigValidate(r *registry) {
 			case "output":
 				var line string
 				if json.Unmarshal(e.Data, &line) == nil {
-					o.Output = append(o.Output, line)
+					o.Output = append(o.Output, strings.TrimRight(colour.ReplaceAllString(line, ""), "\r\n"))
 				}
 			case "result":
 				_ = json.Unmarshal(e.Data, &result)

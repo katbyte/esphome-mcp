@@ -28,6 +28,7 @@ Nothing it starts is reachable from another machine. The first run builds the pr
 |---|---|---|
 | `acceptance/devicebuilder/` | the dashboard's client: every read it has, and jobs and logs as they stream | `make testacc-sdk` |
 | `acceptance/esphomeapi/` | the device client, against the pretend devices | `make testacc-sdk` |
+| `acceptance/tools/` | every MCP tool, and the built binary over stdio | `make testacc-tools` |
 
 ```bash
 make testacc        # the live suites, on a throwaway dashboard, torn down after
