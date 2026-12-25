@@ -18,7 +18,7 @@ The `live` tools ask a device itself, at the address the dashboard has for it. A
 
 ## Settings file
 
-A `.esphome-mcp` file in your home directory holds settings for every project. One in the current directory holds a project's own, which win. Each line is `NAME=value`, named as the environment names it, with or without `ESPHOME_`, or as the flag is:
+A `.esphome-mcp` file in your home directory holds settings. Each line is `NAME=value`, named as the environment names it, with or without `ESPHOME_`, or as the flag is:
 
 ```env
 SERVER=https://esphome.example.net
@@ -26,7 +26,9 @@ USERNAME=...
 PASSWORD=...
 ```
 
-A flag or an environment variable beats either file.
+A flag or an environment variable beats the file. `--config` (`ESPHOME_CONFIG`) names another file to read in its place. No file in the current directory is read.
+
+A name in the file that is no setting stops the start, and says which.
 
 ## Changing things
 

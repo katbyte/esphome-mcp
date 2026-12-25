@@ -9,212 +9,142 @@ import (
 
 	"github.com/katbyte/esphome-mcp/tools"
 	"github.com/spf13/cobra"
-	"github.com/spf13/pflag"
 )
 
-// viper is global, so none of these can run in parallel and each resets it.
-const (
-	testUse = "esphome-mcp"
-	// on is how a boolean is switched on from the environment or a file
-	on = "true"
-	// a pattern for tools
-	deviceGlob = "device_*"
-)
+// a pattern for tools
+const deviceGlob = "device_*"
 
-// load drives the real flag wiring against a temporary home and working directory, with command-line arguments parsed as well.
-func load(t *testing.T, home, wd string, args ...string) *FlagData {
+// load reads a command line as the binary does and fills the rest of the settings from the environment given and the settings file in home.
+// Reading the settings is go-kt's and tested there; what is tested here is that every setting of this tool is read that way.
+func load(t *testing.T, home string, env map[string]string, args ...string) (*FlagData, error) {
 	t.Helper()
 
-	isolate(t)
-	t.Setenv("HOME", home)
-	t.Chdir(wd)
+	root := &cobra.Command{Use: toolName}
+	f := configureFlags(root)
+	f.from.Home = home
+	f.from.Getenv = func(name string) (string, bool) {
+		value, set := env[name]
 
-	root := &cobra.Command{Use: testUse}
-	if err := configureFlags(root); err != nil {
-		t.Fatalf("configureFlags: %v", err)
+		return value, set
 	}
 	if err := root.ParseFlags(args); err != nil {
 		t.Fatalf("ParseFlags: %v", err)
 	}
 
-	return GetFlags()
+	err := f.load()
+
+	return f, err
 }
 
-func write(t *testing.T, dir, body string) {
+func write(t *testing.T, dir, name, body string) string {
 	t.Helper()
 
-	if err := os.WriteFile(filepath.Join(dir, configName), []byte(body), 0o600); err != nil {
+	path := filepath.Join(dir, name)
+	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
 		t.Fatal(err)
 	}
+
+	return path
 }
 
-// ~/.esphome-mcp holds the global settings and a project's own file changes the ones it names: the two are merged key by key, so a project file
-// that sets one thing keeps the address and password from home.
-//
-//nolint:paralleltest // viper is global state; these mutate it
-func TestConfigFiles(t *testing.T) {
-	home, project := t.TempDir(), t.TempDir()
-	write(t, home, "SERVER="+testServer+"\nUSERNAME="+testUsername+"\nPASSWORD=from-home\nTOOLSETS=all\n")
+// A flag beats the environment, and the environment the settings file, for this tool's own settings and the ones every server shares.
+func TestSettingsComeFromFlagsTheEnvironmentAndTheHomeFile(t *testing.T) {
+	t.Parallel()
 
-	t.Run("home alone", func(t *testing.T) {
-		f := load(t, home, t.TempDir())
-		if f.Server != testServer || f.Username != testUsername || f.Password != "from-home" || !slices.Equal(f.Toolsets, []string{"all"}) {
-			t.Errorf("flags = %+v", f)
-		}
-	})
-
-	t.Run("a project file changes what it names", func(t *testing.T) {
-		write(t, project, "TOOLSETS=core\nENABLE_WRITE=true\nAPP=esphome-dev\n")
-		f := load(t, home, project)
-		if !slices.Equal(f.Toolsets, []string{"core"}) || !f.EnableWrite || f.App != "esphome-dev" {
-			t.Errorf("the project's settings were not read: %+v", f)
-		}
-		if f.Server != testServer || f.Password != "from-home" {
-			t.Errorf("the project file lost the address and password from home: %+v", f)
-		}
-	})
-
-	t.Run("no config at all is not an error", func(t *testing.T) {
-		if f := load(t, t.TempDir(), t.TempDir()); f.Server != "" || f.Password != "" || f.EnableWrite {
-			t.Errorf("flags = %+v, want nothing set", f)
-		}
-	})
-
-	t.Run("home is the working directory", func(t *testing.T) {
-		if f := load(t, home, home); f.Server != testServer {
-			t.Errorf("one file read as both = %+v", f)
-		}
-	})
-}
-
-// A flag beats the environment, and the environment a config file, so a container can override what is baked into an image.
-func TestPrecedence(t *testing.T) {
 	home := t.TempDir()
-	write(t, home, "SERVER=https://from-file\nPASSWORD=from-file\nLISTEN=:1\n")
+	write(t, home, ".esphome-mcp", "SERVER=https://from-file\nUSERNAME="+testUsername+"\nPASSWORD=from-file\nha-token=a-token\nESPHOME_APP=esphome-dev\nUNDO=true\nUNDO_DIR=/tmp/undos\nENABLE_WRITE=true\nTOOLSETS=live, catalog\nLISTEN=:1\nAUTH_TOKEN=from-file\n")
 
-	f := load(t, home, t.TempDir())
-	if f.Server != "https://from-file" || f.Listen != ":1" {
-		t.Errorf("from the file alone = %+v", f)
-	}
-
-	isolate(t)
-	t.Setenv("ESPHOME_SERVER", "https://from-env")
-	t.Setenv("HOME", home)
-	t.Chdir(t.TempDir())
-	root := &cobra.Command{Use: testUse}
-	if err := configureFlags(root); err != nil {
+	f, err := load(t, home, map[string]string{"ESPHOME_SERVER": "https://from-env", "ESPHOME_HA_SERVER": "https://homeassistant.example.net", "ESPHOME_AUTH_TOKEN": "from-env", "ESPHOME_ENABLE_DELETE": "true", "ESPHOME_DENY_TOOLS": "*_get"}, flagServer, testServer, "--allow-tools", deviceGlob)
+	if err != nil {
 		t.Fatal(err)
 	}
-	f = GetFlags()
-	if f.Server != "https://from-env" {
-		t.Errorf("server = %v, want the environment's", f.Server)
+	if f.Server != testServer || f.Username != testUsername || f.Password != "from-file" || f.HAServer != "https://homeassistant.example.net" || f.HAToken != "a-token" || f.App != "esphome-dev" || !f.Undo || f.UndoDir != "/tmp/undos" {
+		t.Errorf("this tool's settings = %+v", f)
 	}
-	// and a password the environment did not set still comes from the file
-	if f.Password != "from-file" {
-		t.Errorf("password = %v, want the config file's", f.Password)
+	if !f.Tools.EnableWrite || !f.Tools.EnableDelete || f.Tools.Ask || !slices.Equal(f.Tools.Toolsets, []string{"live", "catalog"}) || !slices.Equal(f.Tools.Allow, []string{deviceGlob}) || !slices.Equal(f.Tools.Deny, []string{"*_get"}) {
+		t.Errorf("which tools = %+v", f.Tools)
 	}
-
-	if err := root.ParseFlags([]string{flagServer, "https://from-flag"}); err != nil {
-		t.Fatal(err)
-	}
-	if f = GetFlags(); f.Server != "https://from-flag" {
-		t.Errorf("server = %v, want the flag's", f.Server)
+	if f.Serve.Listen != ":1" || f.Serve.AuthToken != "from-env" || f.Serve.AllowNoAuth || f.Serve.Name != "esphome-mcp" || f.Serve.EnvPrefix != "ESPHOME" {
+		t.Errorf("how it serves = %+v", f.Serve)
 	}
 }
 
-// A config file names a setting the way the environment does, with or without the prefix, or the way the flag does, with dashes: HA_SERVER,
-// ESPHOME_HA_SERVER or ha-server for --ha-server. Each still loses to the environment.
-func TestConfigFileTwoWordKeys(t *testing.T) {
-	const ha = "https://homeassistant.example.net"
+// With no settings file and nothing in the environment, nothing is set: the tool only reads, over stdio.
+func TestNothingIsSetByDefault(t *testing.T) {
+	t.Parallel()
 
-	for name, body := range map[string]string{
-		"without the prefix": "HA_SERVER=" + ha + "\nHA_TOKEN=a-token\nENABLE_WRITE=true\nENABLE_DELETE=true\nALLOW_TOOLS=device_*,board_list\nDENY_TOOLS=*_get\nAUTH_TOKEN=s3cret\nALLOW_NO_AUTH=true\nUNDO_DIR=/tmp/undos\n",
-		"with the prefix":    "ESPHOME_HA_SERVER=" + ha + "\nESPHOME_HA_TOKEN=a-token\nESPHOME_ENABLE_WRITE=true\nESPHOME_ENABLE_DELETE=true\nESPHOME_ALLOW_TOOLS=device_*,board_list\nESPHOME_DENY_TOOLS=*_get\nESPHOME_AUTH_TOKEN=s3cret\nESPHOME_ALLOW_NO_AUTH=true\nESPHOME_UNDO_DIR=/tmp/undos\n",
-		"as the flags are":   "ha-server=" + ha + "\nha-token=a-token\nenable-write=true\nenable-delete=true\nallow-tools=device_*,board_list\ndeny-tools=*_get\nauth-token=s3cret\nallow-no-auth=true\nundo-dir=/tmp/undos\n",
+	f, err := load(t, t.TempDir(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if f.Server != "" || f.Password != "" || f.HAServer != "" || f.Undo || f.Tools.EnableWrite || f.Tools.EnableDelete || f.Tools.Ask || f.Serve.Listen != "" || f.Serve.AllowNoAuth {
+		t.Errorf("flags = %+v, want nothing set", f)
+	}
+}
+
+// --config names a settings file to read in place of the one in home, and a name in either that is no setting stops the start. --read-only was
+// a setting once: a file that still holds it is told so, and not quietly left to do nothing.
+func TestTheSettingsFile(t *testing.T) {
+	t.Parallel()
+
+	home, elsewhere := t.TempDir(), t.TempDir()
+	write(t, home, ".esphome-mcp", "SERVER=https://from-home\nPASSWORD=from-home\n")
+	named := write(t, elsewhere, "work", "SERVER=https://from-named\n")
+
+	for name, how := range map[string]struct {
+		env  map[string]string
+		args []string
+	}{
+		"the flag":     {nil, []string{"--config", named}},
+		"the variable": {map[string]string{"ESPHOME_CONFIG": named}, nil},
 	} {
-		home := t.TempDir()
-		write(t, home, body)
-		f := load(t, home, t.TempDir())
-		if f.HAServer != ha || f.HAToken != "a-token" || !f.EnableWrite || !f.EnableDelete || !f.AllowNoAuth || f.AuthToken != "s3cret" || f.UndoDir != "/tmp/undos" || !slices.Equal(f.AllowTools, []string{deviceGlob, "board_list"}) || !slices.Equal(f.DenyTools, []string{"*_get"}) {
-			t.Errorf("%s: flags = %+v", name, f)
+		if f, err := load(t, home, how.env, how.args...); err != nil || f.Server != "https://from-named" || f.Password != "" {
+			t.Errorf("a file named by %s: server %q, password set %t, %v; want the named file alone", name, f.Server, f.Password != "", err)
 		}
 	}
 
-	home := t.TempDir()
-	write(t, home, "AUTH_TOKEN=from-file\n")
-	isolate(t)
-	t.Setenv("ESPHOME_AUTH_TOKEN", "from-env")
-	t.Setenv("ESPHOME_ENABLE_WRITE", on)
-	t.Setenv("HOME", home)
-	t.Chdir(t.TempDir())
-	if err := configureFlags(&cobra.Command{Use: testUse}); err != nil {
-		t.Fatal(err)
-	}
-	if f := GetFlags(); f.AuthToken != "from-env" || !f.EnableWrite {
-		t.Errorf("flags = %+v, want the environment's", f)
-	}
-}
-
-// Every flag has its environment variable, named for it with the tool's prefix, so a setting can be given either way and neither is forgotten.
-//
-//nolint:paralleltest // viper is global state; these mutate it
-func TestEnvironmentBindings(t *testing.T) {
-	isolate(t)
-
-	root := &cobra.Command{Use: testUse}
-	if err := configureFlags(root); err != nil {
-		t.Fatal(err)
-	}
-
-	bound := 0
-	root.PersistentFlags().VisitAll(func(flag *pflag.Flag) {
-		bound++
-		want := "ESPHOME_" + strings.ToUpper(strings.ReplaceAll(flag.Name, "-", "_"))
-		if envNames[flag.Name] != want {
-			t.Errorf("--%s is bound to %q, want %s", flag.Name, envNames[flag.Name], want)
+	for name, body := range map[string]string{"READ_ONLY": "SERVER=" + testServer + "\nREAD_ONLY=true\n", "ENABLE_WRITES": "ENABLE_WRITES=true\nPASSWORD=" + testPassword + "\n"} {
+		wrong := t.TempDir()
+		path := write(t, wrong, ".esphome-mcp", body)
+		if _, err := load(t, wrong, nil); err == nil || !strings.Contains(err.Error(), name+" in "+path+" names no setting") || strings.Contains(err.Error(), testPassword) {
+			t.Errorf("a file holding %s: %v, want the start stopped naming it and the file", name, err)
 		}
-	})
-	if bound != len(envNames) {
-		t.Errorf("%d flags and %d environment variables: each flag has one and no variable is left over", bound, len(envNames))
 	}
 }
 
 // The binary registers core and config unless told otherwise, with nothing that changes anything, and an allow list given with no toolsets chooses
 // from every tool.
-//
-//nolint:paralleltest // viper is global state; these mutate it
 func TestToolOptions(t *testing.T) {
-	options := func(args ...string) tools.Options {
-		opts, err := load(t, t.TempDir(), t.TempDir(), args...).ToolOptions()
+	t.Parallel()
+
+	options := func(args ...string) (tools.Options, error) {
+		f, err := load(t, t.TempDir(), nil, args...)
 		if err != nil {
-			t.Fatalf("ToolOptions with %v: %v", args, err)
+			t.Fatalf("load with %v: %v", args, err)
 		}
 
-		return opts
+		return f.ToolOptions()
 	}
 
-	opts := options()
-	if !slices.Equal(opts.Toolsets, DefaultToolsets) || !slices.Equal(DefaultToolsets, []string{"core", "config"}) || opts.EnableWrite || opts.EnableDelete || opts.Ask || opts.Undo || len(opts.Allow) != 0 {
-		t.Errorf("with nothing asked for = %+v", opts)
+	opts, err := options()
+	if err != nil || !slices.Equal(opts.Toolsets, DefaultToolsets) || !slices.Equal(DefaultToolsets, []string{"core", "config"}) || opts.EnableWrite || opts.EnableDelete || opts.Ask || opts.Undo || len(opts.Allow) != 0 {
+		t.Errorf("with nothing asked for = %+v, %v", opts, err)
 	}
 
-	opts = options("--allow-tools", deviceGlob)
-	if len(opts.Toolsets) != 0 || !slices.Equal(opts.Allow, []string{deviceGlob}) {
-		t.Errorf("an allow list alone = %+v, want it to choose from every tool", opts)
+	opts, err = options("--allow-tools", deviceGlob)
+	if err != nil || len(opts.Toolsets) != 0 || !slices.Equal(opts.Allow, []string{deviceGlob}) {
+		t.Errorf("an allow list alone = %+v, %v, want it to choose from every tool", opts, err)
 	}
 
-	opts = options("--toolsets", "live,all", "--allow-tools", deviceGlob, "--deny-tools", "*_get", "--enable-write", "--enable-delete", "--ask", "--undo", "--undo-dir", "/tmp/undos")
-	if !slices.Equal(opts.Toolsets, []string{"live", "all"}) || !slices.Equal(opts.Allow, []string{deviceGlob}) || !slices.Equal(opts.Deny, []string{"*_get"}) || !opts.EnableWrite || !opts.EnableDelete || !opts.Ask || !opts.Undo || opts.UndoDir != "/tmp/undos" {
-		t.Errorf("everything asked for = %+v", opts)
+	opts, err = options("--toolsets", "live,all", "--allow-tools", deviceGlob, "--deny-tools", "*_get", "--enable-write", "--enable-delete", "--ask", "--undo", "--undo-dir", "/tmp/undos")
+	if err != nil || !slices.Equal(opts.Toolsets, []string{"live", "all"}) || !slices.Equal(opts.Allow, []string{deviceGlob}) || !slices.Equal(opts.Deny, []string{"*_get"}) || !opts.EnableWrite || !opts.EnableDelete || !opts.Ask || !opts.Undo || opts.UndoDir != "/tmp/undos" {
+		t.Errorf("everything asked for = %+v, %v", opts, err)
 	}
 
-	// --read-only says what is already so
-	if opts = options("--read-only"); opts.EnableWrite || opts.EnableDelete {
-		t.Errorf("--read-only = %+v", opts)
-	}
-	for _, beside := range []string{"--enable-write", "--ask"} {
-		if _, err := load(t, t.TempDir(), t.TempDir(), "--read-only", beside).ToolOptions(); err == nil || !strings.Contains(err.Error(), "contradict") {
-			t.Errorf("--read-only beside %s = %v", beside, err)
+	// deletes and asking are changes, so each is refused with writes off, naming this tool's variable
+	for _, alone := range []string{"--enable-delete", "--ask"} {
+		if _, err := options(alone); err == nil || !strings.Contains(err.Error(), alone+" needs --enable-write (ESPHOME_ENABLE_WRITE=true)") {
+			t.Errorf("%s with writes off = %v", alone, err)
 		}
 	}
 }

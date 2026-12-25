@@ -11,7 +11,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func serveCmd() *cobra.Command {
+func serveCmd(f *FlagData) *cobra.Command {
 	return &cobra.Command{
 		Use:   "serve",
 		Short: "Run the MCP server (stdio by default, HTTP with --listen)",
@@ -33,20 +33,19 @@ The dashboard is not called at start, except that the Home Assistant proxy path 
 		PreRunE: func(_ *cobra.Command, _ []string) error {
 			announce("esphome-mcp %s starting", versionLine())
 
-			return connectionGiven()
+			return f.connection()
 		},
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cmd.SilenceUsage = true
 
-			f := GetFlags()
 			opts, err := f.ToolOptions()
 			if err != nil {
 				return err
 			}
 			// an open port is refused before the dashboard is asked anything; stdio has no port to guard
-			if f.Listen != "" {
-				if err := server.CheckAuth(f.serveOptions()); err != nil {
+			if f.Serve.Listen != "" {
+				if err := server.CheckAuth(f.Serve); err != nil {
 					return err
 				}
 			}
@@ -73,14 +72,17 @@ The dashboard is not called at start, except that the Home Assistant proxy path 
 			}
 			clog.Log.Infof("registered %d tools for the ESPHome dashboard at %s", len(registered), conn.Address())
 
-			return server.Run(cmd.Context(), srv, f.serveOptions())
+			return server.Run(cmd.Context(), srv, f.Serve)
 		},
 	}
 }
 
-// connectionGiven refuses a start with no dashboard to reach: a direct address, or a Home Assistant to proxy through.
-func connectionGiven() error {
-	f := GetFlags()
+// connection fills the settings, and refuses a start with no dashboard to reach: a direct address, or a Home Assistant to proxy through.
+func (f *FlagData) connection() error {
+	if err := f.load(); err != nil {
+		return err
+	}
+
 	if f.Server == "" && f.HAServer == "" {
 		return errors.New("no dashboard to reach: give --server (ESPHOME_SERVER) and a username and password, or --ha-server (ESPHOME_HA_SERVER) and a token")
 	}

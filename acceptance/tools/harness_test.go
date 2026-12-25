@@ -62,7 +62,7 @@ func runSuite(m *testing.M) int {
 	defer closeAll()
 
 	code := m.Run()
-	removeBinary()
+	binary.Remove()
 	_ = os.RemoveAll(undos)
 
 	// every registered tool must have answered something above, not only refused it. Only a whole run can say that, so a -run or -skip filter

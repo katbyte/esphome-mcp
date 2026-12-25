@@ -1,4 +1,4 @@
-// Package cli implements the esphome-mcp command line interface: the cobra commands and the flag, environment and config file handling.
+// Package cli implements the esphome-mcp command line interface: the commands, and the settings each takes.
 package cli
 
 import (
@@ -11,7 +11,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func Make() (*cobra.Command, error) {
+func Make() *cobra.Command {
 	root := &cobra.Command{
 		Use:   "esphome-mcp [command]",
 		Short: "esphome-mcp is an MCP server and CLI for looking after ESPHome devices",
@@ -24,13 +24,11 @@ Complete documentation is available at https://github.com/katbyte/esphome-mcp`,
 		},
 	}
 
-	if err := configureFlags(root); err != nil {
-		return nil, err
-	}
+	f := configureFlags(root)
 
-	root.AddCommand(serveCmd())
-	root.AddCommand(toolsCmd())
-	root.AddCommand(infoCmd())
+	root.AddCommand(serveCmd(f))
+	root.AddCommand(toolsCmd(f))
+	root.AddCommand(infoCmd(f))
 
 	root.AddCommand(&cobra.Command{
 		Use:           "version",
@@ -43,21 +41,21 @@ Complete documentation is available at https://github.com/katbyte/esphome-mcp`,
 		},
 	})
 
-	return root, nil
+	return root
 }
 
-func infoCmd() *cobra.Command {
+func infoCmd(f *FlagData) *cobra.Command {
 	return &cobra.Command{
 		Use:           "info",
 		Short:         "Check the connection and the sign-in, and print the dashboard's version",
 		Long:          `Connects to the configured dashboard, signs in and prints the ESPHome version it builds firmware with: the way to find out that the address and the sign-in are right.`,
 		Args:          cobra.NoArgs,
-		PreRunE:       func(_ *cobra.Command, _ []string) error { return connectionGiven() },
+		PreRunE:       func(_ *cobra.Command, _ []string) error { return f.connection() },
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cmd.SilenceUsage = true
 
-			conn, err := GetFlags().NewConn(cmd.Context())
+			conn, err := f.NewConn(cmd.Context())
 			if err != nil {
 				return err
 			}
@@ -82,7 +80,7 @@ func infoCmd() *cobra.Command {
 	}
 }
 
-func toolsCmd() *cobra.Command {
+func toolsCmd(f *FlagData) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "tools",
 		Short: "List the tools and toolsets, and what the current flags would register",
@@ -96,13 +94,13 @@ Needs no dashboard: it reports what would be registered, not what a dashboard ac
   esphome-mcp tools --enable-write --ask          # each that changes asking first
   esphome-mcp tools -q                            # names only`,
 		Args:          cobra.NoArgs,
+		PreRunE:       func(_ *cobra.Command, _ []string) error { return f.load() },
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cmd.SilenceUsage = true
 			out := cmd.OutOrStdout()
 			quiet, _ := cmd.Flags().GetBool("quiet")
 
-			f := GetFlags()
 			opts, err := f.ToolOptions()
 			if err != nil {
 				return err
@@ -156,9 +154,9 @@ Needs no dashboard: it reports what would be registered, not what a dashboard ac
 				_, _ = fmt.Fprintf(out, "%d ask the person at the client before each call (--ask)\n", asks)
 			}
 			switch {
-			case !f.EnableWrite:
+			case !opts.EnableWrite:
 				_, _ = fmt.Fprintln(out, "only tools that read are listed; --enable-write registers the ones that change something, and --enable-delete beside it the ones that delete")
-			case !f.EnableDelete:
+			case !opts.EnableDelete:
 				_, _ = fmt.Fprintln(out, "delete tools are hidden; --enable-delete registers them")
 			default:
 			}

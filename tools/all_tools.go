@@ -182,7 +182,7 @@ func (o *Options) check() error {
 
 // selection is the options in go-kt's registry's terms.
 func (o *Options) selection() mcpregistry.Selection {
-	return mcpregistry.Selection{ReadOnly: !o.EnableWrite, EnableDelete: o.EnableDelete, Ask: o.Ask, Toolsets: o.Toolsets, Allow: o.Allow, Deny: o.Deny}
+	return mcpregistry.Selection{EnableWrite: o.EnableWrite, EnableDelete: o.EnableDelete, Ask: o.Ask, Toolsets: o.Toolsets, Allow: o.Allow, Deny: o.Deny}
 }
 
 // RegisterAll adds every tool the options permit to the MCP server and returns the names registered, the tools calling the dashboard over

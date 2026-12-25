@@ -7,7 +7,6 @@ esphome-mcp
 .tools/venv/
 .tools/npm/
 .env
-.esphome-mcp
 .testenv*.sh
 .testacc-*.log
 .coverage/

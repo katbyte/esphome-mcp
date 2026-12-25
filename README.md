@@ -87,6 +87,8 @@ What Home Assistant knows about ESPHome devices is in [home-assistant-mcp](https
 | `--allow-tools`, `--deny-tools` | `ESPHOME_ALLOW_TOOLS`, `ESPHOME_DENY_TOOLS` | add or take away tools by name |
 | `--listen` | `ESPHOME_LISTEN` | serve over HTTP on this address, in place of stdio |
 | `--auth-token` | `ESPHOME_AUTH_TOKEN` | the token an HTTP client must send |
+| `--allow-no-auth` | `ESPHOME_ALLOW_NO_AUTH` | serve over HTTP with no token, for anyone who can reach the port |
+| `--config` | `ESPHOME_CONFIG` | read settings from this file, in place of `~/.esphome-mcp` |
 
 Without `--enable-write` the connection itself also refuses every command that changes something, whatever tool asked. [Configuration](docs/configuration.md) covers the settings file, HTTP and Docker.
 
