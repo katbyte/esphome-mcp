@@ -223,7 +223,7 @@ define live
 		.scripts/testenv.sh up | grep '^export' > "$$env"; \
 		trap 'st=$$?; [ $$st -eq 0 ] || .scripts/testenv.sh logs; .scripts/testenv.sh down; rm -f '"$$env"'; exit $$st' EXIT; \
 		. ./"$$env"; \
-		go test -tags acceptance -count=1 $(foreach f,$(2),./acceptance/$(f)/...) -timeout ${TEST_TIMEOUT} -v
+		go test -tags acceptance -count=1 $(foreach f,$(2),./acceptance/$(f)/...) -timeout ${TEST_TIMEOUT} -v $(3)
 endef
 
 PROTO_RELEASE?=2026.11.3
@@ -237,6 +237,36 @@ testacc: testacc-sdk ## Run the live suites, each against its own throwaway dash
 testacc-sdk: ## The dashboard's client and the device client against a throwaway dashboard and its pretend devices
 	$(call live,sdk,devicebuilder esphomeapi)
 
+# Coverage has to span the live suites or it lies: the unit tests alone report a fraction, because almost everything real happens against a
+# dashboard. Each suite writes binary coverage into its own directory and covdata merges them, which is stdlib tooling.
+COVERDIR?=.coverage
+COVERPKG=./tools/...,./cli/...,./sdk/...
+COVERDIRS=$(COVERDIR)/unit,$(COVERDIR)/sdk
+# the dashboard's client is generated, one mechanical method per command, and the device's messages are generated from ESPHome's protocol file
+GENERATED=/sdk/devicebuilder/|/sdk/esphomeapi/pb/
+
+cover: ## Run every suite with coverage and report the total
+	@rm -rf $(COVERDIR)
+	@mkdir -p $(COVERDIR)/unit $(COVERDIR)/sdk
+	@echo "==> unit..."
+	@go test -count=1 -coverpkg=$(COVERPKG) ./tools/ ./cli/ ./sdk/... -args -test.gocoverdir=$(CURDIR)/$(COVERDIR)/unit >/dev/null
+	@$(MAKE) --no-print-directory cover-sdk
+	@go tool covdata textfmt -i=$(COVERDIRS) -o=$(COVERDIR)/coverage.all
+	@# the total is for the hand-written code, and the generated code gets a line of its own (the per-package figures below include it)
+	@grep -Ev '$(GENERATED)' $(COVERDIR)/coverage.all > $(COVERDIR)/coverage.out
+	@(head -1 $(COVERDIR)/coverage.all; grep -E '$(GENERATED)' $(COVERDIR)/coverage.all) > $(COVERDIR)/coverage-generated.out
+	@echo
+	@go tool cover -func=$(COVERDIR)/coverage.out | tail -1
+	@printf 'generated code:\t\t\t\t\t\t(statements)\t%s\n' "$$(go tool cover -func=$(COVERDIR)/coverage-generated.out | tail -1 | awk '{print $$NF}')"
+	@echo "==> per package"
+	@go tool covdata percent -i=$(COVERDIRS)
+
+cover-sdk:
+	$(call live,sdk,devicebuilder esphomeapi,-coverpkg=$(COVERPKG) -args -test.gocoverdir=$(CURDIR)/$(COVERDIR)/sdk)
+
+cover-html: cover ## Run every suite with coverage and open the HTML report
+	@go tool cover -html=$(COVERDIR)/coverage.out
+
 testenv-up: ## Start a throwaway dashboard and pretend devices (eval "$$(make testenv-up)")
 	@.scripts/testenv.sh up
 
@@ -245,4 +275,4 @@ testenv-down: ## Remove the throwaway dashboard and pretend devices
 
 check-all: build test testacc lint actionlint yamllint shellcheck typos markdownlint depscheck gencheck apicheck ## Run build + tests (incl. live) + all linters + depscheck
 
-.PHONY: default all help fmt goimports build docker generate pandorest-import pandorest-generate pandorest-diff spec lint lint-fix actionlint yamllint shellcheck zizmor typos typos-fix markdownlint gencheck apicheck depscheck check-all install tools test testacc testacc-sdk proto testenv-up testenv-down
+.PHONY: default all help fmt goimports build docker generate pandorest-import pandorest-generate pandorest-diff spec lint lint-fix actionlint yamllint shellcheck zizmor typos typos-fix markdownlint gencheck apicheck depscheck check-all install tools test testacc testacc-sdk cover cover-sdk cover-html proto testenv-up testenv-down

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "esphome": {
+      "command": "esphome-mcp",
+      "args": ["serve"]
+    }
+  }
+}

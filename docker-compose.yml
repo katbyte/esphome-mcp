@@ -1,0 +1,28 @@
+# Default always-on deployment: runs the released image from ghcr.io and serves MCP over HTTP.
+# To run a local build instead: make docker, then set image: esphome-mcp (or add build: .).
+# Secrets (the sign-in and ESPHOME_AUTH_TOKEN) come from a gitignored .env next to this file,
+# see .env.example. Then register it in Claude Code:
+#   claude mcp add --transport http esphome http://<host>:8080/mcp \
+#     --header "Authorization: Bearer <ESPHOME_AUTH_TOKEN>"
+
+services:
+  esphome-mcp:
+    image: ghcr.io/katbyte/esphome-mcp:latest
+    container_name: esphome-mcp
+    restart: always
+    logging:
+      options:
+        max-size: 100m
+        max-file: "1"
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - "ESPHOME_SERVER=https://esphome.example.net"
+      - "ESPHOME_LISTEN=:8080"
+      - "ESPHOME_LOG=INFO"
+      # - "ESPHOME_TOOLSETS=all"          # every tool; default core and config
+      # - "ESPHOME_ENABLE_WRITE=true"     # register the tools that change something; without it every tool only reads
+      # - "ESPHOME_ENABLE_DELETE=true"    # and the tools that delete; needs ESPHOME_ENABLE_WRITE too
+      # - "ESPHOME_ASK=true"              # ask the person at the client before each change
