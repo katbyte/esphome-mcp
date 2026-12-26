@@ -50,7 +50,7 @@ func infoCmd(f *FlagData) *cobra.Command {
 		Short:         "Check the connection and the sign-in, and print the dashboard's version",
 		Long:          `Connects to the configured dashboard, signs in and prints the ESPHome version it builds firmware with: the way to find out that the address and the sign-in are right.`,
 		Args:          cobra.NoArgs,
-		PreRunE:       func(_ *cobra.Command, _ []string) error { return f.connection() },
+		PreRunE:       func(cmd *cobra.Command, _ []string) error { return f.connection(cmd) },
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cmd.SilenceUsage = true
@@ -94,7 +94,7 @@ Needs no dashboard: it reports what would be registered, not what a dashboard ac
   esphome-mcp tools --enable-write --ask          # each that changes asking first
   esphome-mcp tools -q                            # names only`,
 		Args:          cobra.NoArgs,
-		PreRunE:       func(_ *cobra.Command, _ []string) error { return f.load() },
+		PreRunE:       func(cmd *cobra.Command, _ []string) error { return f.load(cmd) },
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cmd.SilenceUsage = true

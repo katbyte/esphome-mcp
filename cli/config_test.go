@@ -31,7 +31,7 @@ func load(t *testing.T, home string, env map[string]string, args ...string) (*Fl
 		t.Fatalf("ParseFlags: %v", err)
 	}
 
-	err := f.load()
+	err := f.load(root)
 
 	return f, err
 }

@@ -30,10 +30,10 @@ With --ask (ESPHOME_ASK=true) beside them, each call of a tool that changes or d
 The dashboard is not called at start, except that the Home Assistant proxy path finds the app: one that is down is something the tools report, not a reason to have no tools.`,
 		Args: cobra.NoArgs,
 		// the version comes first, so that a start that is refused still says what refused it
-		PreRunE: func(_ *cobra.Command, _ []string) error {
+		PreRunE: func(cmd *cobra.Command, _ []string) error {
 			announce("esphome-mcp %s starting", versionLine())
 
-			return f.connection()
+			return f.connection(cmd)
 		},
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
@@ -78,8 +78,8 @@ The dashboard is not called at start, except that the Home Assistant proxy path 
 }
 
 // connection fills the settings, and refuses a start with no dashboard to reach: a direct address, or a Home Assistant to proxy through.
-func (f *FlagData) connection() error {
-	if err := f.load(); err != nil {
+func (f *FlagData) connection(cmd *cobra.Command) error {
+	if err := f.load(cmd); err != nil {
 		return err
 	}
 

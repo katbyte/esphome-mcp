@@ -300,8 +300,12 @@ func TestCommandsReadTheSettingsFile(t *testing.T) {
 	wrong := t.TempDir()
 	path := write(t, wrong, ".esphome-mcp", "SERVER="+testServer+"\nENABLE_WRITES=true\n")
 	for _, args := range [][]string{{"tools"}, {"info"}, {cmdServe}} {
-		if _, err := runAt(t, wrong, args...); err == nil || !strings.Contains(err.Error(), "ENABLE_WRITES in "+path+" names no setting") {
+		out, err := runAt(t, wrong, args...)
+		if err == nil || !strings.Contains(err.Error(), "ENABLE_WRITES in "+path+" names no setting") {
 			t.Errorf("%v beside a file with a name that is no setting = %v, want the start stopped", args, err)
+		}
+		if strings.Contains(out, "--enable-write") {
+			t.Errorf("%v beside a wrong settings file listed every flag:\n%s", args, out)
 		}
 	}
 	if out, err := runAt(t, wrong, "version"); err != nil || !strings.HasPrefix(out, "esphome-mcp ") {

@@ -69,9 +69,16 @@ func configureFlags(root *cobra.Command) *FlagData {
 }
 
 // load fills every setting not typed on the command line from the environment, or else from the settings file. A command that reads a setting
-// calls it first; one that reads none, as version, still runs beside a settings file that is wrong.
-func (f *FlagData) load() error {
-	return settings.Load(f.flags, f.from)
+// calls it first; one that reads none, as version, still runs beside a settings file that is wrong. A setting that is wrong is said alone, with no
+// list of every flag after it.
+func (f *FlagData) load(cmd *cobra.Command) error {
+	if err := settings.Load(f.flags, f.from); err != nil {
+		cmd.SilenceUsage = true
+
+		return err
+	}
+
+	return nil
 }
 
 // NewConn is a connection to the configured dashboard: straight to it with a username and password, or through a Home Assistant's app proxy
