@@ -20,8 +20,8 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-// binary is esphome-mcp built from this checkout, once for the run.
-var binary = &acctest.Binary{Root: "../..", Name: "esphome-mcp", CoverPkg: "./tools/...,./cli/...,./sdk/..."}
+// binary is esphome-mcp built from this checkout, once for the run. A start that writes the dashboard's password fails its test.
+var binary = &acctest.Binary{Root: "../..", Name: "esphome-mcp", CoverPkg: "./tools/...,./cli/...,./sdk/...", Secrets: []string{os.Getenv("ESPHOME_PASSWORD")}}
 
 // dashboardEnv is the environment a client would give the binary: the dashboard under test and its sign-in, and nothing else of ours.
 func dashboardEnv(t *testing.T, extra ...string) []string {
@@ -37,27 +37,20 @@ func run(t *testing.T, environment []string, args ...string) (stdout, stderr str
 	if !suite.Ready {
 		t.Skip(suite.NotReady)
 	}
-	stdout, stderr, err = binary.Run(t, "", environment, args...)
 
-	for _, text := range []string{stdout, stderr} {
-		if password := os.Getenv("ESPHOME_PASSWORD"); strings.Contains(text, password) {
-			t.Errorf("the binary wrote the password: %s", strings.ReplaceAll(text, password, "<the password>"))
-		}
-	}
-
-	return stdout, stderr, err
+	return binary.Run(t, "", environment, args...)
 }
 
-// stdio starts "esphome-mcp serve" as a client does, connects an MCP session over its stdin and stdout, and keeps what it wrote to stderr.
-func stdio(t *testing.T, environment []string, args ...string) (*mcp.ClientSession, *acctest.Output) {
+// stdio starts "esphome-mcp serve" as a client does and connects an MCP session over its stdin and stdout.
+func stdio(t *testing.T, environment []string, args ...string) *mcp.ClientSession {
 	t.Helper()
 
 	if !suite.Ready {
 		t.Skip(suite.NotReady)
 	}
-	session, _, stderr := binary.Stdio(t, "", environment, append([]string{"serve"}, args...)...)
+	session, _, _ := binary.Stdio(t, "", environment, append([]string{"serve"}, args...)...)
 
-	return session, stderr
+	return session
 }
 
 // described is the names of the tools the options give, as the package says them.
@@ -78,7 +71,7 @@ func described(t *testing.T, opts tools.Options) []string {
 }
 
 func TestTheBinaryServesTheDefaultToolsOverStdio(t *testing.T) {
-	session, stderr := stdio(t, dashboardEnv(t))
+	session := stdio(t, dashboardEnv(t))
 
 	// the tools of core and config that read, as the ones that change something load only with writes on
 	want := described(t, tools.Options{Toolsets: cli.DefaultToolsets})
@@ -94,20 +87,16 @@ func TestTheBinaryServesTheDefaultToolsOverStdio(t *testing.T) {
 	if res.IsError || !isObject || len(acctest.RowsOf(answer["devices"])) != 1 {
 		t.Errorf("device_list through the binary answered %v", res.StructuredContent)
 	}
-
-	if strings.Contains(stderr.String(), os.Getenv("ESPHOME_PASSWORD")) {
-		t.Error("the binary wrote the password to stderr")
-	}
 }
 
 func TestTheBinaryServesEveryToolWhenAsked(t *testing.T) {
-	reads, _ := stdio(t, dashboardEnv(t, "ESPHOME_TOOLSETS=all"))
+	reads := stdio(t, dashboardEnv(t, "ESPHOME_TOOLSETS=all"))
 	if got, want := acctest.ToolNamesOf(t, reads), described(t, tools.Options{Toolsets: []string{"all"}}); !slices.Equal(got, want) || slices.Contains(got, "device_delete") || slices.Contains(got, "config_write") {
 		t.Errorf("the binary asked for every toolset serves %v, want every read: %v", got, want)
 	}
 
 	// the environment turns the writes, the deletes and the way back on, as a client's settings do
-	everything, _ := stdio(t, dashboardEnv(t, "ESPHOME_TOOLSETS=all", "ESPHOME_ENABLE_WRITE=true", "ESPHOME_ENABLE_DELETE=true", "ESPHOME_UNDO=true", "ESPHOME_UNDO_DIR="+t.TempDir()))
+	everything := stdio(t, dashboardEnv(t, "ESPHOME_TOOLSETS=all", "ESPHOME_ENABLE_WRITE=true", "ESPHOME_ENABLE_DELETE=true", "ESPHOME_UNDO=true", "ESPHOME_UNDO_DIR="+t.TempDir()))
 	got := acctest.ToolNamesOf(t, everything)
 	if want := suite.ToolNames(t); !slices.Equal(got, slices.Sorted(slices.Values(want))) || !slices.Contains(got, "device_delete") || !slices.Contains(got, "undo") {
 		t.Errorf("the binary told to write and delete serves %v, want what the suite has: %v", got, want)

@@ -6,7 +6,7 @@ require (
 	github.com/coder/websocket v1.8.16
 	github.com/flynn/noise v1.1.0
 	github.com/gookit/color v1.6.3
-	github.com/katbyte/go-kt v0.10.1-0.20261226000823-88886c7651cd
+	github.com/katbyte/go-kt v0.10.1-0.20261226001215-a750226a050a
 	github.com/katbyte/home-assistant-mcp v0.2.0
 	github.com/katbyte/pandorest v0.19.0
 	github.com/modelcontextprotocol/go-sdk v1.9.1
