@@ -61,4 +61,4 @@ docker compose up -d
 
 ## Logging
 
-`ESPHOME_LOG` sets how much is logged: warnings alone unless it says `INFO` or `DEBUG`. The version the server started as is logged at every level.
+`--log` (`ESPHOME_LOG`) sets how much is logged: warnings alone unless it says `INFO` or `DEBUG`. The version the server started as is logged at every level.
