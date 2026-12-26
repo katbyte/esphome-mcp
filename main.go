@@ -10,9 +10,6 @@ import (
 )
 
 func main() {
-	// the log level comes from ESPHOME_LOG; read it once here, before anything logs
-	clog.SetLevelFromEnv("ESPHOME_LOG")
-
 	if err := cli.Make().Execute(); err != nil {
 		clog.Log.Error(color.Sprintf("<red>esphome-mcp:</> %v", err))
 
