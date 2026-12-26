@@ -83,6 +83,19 @@ func TestReads(t *testing.T) {
 	}
 }
 
+// A connection names itself to the device, as esphome-mcp unless told another name.
+func TestClientInfo(t *testing.T) {
+	t.Parallel()
+
+	d := esphomeapitest.New(t, key)
+	dial(t, d.Address, esphomeapi.Key(key))
+	dial(t, d.Address, esphomeapi.Key(key), esphomeapi.ClientInfo("a-workshop-script"))
+
+	if got, want := d.Clients(), []string{"esphome-mcp", "a-workshop-script"}; !slices.Equal(got, want) {
+		t.Errorf("the device was told %v, want %v", got, want)
+	}
+}
+
 // A device's ping is answered by the connection itself, and a device that says goodbye ends it.
 func TestPingAndGoodbye(t *testing.T) {
 	t.Parallel()

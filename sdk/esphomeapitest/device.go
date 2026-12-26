@@ -33,6 +33,7 @@ type Device struct {
 
 	mu       sync.Mutex
 	received []string
+	clients  []string
 	conns    []*conn
 }
 
@@ -82,6 +83,14 @@ func (d *Device) Received() []string {
 	defer d.mu.Unlock()
 
 	return append([]string(nil), d.received...)
+}
+
+// Clients are the names the connections gave themselves when they said hello, in order.
+func (d *Device) Clients() []string {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+
+	return append([]string(nil), d.clients...)
 }
 
 // Ping has the device ping every client connected, as a device does when a connection has been quiet.
@@ -142,8 +151,12 @@ func (d *Device) serve(nc net.Conn) {
 
 // answer answers one message as a small device does, and reports whether the connection goes on.
 func (d *Device) answer(c *conn, m proto.Message) bool {
-	switch m.(type) {
+	switch m := m.(type) {
 	case *pb.HelloRequest:
+		d.mu.Lock()
+		d.clients = append(d.clients, m.GetClientInfo())
+		d.mu.Unlock()
+
 		_ = c.send(&pb.HelloResponse{ApiVersionMajor: 1, ApiVersionMinor: 19, ServerInfo: "2026.11.3 (stand-in)", Name: Name})
 	case *pb.DeviceInfoRequest:
 		_ = c.send(&pb.DeviceInfoResponse{Name: Name, MacAddress: MAC, EsphomeVersion: "2026.11.3", FriendlyName: "Stand-in", ApiEncryptionSupported: d.key != nil})
