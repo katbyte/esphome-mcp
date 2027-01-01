@@ -54,7 +54,8 @@ func WithAnswers(heard func(method string, answer json.RawMessage)) Option {
 }
 
 // ReadsOnly has the connection refuse, unsent, every command isRead does not say changes nothing: homeassistant.IsRead is the generated
-// client's word on each. A get from the Supervisor through supervisor/api is let through as the read it is. It is a second lock for a caller that means to change nothing, whatever code is written over the connection.
+// client's word on each. A get from the Supervisor through supervisor/api, and finding and opening an app's page, are let through as the
+// reads they are. It is a second lock for a caller that means to change nothing, whatever code is written over the connection.
 func ReadsOnly(isRead func(method string) bool) Option {
 	return func(c *Conn) { c.isRead = isRead }
 }
@@ -81,9 +82,10 @@ type link struct {
 
 // answer is what Home Assistant says of one call.
 type answer struct {
-	Success bool            `json:"success"`
-	Result  json.RawMessage `json:"result"`
-	Error   struct {
+	Success bool `json:"success"`
+	// Result is the frame's result cut out of it, not copied: a big answer is most of its frame
+	Result json.RawMessage `json:"-"`
+	Error  struct {
 		Code    string `json:"code"`
 		Message string `json:"message"`
 	} `json:"error"`
@@ -319,9 +321,8 @@ func (l *link) listen() {
 		}
 
 		var message struct {
-			ID    int             `json:"id"`
-			Type  string          `json:"type"`
-			Event json.RawMessage `json:"event"`
+			ID   int    `json:"id"`
+			Type string `json:"type"`
 			answer
 		}
 		if json.Unmarshal(data, &message) != nil {
@@ -331,6 +332,7 @@ func (l *link) listen() {
 		// a ping is answered with a pong and nothing else, where every other command is answered with a result
 		switch message.Type {
 		case "result":
+			message.Result = client.Member(data, "result")
 		case "pong":
 			message.answer = answer{Success: true, Result: json.RawMessage("null")}
 		case "event":
@@ -339,7 +341,7 @@ func (l *link) listen() {
 			l.mu.Unlock()
 
 			if sub != nil {
-				sub.push(message.Event)
+				sub.push(client.Member(data, "event"))
 			}
 
 			continue
@@ -392,7 +394,7 @@ func (c *Conn) Call(ctx context.Context, method string, params []any, into any) 
 	if into == nil || len(got.Result) == 0 {
 		return nil
 	}
-	if err := json.Unmarshal(got.Result, into); err != nil {
+	if err := client.ReadAnswer(got.Result, into); err != nil {
 		return fmt.Errorf("%s: reading the answer: %w", method, err)
 	}
 
@@ -421,8 +423,13 @@ func record(method string, params []any) (map[string]json.RawMessage, error) {
 }
 
 // supervisorRead reports whether a command only asks the Supervisor for something: supervisor/api reads with the method get and changes with
-// any other, so its name alone cannot say.
+// any other, so its name alone cannot say. Finding an app's page and opening it, as reading a file through the File editor does, change
+// nothing in the home.
 func supervisorRead(method string, message map[string]json.RawMessage) bool {
+	if method == "supervisor/ingress/info" || method == "supervisor/ingress/session" {
+		return true
+	}
+
 	var asked string
 
 	return method == "supervisor/api" && json.Unmarshal(message["method"], &asked) == nil && strings.EqualFold(asked, "get")
