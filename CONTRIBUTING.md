@@ -8,5 +8,6 @@ Before opening a pull request, run `make check-all`. It builds, runs the unit te
 
 - Changes collect under "Unreleased" at the top of [CHANGELOG.md](CHANGELOG.md).
 - A version is tagged when the batch is worth upgrading for, not on a schedule.
+- The tag must be signed (`git tag -s`); the release refuses one that is not.
 - Breaking changes are grouped into one release, not shipped one per release.
 - Past changelog entries are not rewritten.
